@@ -266,6 +266,10 @@ function refreshCityLabels(){
 cityBoundaryLayers.forEach(rec=>{
 const base=BASES.find(b=>b.id===rec.id);if(base)rec.label.setContent(cityLabelContent(base));
 });
+Object.keys(baseMarkers).forEach(id=>{
+const base=BASES.find(b=>b.id===id),group=baseMarkers[id];
+if(base&&group?._stayLabel)group._stayLabel.setContent(cityLabelContent(base));
+});
 requestAnimationFrame(updateCityCallouts);
 }
 function setBaseHover(base,active,part=null,style=null){
@@ -571,13 +575,14 @@ let ds=dates(),totalKm=0,totalMin=0,ok=0;
 $('mapStatus').textContent='Прокладываем дороги…';
 async function road(from,to,label,island){
 let url='https://router.project-osrm.org/route/v1/driving/'+from.lon+','+from.lat+';'+to.lon+','+to.lat+'?overview=full&geometries=geojson';
-let res=await fetch(url),j=await res.json();if(!j.routes||!j.routes.length)throw Error('route');
+let res=await fetch(url),j=await res.json();if(thisVersion!==routeVersion)return;if(!j.routes||!j.routes.length)throw Error('route');
 let r=j.routes[0],km=r.distance/1000,min=r.duration/60;
 totalKm+=km;totalMin+=min;
 routeData.push({label,island,km,durationMin:min,geometry:r.geometry});
 ok++;
 }
 for(let i=0;i<ds.length-1;i++){
+if(thisVersion!==routeVersion)return;
 try{
 if(i===4){
 let picton={name:'Picton ferry terminal',lat:-41.2906,lon:174.0010};
