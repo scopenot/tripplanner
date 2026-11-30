@@ -136,6 +136,14 @@ body{background:var(--bg);color:var(--text)}
 .hover-card small{color:#c4b8db}
 @media(max-width:850px){.legend{display:none}}
 
+
+.route-summary{background:linear-gradient(135deg,#29213f,#1b1830 78%);border-color:#564573;box-shadow:inset 0 1px #ffffff0b}
+.route-summary-head b{color:#d8c5ff}
+.route-summary-item small{color:#b8adcf}
+.route-summary-foot{border-top-color:#493b65;color:#b8adcf}
+.route-summary-item strong{color:#f5f0ff}
+.route-info.show{animation:routeInfoIn .22s ease-out}
+@keyframes routeInfoIn{from{opacity:0;transform:translateY(7px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 </style>
 </head>
 <body>
@@ -201,19 +209,20 @@ Object.values(baseMarkers).forEach(g=>map.removeLayer(g));baseMarkers={};
 ds.forEach(base=>{
 if(cityBoundaryLayers.some(x=>x.id===base.id))return;
 const group=L.layerGroup().addTo(map);
-const placeholder=L.circle([base.lat,base.lon],{radius:2200+base.n*420,weight:1,color:'#493078',fillColor:'#9575cd',fillOpacity:.025,dashArray:'4 8'}).addTo(group);
+const style={color:'#8067ae',weight:2,fillColor:'#9575cd',fillOpacity:.025,dashArray:'4 8'};
+const placeholder=L.circle([base.lat,base.lon],{radius:2200+base.n*420,...style}).addTo(group);
 const offset=cityCalloutOffset(base);
-const label=L.tooltip({permanent:true,direction:'center',offset,className:'base-label',opacity:1})
+const label=L.tooltip({permanent:true,direction:'center',offset,className:'base-label',opacity:1,interactive:true})
  .setLatLng([base.lat,base.lon]).setContent(cityLabelContent(base)).addTo(group);
-const leader=L.polyline([[base.lat,base.lon],cityCalloutEdge(base,offset)],{color:'#7860a9',weight:1.2,opacity:.75,dashArray:'3 4',interactive:false}).addTo(group);
+const leader=L.polyline([[base.lat,base.lon],[base.lat,base.lon]],{color:'#8068b5',weight:1.5,opacity:.92,lineCap:'round',interactive:false,className:'city-leader'}).addTo(group);
 group._stayLabel=label;group._leader=leader;
-[placeholder,label].forEach(m=>{
-m.on('click',()=>selectBase(base.id));
-m.on('mouseover',()=>{placeholder.setStyle({fillOpacity:.08,color:'#59408a',weight:2});previewBase(base)});
-m.on('mouseout',()=>{placeholder.setStyle({fillOpacity:.025,color:'#493078',weight:1});clearBasePreview()});
-});
+const activate=()=>{clearTimeout(baseHoverTimer);placeholder.setStyle({color:'#a58bd5',weight:3,fillOpacity:.075});label.getElement()?.classList.add('is-hover');previewBase(base)};
+const deactivate=()=>{placeholder.setStyle(style);label.getElement()?.classList.remove('is-hover');clearBasePreview()};
+placeholder.on('mouseover',activate);placeholder.on('mouseout',deactivate);placeholder.on('click',()=>selectBase(base.id));
+label.on('mouseover',activate);label.on('mouseout',deactivate);label.on('click',()=>selectBase(base.id));
 baseMarkers[base.id]=group;
 });
+requestAnimationFrame(updateCityCallouts);
 }
 
 function cityLabelContent(base){
@@ -245,6 +254,12 @@ cityBoundaryLayers.forEach(rec=>{
 const base=BASES.find(b=>b.id===rec.id);if(!base)return;
 const edge=cityCalloutEdge(base,rec.label);
 if(edge)rec.leader.setLatLngs([[base.lat,base.lon],edge]);
+});
+Object.keys(baseMarkers).forEach(id=>{
+const base=BASES.find(b=>b.id===id),group=baseMarkers[id];
+if(!base||!group?._stayLabel||!group?._leader)return;
+const edge=cityCalloutEdge(base,group._stayLabel);
+if(edge)group._leader.setLatLngs([[base.lat,base.lon],edge]);
 });
 }
 function refreshCityLabels(){
