@@ -125,7 +125,7 @@ body{background:var(--bg);color:var(--text)}
 .base-label{pointer-events:auto!important;transition:background .2s,border-color .2s,box-shadow .2s}
 .base-label.is-hover{background:rgba(57,42,88,.98);border-color:#d0bbff;box-shadow:0 0 0 3px #b9a2ed35,0 9px 28px #180f30aa}
 .city-leader{stroke:#8068b5;stroke-width:1.5;stroke-opacity:.94;stroke-dasharray:none;stroke-linecap:round;pointer-events:none;transition:stroke .2s,stroke-width .2s}
-.route-main-line{transition:stroke .18s,stroke-width .18s,opacity .18s}
+.route-main-line{transition:stroke .18s,stroke-width .18s,opacity .18s}.leaflet-overlay-pane path.leaflet-interactive{transition:stroke .22s ease,stroke-width .22s ease,fill .22s ease,fill-opacity .22s ease}
 .leaflet-tooltip.route-label{color:#174f47;text-shadow:-1px -1px 0 #f4fff8,1px -1px 0 #f4fff8,-1px 1px 0 #f4fff8,1px 1px 0 #f4fff8,0 1px 5px #fff}
 .leaflet-tooltip.route-label.route-hover{color:#087d62}
 .leaflet-tooltip.poi-callout{background:rgba(37,27,61,.98);color:#f5f0ff;border-color:#a28bce;box-shadow:0 8px 22px #1a103a88}
@@ -401,7 +401,7 @@ let m=L.circleMarker([p[1],p[2]],{radius:7,weight:2,color:'#f7f0ff',fillColor:'#
 const direction=i%2?'left':'right';m.bindTooltip('<span>'+p[0]+'</span><small>Достопримечательность</small>',{direction,offset:L.point(direction==='right'?14:-14,-7),className:'poi-callout'});
 m._poiData=p;
 m.on('mouseover',()=>{m.setStyle({radius:11,weight:3,color:'#fff',fillColor:'#a58ae8',fillOpacity:1});m.bringToFront();hoverPoi(b,p)});
-m.on('mouseout',()=>{if(selectedPoi===p)m.setStyle({radius:12,weight:3,color:'#fff',fillColor:'#aa91ed',fillOpacity:1});else m.setStyle({radius:7,weight:2,color:'#f7f0ff',fillColor:'#7452b7',fillOpacity:1})});
+m.on('mouseout',()=>{if(selectedPoi===p)m.setStyle({radius:12,weight:3,color:'#fff',fillColor:'#aa91ed',fillOpacity:1});else m.setStyle({radius:7,weight:2,color:'#f7f0ff',fillColor:'#7452b7',fillOpacity:1});clearBasePreview()});
 m.on('click',()=>{showPoi(b,p);});
 poiMarkers.push(m);
 });
