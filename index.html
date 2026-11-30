@@ -443,7 +443,6 @@ routeRoutesReady=true;updateRouteLabels();
 let planned=totalMin*1.2;
 $('kmTotal').textContent=fmt(totalKm);$('driveTotal').textContent=Math.round(planned/60)+' ч';
 const poiCount=roadsidePoiData?.routes?Object.values(roadsidePoiData.routes).reduce((n,a)=>n+a.length,0):0;
-$('mapStatus').textContent+='';
 $('mapStatus').textContent=ok+' дорожных участков · '+(poiCount?poiCount+' POI готовы':'POI загружаются');
 }
 
@@ -456,7 +455,7 @@ const data=await loadStaticJson('data/roadside-poi.json','nztrip:roadside-poi:'+
 roadsidePoiData=data;
 const count=Object.values(data.routes||{}).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0);
 if(routeRoutesReady)$('mapStatus').textContent=routeData.length+' дорожных участков · '+count+' POI из GitHub';
-if(activeRoadLabel)renderRoadsidePois(activeRoadLabel);
+if(activeRoadLabel)renderRoadsidePois(activeRoadLabel.split('||'));
 return data;
 })().catch(e=>{
 console.warn('Static roadside POI data unavailable',e);
@@ -465,12 +464,16 @@ return null;
 }).finally(()=>{roadsidePoiPromise=null});
 return roadsidePoiPromise;
 }
-function renderRoadsidePois(label){
+function renderRoadsidePois(labelOrLabels){
 clearLayers(transitMarkers);
-const pois=roadsidePoiData?.routes?.[label]||[];
+const labels=Array.isArray(labelOrLabels)?labelOrLabels:[labelOrLabels];
+const uniquePois=new Map();
+labels.forEach(label=>(roadsidePoiData?.routes?.[label]||[]).forEach(p=>uniquePois.set(p.id||p.name,p)));
+const pois=[...uniquePois.values()];
 const info=$('routeInfo');info.classList.add('show');
+const title=labels.join(' / ');
 if(!pois.length){
-info.innerHTML='<b>'+label+'</b><br>Для этого участка пока нет подготовленных точек остановки';
+info.innerHTML='<b>'+title+'</b><br>Для этого участка пока нет подготовленных точек остановки';
 return;
 }
 const colors={
@@ -478,6 +481,7 @@ const colors={
 'Термальные источники':'#b17fcb','Кафе и остановка':'#987bd0','Короткая остановка':'#a58bd4',
 'Сервисы и достопримечательности':'#9275cb'
 };
+const activeKey=labels.join('||');
 pois.forEach((p,i)=>{
 const color=colors[p.category]||'#9275cb';
 const marker=L.circleMarker([p.lat,p.lon],{radius:7,color:'#f7f0ff',weight:2,fillColor:color,fillOpacity:1}).addTo(map);
@@ -487,14 +491,14 @@ marker.bindTooltip('<span>'+p.name+'</span><small>'+p.category+'</small>',{
 });
 marker.on('mouseover',()=>{
 clearTimeout(roadHoverTimer);
-marker.setStyle({radius:9,weight:3,fillColor:'#b7a0e8',color:'#fff'});
+marker.setStyle({radius:10,weight:3,fillColor:'#c1a8f2',color:'#fff'});
 marker.bringToFront();
 });
 marker.on('mouseout',()=>{
 marker.setStyle({radius:7,weight:2,fillColor:color,color:'#f7f0ff'});
 clearTimeout(roadHoverTimer);
 roadHoverTimer=setTimeout(()=>{
-if(activeRoadLabel===label){clearLayers(transitMarkers);$('routeInfo').classList.remove('show');activeRoadLabel=null}
+if(activeRoadLabel===activeKey){clearLayers(transitMarkers);$('routeInfo').classList.remove('show');activeRoadLabel=null}
 },1200);
 });
 marker.on('click',()=>{
@@ -505,12 +509,13 @@ L.popup().setLatLng([p.lat,p.lon]).setContent(
 });
 transitMarkers.push(marker);
 });
-info.innerHTML='<b>'+label+'</b><br>'+pois.length+' подготовленных точек вдоль дороги<div class="status">Сервисы городов · кафе и топливо · смотровые · природные остановки · данные из GitHub</div>';
+info.innerHTML='<b>'+title+'</b><br>'+pois.length+' подготовленных точек вдоль дороги<div class="status">Сервисы городов · кафе и топливо · смотровые · природные остановки · данные из GitHub</div>';
 }
-async function showRouteStops(geometry,label){
-activeRoadLabel=label;clearTimeout(roadHoverTimer);
-if(roadsidePoiData){renderRoadsidePois(label);return}
-const info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+label+'</b><br>Загружаем готовый список остановок…';
+async function showRouteStops(geometry,labelOrLabels){
+const labels=Array.isArray(labelOrLabels)?labelOrLabels:[labelOrLabels];
+activeRoadLabel=labels.join('||');clearTimeout(roadHoverTimer);
+if(roadsidePoiData){renderRoadsidePois(labels);return}
+const info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+labels.join(' / ')+'</b><br>Загружаем готовый список остановок…';
 loadRoadsidePOIs();
 }
 
