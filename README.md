@@ -27,11 +27,13 @@ Public community endpoints have fair-use limits and are not an SLA-backed servic
 - Three itinerary presets: short, medium, maximum.
 - Editable nights per base; subsequent dates and lodging estimate recalculate.
 - Main route rendered along road geometry, with always-visible distance/time labels and a separate Wellington–Picton ferry line.
-- Base areas are translucent approximate city zones, sized by stay length; local POIs use a contrasting warm marker color.
+- Settlement contours are loaded from OpenStreetMap/Nominatim where polygon boundaries are available; each base label includes its night count. A faint approximate fallback outline is used when no boundary polygon is returned.
+- Hovering a base animates nearby POIs, three local driving branches, and photo thumbnails (Wikipedia page images where available).
 - Base markers scale with nights; click a base to reveal its local POIs.
 - Hover a local POI to preview a secondary driving route; click to open its details.
-- Hover a main road segment to reveal nearby fuel stations, cafés, restaurants, viewpoints, and attractions from OpenStreetMap; markers remain visible until another segment/base is selected.
+- Hover a main road segment to reveal nearby fuel stations, cafés, restaurants, supermarkets, toilets, viewpoints, and attractions from OpenStreetMap; a second Overpass endpoint is used as fallback.
 - Roadside POI popups link to Google Maps for current reviews and photos. OpenStreetMap generally does not provide dependable user-review scores.
+- Route summary is integrated into the left sidebar; the footer has been removed. Map zoom controls sit separately from the map legend.
 - Optional events and everyday-infrastructure layers.
 - Cost summary and route totals.
 
