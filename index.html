@@ -115,7 +115,7 @@ const EVENTS=[
 ['Easter','26–29 марта','New Zealand','neutral','После окончания поездки; учитывать при бронировании возвратных услуг']
 ];
 const PLANS={short:{title:'Компактный маршрут',nights:[3,3,2,2,2,5,2,1,4,2,1,3]},medium:{title:'Большое путешествие по NZ',nights:[4,4,3,2,2,7,2,2,5,2,2,5]},max:{title:'Расширенное исследование NZ',nights:[4,5,3,2,2,8,2,2,6,3,3,5]}};
-let currentPlan='medium', nights=PLANS.medium.nights.slice(), activeId='auckland', selectedPoi=null, routeLayers=[], routeLabelRecords=[], branchLayers=[], poiMarkers=[], infraMarkers=[], eventMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], roadsidePoiData=null, roadsidePoiPromise=null, infraLoaded=false, hoverToken=0, baseHoverTimer=null, roadHoverTimer=null, activeRoadLabel=null, routeVersion=0, routeRoutesReady=false;
+let currentPlan='medium', nights=PLANS.medium.nights.slice(), activeId='auckland', selectedPoi=null, routeLayers=[], routeLabelRecords=[], branchLayers=[], poiMarkers=[], infraMarkers=[], eventMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], roadsidePoiData=null, roadsidePoiPromise=null, infraLoaded=false, hoverToken=0, baseHoverTimer=null, roadHoverTimer=null, activeRoadLabel=null, activeBaseHoverId=null, routeVersion=0, routeRoutesReady=false;
 const CACHE_DAY=86400000, DATA_VERSION='2026-11-30.1';
 function cacheRead(key,maxAge){try{const item=JSON.parse(localStorage.getItem(key)||'null');if(!item||!item.savedAt||Date.now()-item.savedAt>maxAge){localStorage.removeItem(key);return null}return item.value??null}catch(e){return null}}
 function cacheWrite(key,value){try{localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),value}));return true}catch(e){console.warn('Local cache unavailable',e);return false}}
@@ -162,38 +162,70 @@ wellington:[-135,-25],nelson:[-135,25],hokitika:[-135,25],franz:[135,-75],
 cromwell:[135,-75],teanau:[135,50],twizel:[-135,50],christchurch:[135,50]
 };
 function cityCalloutOffset(base){const v=CITY_CALLOUT_OFFSETS[base.id]||[110,-30];return L.point(v[0],v[1])}
-function cityCalloutEdge(base,offset){
-const start=map.latLngToContainerPoint([base.lat,base.lon]);
-const edge=L.point(Math.sign(offset.x)*Math.max(16,Math.abs(offset.x)-84),offset.y*.28);
-return map.containerPointToLatLng(start.add(edge));
+function cityCalloutEdge(base,label){
+const el=label?.getElement(),container=map.getContainer();
+if(!el||!container)return map.latLngToContainerPoint([base.lat,base.lon]);
+const r=el.getBoundingClientRect(),m=container.getBoundingClientRect();
+const center=L.point((r.left+r.right)/2-m.left,(r.top+r.bottom)/2-m.top);
+const anchor=map.latLngToContainerPoint([base.lat,base.lon]);
+const dx=anchor.x-center.x,dy=anchor.y-center.y;
+if(Math.abs(dx)<.1&&Math.abs(dy)<.1)return center;
+const tx=Math.abs(dx)>.1?(r.width/2)/Math.abs(dx):Infinity;
+const ty=Math.abs(dy)>.1?(r.height/2)/Math.abs(dy):Infinity;
+const t=Math.min(tx,ty);
+return map.containerPointToLatLng([center.x+dx*t,center.y+dy*t]);
 }
 function updateCityCallouts(){
 cityBoundaryLayers.forEach(rec=>{
 const base=BASES.find(b=>b.id===rec.id);if(!base)return;
 rec.label.setLatLng([base.lat,base.lon]).setContent(cityLabelContent(base));
-rec.leader.setLatLngs([[base.lat,base.lon],cityCalloutEdge(base,rec.offset)]);
+const edge=cityCalloutEdge(base,rec.label);
+if(edge)rec.leader.setLatLngs([[base.lat,base.lon],edge]);
 });
 }
+function setBaseHover(base,active,part=null,style=null){
+if(active){
+clearTimeout(baseHoverTimer);
+if(part)part.setStyle({color:base.approximate?'#a58bd5':'#7256a8',weight:4,fillOpacity:base.approximate?.075:.12});
+const rec=cityBoundaryLayers.find(x=>x.id===base.id);
+rec?.label.getElement()?.classList.add('is-hover');
+previewBase(base);
+}else{
+if(part&&style)part.setStyle(style);
+const rec=cityBoundaryLayers.find(x=>x.id===base.id);
+rec?.label.getElement()?.classList.remove('is-hover');
+clearBasePreview();
+}
+}
+
 function addCityGeometry(base,geometry,approximate=false){
 if(!geometry||!['Polygon','MultiPolygon'].includes(geometry.type))return false;
 if(baseMarkers[base.id]){map.removeLayer(baseMarkers[base.id]);delete baseMarkers[base.id]}
+base.approximate=approximate;
 const style=approximate
 ?{color:'#8067ae',weight:2.5,opacity:.9,fillColor:'#9575cd',fillOpacity:.035,dashArray:'6 5'}
 :{color:'#493078',weight:3,opacity:.96,fillColor:'#9575cd',fillOpacity:.075};
 let layer=L.geoJSON(geometry,{style});
+const offset=cityCalloutOffset(base);
+const label=L.tooltip({permanent:true,direction:'center',offset,className:'base-label',opacity:1,interactive:true})
+ .setLatLng([base.lat,base.lon]).setContent(cityLabelContent(base)).addTo(map);
+const leader=L.polyline([[base.lat,base.lon],[base.lat,base.lon]],{
+ color:'#8068b5',weight:1.5,opacity:.92,lineCap:'round',interactive:false,className:'city-leader'
+}).addTo(map);
+const rec={id:base.id,layer,label,leader,offset,approximate,style};
+cityBoundaryLayers.push(rec);
+const activate=()=>setBaseHover(base,true);
+const deactivate=()=>setBaseHover(base,false);
 layer.eachLayer(part=>{
-part.on('mouseover',()=>{clearTimeout(baseHoverTimer);part.setStyle({color:approximate?'#967ac5':'#59408a',weight:4,fillOpacity:approximate ? 0.07 : 0.11});previewBase(base)});
-part.on('mouseout',()=>{part.setStyle(style);clearTimeout(baseHoverTimer);baseHoverTimer=setTimeout(()=>clearBasePreview(),180)});
+part.on('mouseover',()=>setBaseHover(base,true,part,style));
+part.on('mouseout',()=>setBaseHover(base,false,part,style));
 part.on('click',()=>selectBase(base.id));
 });
+label.on('mouseover',activate);
+label.on('mouseout',deactivate);
+label.on('click',()=>selectBase(base.id));
 layer.addTo(map);
-const offset=cityCalloutOffset(base);
-const label=L.tooltip({permanent:true,direction:'center',offset,className:'base-label',opacity:1})
- .setLatLng([base.lat,base.lon]).setContent(cityLabelContent(base)).addTo(map);
-const leader=L.polyline([[base.lat,base.lon],cityCalloutEdge(base,offset)],{
- color:approximate?'#8067ae':'#7860a9',weight:1.3,opacity:.8,dashArray:'3 4',interactive:false
-}).addTo(map);
-cityBoundaryLayers.push({id:base.id,layer,label,leader,offset,approximate});
+requestAnimationFrame(updateCityCallouts);
 return true;
 }
 function refreshCityLabels(){updateCityCallouts()}
@@ -209,33 +241,57 @@ updateCityCallouts();
 }
 
 function selectBase(id){activeId=id;selectedPoi=null;clearBranch();hideRouteStops();clearBasePreview();renderAll();map.panTo([BASES.find(b=>b.id===id).lat,BASES.find(b=>b.id===id).lon])}
-function clearBasePreview(){clearTimeout(baseHoverTimer);baseHoverTimer=setTimeout(()=>{hoverToken++;clearLayers(branchLayers);$('routeInfo').classList.remove('show')},180)}
+function clearBasePreview(){
+clearTimeout(baseHoverTimer);
+baseHoverTimer=setTimeout(()=>{
+hoverToken++;activeBaseHoverId=null;clearLayers(branchLayers);
+cityBoundaryLayers.forEach(rec=>rec.label.getElement()?.classList.remove('is-hover'));
+$('routeInfo').classList.remove('show');
+},240);
+}
 function previewBase(b){
-clearTimeout(baseHoverTimer);const token=++hoverToken;clearLayers(branchLayers);
+clearTimeout(baseHoverTimer);
+if(activeBaseHoverId===b.id)return;
+activeBaseHoverId=b.id;
+const token=++hoverToken;
+clearLayers(branchLayers);
 let info=$('routeInfo');info.classList.add('show');
-let picks=b.poi.map(p=>({p,km:Math.hypot((p[1]-b.lat)*111,(p[2]-b.lon)*Math.cos(b.lat*Math.PI/180)*111)})).sort((a,b)=>a.km-b.km).slice(0,3);
-info.innerHTML='<b>'+b.name+' · '+b.n+' ночей</b><div class="status">Ближайшие места · маршруты от базы</div><div class="hover-cards">'+picks.map((x,i)=>'<div class="hover-card" style="animation-delay:'+i*70+'ms"><img id="hover-img-'+i+'" alt="" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=320&h=150&fit=crop"><b>'+x.p[0]+'</b><small>Загрузка маршрута…</small></div>').join('')+'</div>';
+let picks=b.poi.map(p=>({p,km:Math.hypot((p[1]-b.lat)*111,(p[2]-b.lon)*Math.cos(b.lat*Math.PI/180)*111)}))
+ .sort((a,b)=>a.km-b.km).slice(0,3);
+info.innerHTML='<b>'+b.name+' · '+b.n+' ночей</b><div class="status">Ближайшие места · маршруты только для дальних выездов</div><div class="hover-cards">'+picks.map((x,i)=>
+'<div class="hover-card" style="animation-delay:'+i*70+'ms"><img id="hover-img-'+i+'" alt="" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=320&h=150&fit=crop"><b>'+x.p[0]+'</b><small>'+(x.km>=18?'Дальний выезд · строим маршрут':'В городе · '+fmt(x.km)+' км по прямой')+'</small></div>'
+).join('')+'</div>';
 picks.forEach(async(x,i)=>{
 let card=info.querySelectorAll('.hover-card')[i];
-let poiPin=L.circleMarker([x.p[1],x.p[2]],{radius:8,color:'#f7f0ff',weight:2,fillColor:['#8e6bd0','#a88add','#7452b7'][i],fillOpacity:1}).addTo(map);poiPin.bindTooltip('<span>'+x.p[0]+'</span><small>Местный маршрут</small>',{permanent:true,direction:i%2?'left':'right',offset:L.point(i%2?-14:14,-7),className:'poi-callout'});poiPin.on('mouseover',()=>clearTimeout(baseHoverTimer));branchLayers.push(poiPin);
+let poiPin=L.circleMarker([x.p[1],x.p[2]],{radius:8,color:'#f7f0ff',weight:2,fillColor:['#8e6bd0','#a88add','#7452b7'][i],fillOpacity:1}).addTo(map);
+poiPin.bindTooltip('<span>'+x.p[0]+'</span><small>'+x.p[3]+'</small>',{
+ direction:i%2?'left':'right',offset:L.point(i%2?-14:14,-7),className:'poi-callout'
+});
+poiPin.on('mouseover',()=>{clearTimeout(baseHoverTimer);poiPin.setStyle({radius:10,weight:3,fillColor:'#b9a2ed',color:'#fff'});poiPin.bringToFront()});
+poiPin.on('mouseout',()=>poiPin.setStyle({radius:8,weight:2,fillColor:['#8e6bd0','#a88add','#7452b7'][i],color:'#f7f0ff'}));
+poiPin.on('click',()=>showPoi(b,x.p));
+branchLayers.push(poiPin);
 try{
-const [route,img]=await Promise.all([
-fetch('https://router.project-osrm.org/route/v1/driving/'+b.lon+','+b.lat+';'+x.p[2]+','+x.p[1]+'?overview=full&geometries=geojson').then(r=>r.json()),
-fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(x.p[0]+' New Zealand')+'&gsrnamespace=0&prop=pageimages&format=json&pithumbsize=320&origin=*').then(r=>r.json()).catch(()=>null)
-]);
+const imagePromise=fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(x.p[0]+' New Zealand')+'&gsrnamespace=0&prop=pageimages&format=json&pithumbsize=320&origin=*')
+ .then(r=>r.json()).catch(()=>null);
+const routePromise=x.km>=18
+ ?fetch('https://router.project-osrm.org/route/v1/driving/'+b.lon+','+b.lat+';'+x.p[2]+','+x.p[1]+'?overview=full&geometries=geojson').then(r=>r.json())
+ :Promise.resolve(null);
+const [img,route]=await Promise.all([imagePromise,routePromise]);
 if(token!==hoverToken)return;
-if(route.routes?.[0]){
-let rt=route.routes[0],layer=L.geoJSON(rt.geometry,{style:{color:['#8565bd','#a58ad2','#6e55a8'][i],weight:4,dashArray:'6 6',opacity:.95}}).addTo(map);
+if(route?.routes?.[0]){
+let rt=route.routes[0],layer=L.geoJSON(rt.geometry,{style:{color:'#8e70c8',weight:4,dashArray:'6 6',opacity:.9}}).addTo(map);
 branchLayers.push(layer);
 let km=rt.distance/1000,min=rt.duration/60,mid=rt.geometry.coordinates[Math.floor(rt.geometry.coordinates.length/2)];
-L.tooltip({permanent:true,direction:'right',offset:L.point(14,-6),className:'poi-callout'}).setLatLng([mid[1],mid[0]]).setContent('<span>'+x.p[0]+' · '+fmt(km)+' км</span><small>'+formatDuration(min)+' от базы</small>').addTo(layer);
+layer.bindTooltip('<span>'+x.p[0]+' · '+fmt(km)+' км</span><small>'+formatDuration(min)+' от базы</small>',{sticky:true,className:'poi-callout'});
 if(card)card.querySelector('small').textContent=fmt(km)+' км · '+formatDuration(min);
 }
 let page=img?.query?.pages?Object.values(img.query.pages).find(p=>p.thumbnail):null;
 if(page&&card)card.querySelector('img').src=page.thumbnail.source;
-}catch(e){if(card)card.querySelector('small').textContent='Маршрут временно недоступен'}
+}catch(e){if(card)card.querySelector('small').textContent='Дополнительные данные недоступны'}
 });
 }
+
 function renderRouteList(ds){$('routeTab').innerHTML=ds.map((b,i)=>'<div class="stop '+(b.id===activeId?'active':'')+'"><div class="stophead" data-id="'+b.id+'"><div class="num">'+(i+1)+'</div><div><div class="stopname">'+b.name+'</div><div class="stopmeta">'+fmtDate(b.a)+' — '+fmtDate(b.z)+' · '+b.n+' ноч.</div></div><div class="nights"><button data-change="-1" data-index="'+i+'">−</button><strong>'+b.n+'</strong><button data-change="1" data-index="'+i+'">+</button></div></div>'+(b.id===activeId?'<div class="stopbody">'+b.desc+'<div class="chips">'+b.poi.slice(0,5).map((p,j)=>'<span class="chip poi" data-poi="'+j+'">'+p[0]+'</span>').join('')+'</div></div>':'')+'</div>').join('')+'<div class="notice">Нажмите на базу, чтобы раскрыть локальные POI. Изменение ночёвок автоматически сдвигает даты следующих остановок. Ночи после возврата машины также входят в план.</div>';
 $('routeTab').querySelectorAll('.stophead').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('.nights'))return;selectBase(el.dataset.id)}));
 $('routeTab').querySelectorAll('[data-change]').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();let i=+el.dataset.index,delta=+el.dataset.change;if(nights[i]+delta<1)return;nights[i]+=delta;renderAll()}));
