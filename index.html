@@ -428,7 +428,8 @@ pois.forEach(p=>{
 const color=colors[p.category]||'#9675d1';
 const m=L.circleMarker([p.lat,p.lon],{radius:7,color:'#f7f0ff',weight:2,fillColor:color,fillOpacity:1}).addTo(map);
 m.bindTooltip(p.name+' · '+p.category);
-m.on('mouseover',()=>{clearTimeout(roadHoverTimer);m.setStyle({radius:9,weight:3,fillColor:color})});
+const hoverColor=p.category==='Заправка'?'#78aaf0':p.category==='Смотровая площадка'||p.category==='Достопримечательность'?'#e7c37e':p.category==='Супермаркет'||p.category==='Магазин'?'#72d0ad':'#b29be9';
+m.on('mouseover',()=>{clearTimeout(roadHoverTimer);m.setStyle({radius:10,weight:3,fillColor:hoverColor});m.bringToFront()});
 m.on('mouseout',()=>{m.setStyle({radius:7,weight:2,fillColor:color});clearTimeout(roadHoverTimer);roadHoverTimer=setTimeout(()=>{if(activeRoadLabel===label){clearLayers(transitMarkers);$('routeInfo').classList.remove('show');activeRoadLabel=null}},900)});
 m.on('click',()=>L.popup().setLatLng([p.lat,p.lon]).setContent('<div class="popup"><h3>'+p.name+'</h3><p>'+p.category+'</p><p>'+[p.cuisine,p.opening_hours,p.brand].filter(Boolean).join(' · ')+'</p><p>Источник: OpenStreetMap. Пользовательские рейтинги здесь не доступны.</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' New Zealand')+'">Проверить отзывы и фото в Google Maps ↗</a></p></div>').openOn(map));
 transitMarkers.push(m);
