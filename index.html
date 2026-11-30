@@ -133,18 +133,21 @@ function markerSize(n){return 12+Math.sqrt(n)*5}
 function clearLayers(arr){arr.forEach(x=>map.removeLayer(x));arr.length=0}
 function addBaseMarkers(ds){
 Object.values(baseMarkers).forEach(g=>map.removeLayer(g));baseMarkers={};
-ds.forEach(b=>{
-if(cityBoundaryLayers.some(x=>x.id===b.id))return;
-let group=L.layerGroup().addTo(map);
-let placeholder=L.circle([b.lat,b.lon],{radius:2200+b.n*420,weight:1,color:'#493078',fillColor:'#9575cd',fillOpacity:.025,dashArray:'4 8'}).addTo(group);
-let label=L.tooltip({permanent:true,direction:'center',className:'base-label',opacity:1}).setLatLng([b.lat,b.lon]).setContent(cityLabelContent(b)).addTo(group);
-group._stayLabel=label;
+ds.forEach(base=>{
+if(cityBoundaryLayers.some(x=>x.id===base.id))return;
+const group=L.layerGroup().addTo(map);
+const placeholder=L.circle([base.lat,base.lon],{radius:2200+base.n*420,weight:1,color:'#493078',fillColor:'#9575cd',fillOpacity:.025,dashArray:'4 8'}).addTo(group);
+const offset=cityCalloutOffset(base);
+const label=L.tooltip({permanent:true,direction:'center',offset,className:'base-label',opacity:1})
+ .setLatLng([base.lat,base.lon]).setContent(cityLabelContent(base)).addTo(group);
+const leader=L.polyline([[base.lat,base.lon],cityCalloutEdge(base,offset)],{color:'#7860a9',weight:1.2,opacity:.75,dashArray:'3 4',interactive:false}).addTo(group);
+group._stayLabel=label;group._leader=leader;
 [placeholder,label].forEach(m=>{
-m.on('click',()=>selectBase(b.id));
-m.on('mouseover',()=>{placeholder.setStyle({fillOpacity:.08,color:'#59408a',weight:2});previewBase(b)});
+m.on('click',()=>selectBase(base.id));
+m.on('mouseover',()=>{placeholder.setStyle({fillOpacity:.08,color:'#59408a',weight:2});previewBase(base)});
 m.on('mouseout',()=>{placeholder.setStyle({fillOpacity:.025,color:'#493078',weight:1});clearBasePreview()});
 });
-baseMarkers[b.id]=group;
+baseMarkers[base.id]=group;
 });
 }
 
@@ -179,7 +182,7 @@ const style=approximate
 :{color:'#493078',weight:3,opacity:.96,fillColor:'#9575cd',fillOpacity:.075};
 let layer=L.geoJSON(geometry,{style});
 layer.eachLayer(part=>{
-part.on('mouseover',()=>{clearTimeout(baseHoverTimer);part.setStyle({color:approximate?'#967ac5':'#59408a',weight:4,fillOpacity:approximate?.07:.11});previewBase(base)});
+part.on('mouseover',()=>{clearTimeout(baseHoverTimer);part.setStyle({color:approximate?'#967ac5':'#59408a',weight:4,fillOpacity:approximate ? 0.07 : 0.11});previewBase(base)});
 part.on('mouseout',()=>{part.setStyle(style);clearTimeout(baseHoverTimer);baseHoverTimer=setTimeout(()=>clearBasePreview(),180)});
 part.on('click',()=>selectBase(base.id));
 });
