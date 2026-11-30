@@ -27,12 +27,12 @@ Public community endpoints have fair-use limits and are not an SLA-backed servic
 - Three itinerary presets: short, medium, maximum.
 - Editable nights per base; subsequent dates and lodging estimate recalculate.
 - Main route rendered along road geometry, with always-visible distance/time labels and a separate Wellington–Picton ferry line.
-- Settlement contours are loaded from OpenStreetMap/Nominatim where polygon boundaries are available; each base label includes its night count. A faint approximate fallback outline is used when no boundary polygon is returned.
+- Settlement contours are loaded from OpenStreetMap/Nominatim where polygon boundaries are available; each base label uses a bed icon and stay count, plus airport arrival/departure pictograms. City geometry is cached in browser localStorage for up to one year; a faint approximate fallback outline is used when no boundary polygon is returned.
 - Hovering a base animates nearby POIs, three local driving branches, and photo thumbnails (Wikipedia page images where available).
 - Base markers scale with nights; click a base to reveal its local POIs.
 - Hover a local POI to preview a secondary driving route; click to open its details.
-- Hover a main road segment to reveal nearby fuel stations, cafés, restaurants, supermarkets, toilets, viewpoints, and attractions from OpenStreetMap; a second Overpass endpoint is used as fallback.
-- Roadside POI popups link to Google Maps for current reviews and photos. OpenStreetMap generally does not provide dependable user-review scores.
+- Roadside fuel stations, cafés, restaurants, supermarkets, toilets, viewpoints, and attractions are prefetched along each island's full road corridor from OpenStreetMap, assigned to individual legs, and cached in browser localStorage for 30 days. Hovering a leg reveals the cached markers; if a lookup fails, it can retry on the next hover.
+- Roadside POI popups link to Google Maps for current reviews and photos. OpenStreetMap generally does not provide dependable user-review scores. POI lookups use an Overpass `around` linestring corridor, not a handful of isolated points.
 - Route summary is integrated into the left sidebar; the footer has been removed. Map zoom controls sit separately from the map legend.
 - Optional events and everyday-infrastructure layers.
 - Cost summary and route totals.
