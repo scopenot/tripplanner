@@ -277,15 +277,11 @@ const rec=cityBoundaryLayers.find(x=>x.id===base.id);
 if(active){
 clearTimeout(baseHoverTimer);
 const hoverStyle={color:base.approximate?'#a58bd5':'#7256a8',weight:4,fillOpacity:base.approximate ? 0.075 : 0.12};
-if(part)part.setStyle(hoverStyle);else rec?.layer.eachLayer(x=>x.setStyle(hoverStyle));
+if(rec)rec.layer.eachLayer(x=>x.setStyle(hoverStyle));else if(part)part.setStyle(hoverStyle);
 rec?.leader.setStyle({color:'#b9a2ed',weight:2,opacity:1});
 rec?.label.getElement()?.classList.add('is-hover');
 previewBase(base);
-}else{
-if(part&&style)part.setStyle(style);else if(rec)rec.layer.eachLayer(x=>x.setStyle(rec.style));
-if(rec){rec.leader.setStyle({color:'#8068b5',weight:1.5,opacity:.92});rec.label.getElement()?.classList.remove('is-hover')}
-clearBasePreview();
-}
+}else clearBasePreview();
 }
 
 function addCityGeometry(base,geometry,approximate=false){
@@ -335,7 +331,11 @@ function clearBasePreview(){
 clearTimeout(baseHoverTimer);
 baseHoverTimer=setTimeout(()=>{
 hoverToken++;activeBaseHoverId=null;clearLayers(branchLayers);
-cityBoundaryLayers.forEach(rec=>rec.label.getElement()?.classList.remove('is-hover'));
+cityBoundaryLayers.forEach(rec=>{
+rec.layer.eachLayer(part=>part.setStyle(rec.style));
+rec.leader.setStyle({color:'#8068b5',weight:1.5,opacity:.92});
+rec.label.getElement()?.classList.remove('is-hover');
+});
 $('routeInfo').classList.remove('show');
 },240);
 }
