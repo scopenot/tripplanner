@@ -229,7 +229,7 @@ cromwell:[135,-75],teanau:[135,50],twizel:[-135,50],christchurch:[135,50]
 function cityCalloutOffset(base){const v=CITY_CALLOUT_OFFSETS[base.id]||[110,-30];return L.point(v[0],v[1])}
 function cityCalloutEdge(base,label){
 const el=label?.getElement(),container=map.getContainer();
-if(!el||!container)return map.latLngToContainerPoint([base.lat,base.lon]);
+if(!el||!container)return L.latLng(base.lat,base.lon);
 const r=el.getBoundingClientRect(),m=container.getBoundingClientRect();
 const center=L.point((r.left+r.right)/2-m.left,(r.top+r.bottom)/2-m.top);
 const anchor=map.latLngToContainerPoint([base.lat,base.lon]);
@@ -243,10 +243,15 @@ return map.containerPointToLatLng([center.x+dx*t,center.y+dy*t]);
 function updateCityCallouts(){
 cityBoundaryLayers.forEach(rec=>{
 const base=BASES.find(b=>b.id===rec.id);if(!base)return;
-rec.label.setLatLng([base.lat,base.lon]).setContent(cityLabelContent(base));
 const edge=cityCalloutEdge(base,rec.label);
 if(edge)rec.leader.setLatLngs([[base.lat,base.lon],edge]);
 });
+}
+function refreshCityLabels(){
+cityBoundaryLayers.forEach(rec=>{
+const base=BASES.find(b=>b.id===rec.id);if(base)rec.label.setContent(cityLabelContent(base));
+});
+requestAnimationFrame(updateCityCallouts);
 }
 function setBaseHover(base,active,part=null,style=null){
 if(active){
@@ -293,7 +298,7 @@ layer.addTo(map);
 requestAnimationFrame(updateCityCallouts);
 return true;
 }
-function refreshCityLabels(){updateCityCallouts()}
+
 async function loadCityContours(){
 try{
 const data=await loadStaticJson('data/city-boundaries.json','nztrip:city-boundaries:'+DATA_VERSION,365*CACHE_DAY);
@@ -391,18 +396,26 @@ L.popup().setLatLng([p[1],p[2]]).setContent('<div class="popup"><h3>'+p[0]+'</h3
 function clearBranch(){clearTimeout(baseHoverTimer);baseHoverTimer=setTimeout(()=>{clearLayers(branchLayers);$('routeInfo').classList.remove('show')},420)}
 function hoverPoi(b,p){
 clearLayers(branchLayers);
-let info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+p[0]+'</b><br>'+p[3]+'<div class="status">Маршрут от '+b.name+'…</div>';
+const km=Math.hypot((p[1]-b.lat)*111,(p[2]-b.lon)*Math.cos(b.lat*Math.PI/180)*111);
+let info=$('routeInfo');info.classList.add('show');
+if(km<18){
+info.innerHTML='<b>'+p[0]+'</b><br>'+p[3]+'<div class="status">Место рядом с базой · '+fmt(km)+' км по прямой. Отдельный автомобильный маршрут не нужен.</div>';
+return;
+}
+info.innerHTML='<b>'+p[0]+'</b><br>'+p[3]+'<div class="status">Дальний выезд от '+b.name+' · прокладываем дорогу…</div>';
 routeBranch(b,p,info);
 }
 async function routeBranch(b,p,info){
+const token=hoverToken;
 try{
 let r=await fetch('https://router.project-osrm.org/route/v1/driving/'+b.lon+','+b.lat+';'+p[2]+','+p[1]+'?overview=full&geometries=geojson');
-let j=await r.json();if(!j.routes||!j.routes.length)throw Error('no route');
-let rt=j.routes[0],layer=L.geoJSON(rt.geometry,{style:{color:'#8565bd',weight:4,dashArray:'7 7',opacity:.9}}).addTo(map);
-layer.on('mouseover',()=>clearTimeout(baseHoverTimer));branchLayers.push(layer);
+let j=await r.json();if(token!==hoverToken)return;if(!j.routes||!j.routes.length)throw Error('no route');
+let rt=j.routes[0],layer=L.geoJSON(rt.geometry,{style:{color:'#8e70c8',weight:4,dashArray:'7 7',opacity:.92}}).addTo(map);
+layer.on('mouseover',()=>clearTimeout(baseHoverTimer));layer.on('mouseout',()=>clearBasePreview());branchLayers.push(layer);
 let km=rt.distance/1000,min=rt.duration/60;
+layer.bindTooltip('<span>'+p[0]+' · '+fmt(km)+' км</span><small>'+formatDuration(min)+' от базы</small>',{sticky:true,className:'poi-callout'});
 info.innerHTML='<b>'+p[0]+'</b><br>'+p[3]+'<div style="margin-top:7px">'+fmt(km)+' км · '+formatDuration(min)+' в одну сторону</div><div class="status">OSRM · дорожная оценка без длительных остановок</div>';
-}catch(e){info.innerHTML='<b>'+p[0]+'</b><br>Маршрутный сервис временно недоступен.'}
+}catch(e){if(token===hoverToken)info.innerHTML='<b>'+p[0]+'</b><br>Маршрутный сервис временно недоступен.'}
 }
 function formatDuration(min){return min<60?Math.round(min)+' мин':Math.floor(min/60)+' ч '+Math.round(min%60)+' мин'}
 function routeLabelAngle(coords,index){
