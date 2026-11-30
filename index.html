@@ -113,7 +113,7 @@ const EVENTS=[
 ['Easter','26–29 марта','New Zealand','neutral','После окончания поездки; учитывать при бронировании возвратных услуг']
 ];
 const PLANS={short:{title:'Компактный маршрут',nights:[3,3,2,2,2,5,2,1,4,2,1,3]},medium:{title:'Большое путешествие по NZ',nights:[4,4,3,2,2,7,2,2,5,2,2,5]},max:{title:'Расширенное исследование NZ',nights:[4,5,3,2,2,8,2,2,6,3,3,5]}};
-let currentPlan='medium', nights=PLANS.medium.nights.slice(), activeId='auckland', selectedPoi=null, routeLayers=[], branchLayers=[], poiMarkers=[], infraMarkers=[], eventMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], routePoiCache={}, infraLoaded=false, hoverToken=0, baseHoverTimer=null, roadHoverTimer=null, activeRoadLabel=null, roadPoiLoadPromise=null, roadPoiLoadVersion=0, routeVersion=0;
+let currentPlan='medium', nights=PLANS.medium.nights.slice(), activeId='auckland', selectedPoi=null, routeLayers=[], branchLayers=[], poiMarkers=[], infraMarkers=[], eventMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], routePoiCache={}, infraLoaded=false, hoverToken=0, baseHoverTimer=null, roadHoverTimer=null, activeRoadLabel=null, roadPoiLoadPromise=null, roadPoiLoadVersion=0, routeVersion=0, routeRoutesReady=false;
 const CACHE_DAY=86400000;
 function cacheRead(key,maxAge){try{const item=JSON.parse(localStorage.getItem(key)||'null');if(!item||!item.savedAt||Date.now()-item.savedAt>maxAge){localStorage.removeItem(key);return null}return item.value??null}catch(e){return null}}
 function cacheWrite(key,value){try{localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),value}));return true}catch(e){console.warn('Local cache unavailable',e);return false}}
@@ -177,7 +177,7 @@ if(cached&&addCityGeometry(base,cached,false))continue;
 missing.push(base);
 }
 if(!missing.length)return;
-const normalize=name=>String(name||'').toLowerCase().replace(/\\s+(city|district|region|territorial authority)$/i,'').replace(/[^a-z0-9]+/g,' ').trim();
+const normalize=name=>String(name||'').toLowerCase().replace(' city','').replace(' district','').replace(' region','').replace(' territorial authority','').replace(/[^a-z0-9]+/g,' ').trim();
 const aliases=missing.flatMap(b=>b.name.split(' / '));
 const regex=aliases.join('|');
 const q='[out:json][timeout:35];(relation["boundary"="administrative"]["name"~"^('+regex+')( City| District| Region)?$",i];way["place"~"city|town"]["name"~"^('+regex+')$",i];);out geom;';
@@ -258,7 +258,7 @@ let m=L.circleMarker([p[1],p[2]],{radius:7,weight:2,color:'#f7f0ff',fillColor:'#
 m.bindTooltip(p[0],{direction:'top'});
 m._poiData=p;
 m.on('mouseover',()=>{m.setStyle({radius:11,weight:3,color:'#fff',fillColor:'#a58ae8',fillOpacity:1});m.bringToFront();hoverPoi(b,p)});
-m.on('mouseout',()=>{m.setStyle({radius:7,weight:2,color:'#f7f0ff',fillColor:'#7452b7',fillOpacity:1})});
+m.on('mouseout',()=>{if(selectedPoi===p)m.setStyle({radius:12,weight:3,color:'#fff',fillColor:'#aa91ed',fillOpacity:1});else m.setStyle({radius:7,weight:2,color:'#f7f0ff',fillColor:'#7452b7',fillOpacity:1})});
 m.on('click',()=>{showPoi(b,p);});
 poiMarkers.push(m);
 });
@@ -289,7 +289,7 @@ info.innerHTML='<b>'+p[0]+'</b><br>'+p[3]+'<div style="margin-top:7px">'+fmt(km)
 function formatDuration(min){return min<60?Math.round(min)+' мин':Math.floor(min/60)+' ч '+Math.round(min%60)+' мин'}
 
 async function routeMain(){
-const thisVersion=++routeVersion;
+const thisVersion=++routeVersion;routeRoutesReady=false;
 clearLayers(routeLayers);clearLayers(transitMarkers);
 routeData=[];routePoiCache={};roadPoiLoadPromise=null;activeRoadLabel=null;
 let ds=dates(),totalKm=0,totalMin=0,ok=0;
@@ -320,6 +320,7 @@ await road(picton,ds[i+1],'Picton → '+ds[i+1].name,'south');
 }catch(e){console.warn('Routing failed',i,e)}
 }
 if(thisVersion!==routeVersion)return;
+routeRoutesReady=true;
 let planned=totalMin*1.2;
 $('kmTotal').textContent=fmt(totalKm);$('driveTotal').textContent=Math.round(planned/60)+' ч';$('mapStatus').textContent=ok+' дорожных участков · OSRM';
 prefetchRoadPOIs(thisVersion);
@@ -371,7 +372,7 @@ if(roadPoiLoadPromise&&roadPoiLoadVersion===version)return roadPoiLoadPromise;
 roadPoiLoadVersion=version;
 roadPoiLoadPromise=(async()=>{
 const grouped={north:routeData.filter(x=>x.island==='north'),south:routeData.filter(x=>x.island==='south')};
-const result={};routeData.forEach(x=>result[x.label]=[]);
+const result={};routeData.forEach(x=>result[x.label]=[]);let totalFound=0;
 for(const island of ['north','south']){
 if(version!==routeVersion)return;
 const entries=grouped[island];if(!entries.length)continue;
@@ -379,7 +380,7 @@ const routeSamples=entries.map(entry=>({entry,samples:routeSamplePoints(entry)})
 const points=routeSamples.flatMap(x=>x.samples);
 if(!points.length)continue;
 const path=points.map(p=>p[0].toFixed(5)+','+p[1].toFixed(5)).join(',');
-const q='[out:json][timeout:45];(nwr(around:4000,'+path+')["amenity"~"fuel|cafe|restaurant|fast_food|toilets"];nwr(around:4000,'+path+')["tourism"~"viewpoint|attraction"];nwr(around:4000,'+path+')["shop"~"supermarket|convenience"];);out center tags;';
+const q='[out:json][timeout:45];(nwr["amenity"~"fuel|cafe|restaurant|fast_food|toilets"](around:4000,'+path+');nwr["tourism"~"viewpoint|attraction"](around:4000,'+path+');nwr["shop"~"supermarket|convenience"](around:4000,'+path+'););out center tags;';
 const data=await fetchOverpass(q);
 if(version!==routeVersion)return;
 const seen=new Set();
@@ -393,10 +394,11 @@ const d=pointDistanceKm(lat,lon,point);if(d<bestDistance){bestDistance=d;best=ro
 if(!best||bestDistance>8)return;
 const amenity=t.amenity||'',tourism=t.tourism||'',shop=t.shop||'';
 const category=amenity==='fuel'?'Заправка':amenity==='cafe'?'Кафе':amenity==='restaurant'?'Ресторан':amenity==='fast_food'?'Быстрая еда':amenity==='toilets'?'Туалет':tourism==='viewpoint'?'Смотровая площадка':tourism==='attraction'?'Достопримечательность':shop==='supermarket'?'Супермаркет':shop==='convenience'?'Магазин':'Остановка';
-result[best.label].push({id,lat,lon,name:t.name||category,category,amenity,tourism,shop,opening_hours:t.opening_hours||'',cuisine:t.cuisine||'',brand:t.brand||'',distance:bestDistance});
+result[best.label].push({id,lat,lon,name:t.name||category,category,amenity,tourism,shop,opening_hours:t.opening_hours||'',cuisine:t.cuisine||'',brand:t.brand||'',distance:bestDistance});totalFound++;
 });
 }
 if(version!==routeVersion)return;
+if(totalFound===0)throw Error('Overpass returned no route-side POIs; empty response was not cached');
 routePoiCache=result;cacheWrite(storageKey,result);
 if(activeRoadLabel)renderRoadsidePois(activeRoadLabel);
 })().catch(e=>{
@@ -429,7 +431,7 @@ async function showRouteStops(geometry,label){
 activeRoadLabel=label;clearTimeout(roadHoverTimer);
 if(routePoiCache[label]){renderRoadsidePois(label);return}
 const info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+label+'</b><br>Загружаем остановки вдоль маршрута…';
-/* POIs are prefetched once the complete road itinerary has been routed. */
+if(routeRoutesReady&&!roadPoiLoadPromise)prefetchRoadPOIs();
 }
 
 function showLeg(title,body){let el=$('routeInfo');el.classList.add('show');el.innerHTML='<b>'+title+'</b><br>'+body}
