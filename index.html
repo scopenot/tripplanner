@@ -157,9 +157,9 @@ let airport=index===0?'<span class="airport-icon" title="Прилёт">🛬</spa
 return '<span class="base-order">'+num+'</span>'+base.name+' <span class="stay-count">🛏 ×'+nights[index]+'</span>'+airport;
 }
 const CITY_CALLOUT_OFFSETS={
-auckland:[118,-34],rotorua:[-118,38],gisborne:[116,-34],napier:[-116,36],
-wellington:[118,-38],nelson:[-118,-34],hokitika:[116,-30],franz:[-116,35],
-cromwell:[116,42],teanau:[-116,-45],twizel:[116,-42],christchurch:[-116,35]
+auckland:[-155,-50],rotorua:[-135,25],gisborne:[-135,-50],napier:[135,75],
+wellington:[-135,-25],nelson:[-135,25],hokitika:[-135,25],franz:[135,-75],
+cromwell:[135,-75],teanau:[135,50],twizel:[-135,50],christchurch:[135,50]
 };
 function cityCalloutOffset(base){const v=CITY_CALLOUT_OFFSETS[base.id]||[110,-30];return L.point(v[0],v[1])}
 function cityCalloutEdge(base,offset){
