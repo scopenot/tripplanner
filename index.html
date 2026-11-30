@@ -386,7 +386,7 @@ const q='[out:json][timeout:45];(nwr["amenity"~"fuel|cafe|restaurant|fast_food|t
 let data;
 try{data=await fetchOverpass(q)}catch(e){allRegionsOk=false;entries.forEach(entry=>result[entry.label]=null);console.warn('POI region lookup failed',island,e);continue}
 if(version!==routeVersion)return;
-const seen=new Set();
+const seen=new Set();let regionFound=0;
 (data.elements||[]).forEach(el=>{
 const lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon,t=el.tags||{},id=el.type+'/'+el.id;
 if(!Number.isFinite(lat)||!Number.isFinite(lon)||seen.has(id))return;seen.add(id);
@@ -397,8 +397,9 @@ const d=pointDistanceKm(lat,lon,point);if(d<bestDistance){bestDistance=d;best=ro
 if(!best||bestDistance>8)return;
 const amenity=t.amenity||'',tourism=t.tourism||'',shop=t.shop||'';
 const category=amenity==='fuel'?'Заправка':amenity==='cafe'?'Кафе':amenity==='restaurant'?'Ресторан':amenity==='fast_food'?'Быстрая еда':amenity==='toilets'?'Туалет':tourism==='viewpoint'?'Смотровая площадка':tourism==='attraction'?'Достопримечательность':shop==='supermarket'?'Супермаркет':shop==='convenience'?'Магазин':'Остановка';
-result[best.label].push({id,lat,lon,name:t.name||category,category,amenity,tourism,shop,opening_hours:t.opening_hours||'',cuisine:t.cuisine||'',brand:t.brand||'',distance:bestDistance});totalFound++;
+result[best.label].push({id,lat,lon,name:t.name||category,category,amenity,tourism,shop,opening_hours:t.opening_hours||'',cuisine:t.cuisine||'',brand:t.brand||'',distance:bestDistance});totalFound++;regionFound++;
 });
+if(regionFound===0){allRegionsOk=false;entries.forEach(entry=>result[entry.label]=null)}
 }
 if(version!==routeVersion)return;
 if(totalFound===0)throw Error('Overpass returned no route-side POIs; empty response was not cached');
