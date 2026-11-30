@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--bg:#0b1716;--panel:#102320;--panel2:#19342f;--line:#31534b;--muted:#a0bdb3;--text:#effaf4;--accent:#73e0bd;--gold:#e6c27a;--blue:#78c9d0;--danger:#ef927f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,select,input{font:inherit}button{cursor:pointer;color:inherit}.app{height:100vh;min-height:650px;display:grid;grid-template-rows:66px minmax(0,1fr);overflow:hidden}.top{display:flex;align-items:center;gap:22px;padding:0 22px;border-bottom:1px solid var(--line);background:#10211e;z-index:500}.brand{font-weight:750;letter-spacing:.02em;font-size:16px;white-space:nowrap}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:12px}.topright{margin-left:auto;display:flex;align-items:center;gap:10px}.select,.btn{background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 12px}.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);color:#08221d;border-color:var(--accent);font-weight:700}.main{display:grid;grid-template-columns:390px minmax(0,1fr);min-height:0}.sidebar{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;z-index:400}.sidehead{padding:17px 18px 12px;border-bottom:1px solid var(--line)}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--accent);font-weight:750}.sidehead h1{font-size:20px;margin:5px 0 2px}.sidehead p{color:var(--muted);font-size:12px;margin:0}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:12px 14px 9px;border-bottom:0}.metric{background:linear-gradient(145deg,#21483c,#18372f);border:1px solid #315d4d;padding:9px 10px;border-radius:10px}.metric b{display:block;font-size:17px}.metric small{font-size:10px;color:var(--muted)}.tabs{display:flex;gap:4px;padding:9px 12px;border-bottom:1px solid var(--line)}.tab{border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:7px;font-size:12px}.tab.active{background:#263b47;color:var(--accent)}.scroll{overflow:auto;padding:10px 12px 24px;min-height:0}.stop{border:1px solid var(--line);background:#151f2b;border-radius:10px;margin-bottom:8px;overflow:hidden}.stop.active{border-color:var(--accent);box-shadow:0 0 0 1px #69d5bd20}.stophead{display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;padding:10px;cursor:pointer}.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#28423f;color:var(--accent);font-weight:750;font-size:12px}.stopname{font-weight:700}.stopmeta{font-size:11px;color:var(--muted)}.nights{display:flex;align-items:center;gap:5px}.nights button{width:25px;height:25px;border:1px solid #376556;border-radius:8px;background:linear-gradient(145deg,#21483c,#18372f);color:#a8efd1;box-shadow:inset 0 1px #ffffff12}.nights button:hover{background:#2b604e;border-color:#76d8b7}.nights strong{min-width:12px;text-align:center;font-size:12px}.stopbody{padding:0 11px 11px 53px;color:#b8c5d2;font-size:12px}.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.chip{font-size:10px;padding:4px 7px;background:#223342;border-radius:5px;color:#c4d5e1}.chip.poi{cursor:pointer}.chip.poi:hover{background:#31534f;color:#b7f4e4}.detail h3{margin:2px 0 8px;font-size:16px}.detail p{color:#bdc9d5;font-size:12px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.detailbox{background:#1b2937;padding:9px;border-radius:8px}.detailbox small{display:block;color:var(--muted);font-size:10px}.detailbox b{font-size:12px}.mapwrap{position:relative;min-width:0;min-height:0;background:#dcece3}#map{height:100%;width:100%;background:#dce4e5}.mapbadge{position:absolute;top:14px;left:14px;z-index:500;background:#101a25eF;border:1px solid #40505e;border-radius:9px;padding:9px 12px;font-size:11px;box-shadow:0 5px 20px #0002}.mapbadge b{color:var(--accent)}.legend{position:absolute;right:14px;bottom:48px;top:auto;z-index:500;background:#101a25ed;border:1px solid #40505e;border-radius:9px;padding:10px 12px;font-size:11px;color:#c2ced8}.legend div{display:flex;align-items:center;gap:7px;margin:4px 0}.dot{display:inline-block;border-radius:50%;background:#ed8e45;border:2px solid white}.dot.big{width:16px;height:16px;background:transparent;border:2px solid #43c5a0;opacity:.95}.dot.small{width:9px;height:9px}.stopkey{width:9px;height:9px;border-radius:50%;display:inline-block;border:2px solid #fff}.stopkey.fuel{background:#477bd1}.stopkey.cafe{background:#9a63bf}.stopkey.view{background:#d18b36}.routekey{width:20px;border-top:3px solid #e6a84d}.branchkey{width:20px;border-top:2px dashed #47a8c8}.bottom{border-top:1px solid var(--line);background:#101720;display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:20px;padding:14px 20px;align-items:center}.bottom h4{margin:0 0 7px;font-size:11px;color:var(--muted);font-weight:600}.bigval{font-size:19px;font-weight:750}.smallline{color:var(--muted);font-size:11px}.costline{display:flex;justify-content:space-between;font-size:11px;margin:3px 0;color:#c3ced8}.costline b{color:var(--text)}.event{border-left:3px solid var(--gold);padding:7px 9px;background:#202b36;border-radius:0 7px 7px 0;margin:6px 0;font-size:11px}.event small{display:block;color:var(--muted)}.layerrow{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:9px}.layerrow label{display:flex;align-items:center;gap:4px;cursor:pointer}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#15212c;color:#edf3f8}.leaflet-popup-content{margin:12px 14px}.popup h3{margin:0 0 5px;font-size:14px}.popup p{margin:4px 0;color:#b8c7d4;font-size:11px}.popup button{background:#284a48;border:1px solid #3c7268;border-radius:6px;padding:5px 8px;margin-top:5px;font-size:11px}.leaflet-tooltip{background:#102720;color:#f2fff8;border:1px solid #47776a;box-shadow:0 3px 10px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,select,input{font:inherit}button{cursor:pointer;color:inherit}.app{height:100vh;min-height:650px;display:grid;grid-template-rows:66px minmax(0,1fr);overflow:hidden}.top{display:flex;align-items:center;gap:22px;padding:0 22px;border-bottom:1px solid var(--line);background:#10211e;z-index:500}.brand{font-weight:750;letter-spacing:.02em;font-size:16px;white-space:nowrap}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:12px}.topright{margin-left:auto;display:flex;align-items:center;gap:10px}.select,.btn{background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 12px}.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);color:#08221d;border-color:var(--accent);font-weight:700}.main{display:grid;grid-template-columns:390px minmax(0,1fr);min-height:0}.sidebar{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;z-index:400}.sidehead{padding:17px 18px 12px;border-bottom:1px solid var(--line)}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--accent);font-weight:750}.sidehead h1{font-size:20px;margin:5px 0 2px}.sidehead p{color:var(--muted);font-size:12px;margin:0}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:12px 14px 9px;border-bottom:0}.metric{background:linear-gradient(145deg,#21483c,#18372f);border:1px solid #315d4d;padding:9px 10px;border-radius:10px}.metric b{display:block;font-size:17px}.metric small{font-size:10px;color:var(--muted)}.tabs{display:flex;gap:4px;padding:9px 12px;border-bottom:1px solid var(--line)}.tab{border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:7px;font-size:12px}.tab.active{background:#263b47;color:var(--accent)}.scroll{overflow:auto;padding:10px 12px 24px;min-height:0}.stop{border:1px solid var(--line);background:#151f2b;border-radius:10px;margin-bottom:8px;overflow:hidden}.stop.active{border-color:var(--accent);box-shadow:0 0 0 1px #69d5bd20}.stophead{display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;padding:10px;cursor:pointer}.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#28423f;color:var(--accent);font-weight:750;font-size:12px}.stopname{font-weight:700}.stopmeta{font-size:11px;color:var(--muted)}.nights{display:flex;align-items:center;gap:5px}.nights button{width:25px;height:25px;border:1px solid #376556;border-radius:8px;background:linear-gradient(145deg,#21483c,#18372f);color:#a8efd1;box-shadow:inset 0 1px #ffffff12}.nights button:hover{background:#2b604e;border-color:#76d8b7}.nights strong{min-width:12px;text-align:center;font-size:12px}.stopbody{padding:0 11px 11px 53px;color:#b8c5d2;font-size:12px}.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.chip{font-size:10px;padding:4px 7px;background:#223342;border-radius:5px;color:#c4d5e1}.chip.poi{cursor:pointer}.chip.poi:hover{background:#31534f;color:#b7f4e4}.detail h3{margin:2px 0 8px;font-size:16px}.detail p{color:#bdc9d5;font-size:12px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.detailbox{background:#1b2937;padding:9px;border-radius:8px}.detailbox small{display:block;color:var(--muted);font-size:10px}.detailbox b{font-size:12px}.mapwrap{position:relative;min-width:0;min-height:0;background:#dcece3}#map{height:100%;width:100%;background:#dce4e5}.mapbadge{position:absolute;top:14px;left:14px;z-index:500;background:#101a25eF;border:1px solid #40505e;border-radius:9px;padding:9px 12px;font-size:11px;box-shadow:0 5px 20px #0002}.mapbadge b{color:var(--accent)}.legend{position:absolute;right:14px;bottom:48px;top:auto;z-index:500;background:#101a25ed;border:1px solid #40505e;border-radius:9px;padding:10px 12px;font-size:11px;color:#c2ced8}.legend div{display:flex;align-items:center;gap:7px;margin:4px 0}.dot{display:inline-block;border-radius:50%;background:#ed8e45;border:2px solid white}.dot.big{width:16px;height:16px;background:transparent;border:2px solid #43c5a0;opacity:.95}.dot.small{width:9px;height:9px}.stopkey{width:9px;height:9px;border-radius:50%;display:inline-block;border:2px solid #fff}.stopkey.fuel{background:#477bd1}.stopkey.cafe{background:#9a63bf}.stopkey.view{background:#d18b36}.routekey{width:20px;border-top:3px solid #e6a84d}.branchkey{width:20px;border-top:2px dashed #47a8c8}.bottom{border-top:1px solid var(--line);background:#101720;display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:20px;padding:14px 20px;align-items:center}.bottom h4{margin:0 0 7px;font-size:11px;color:var(--muted);font-weight:600}.bigval{font-size:19px;font-weight:750}.smallline{color:var(--muted);font-size:11px}.costline{display:flex;justify-content:space-between;font-size:11px;margin:3px 0;color:#c3ced8}.costline b{color:var(--text)}.event{border-left:3px solid var(--gold);padding:7px 9px;background:#202b36;border-radius:0 7px 7px 0;margin:6px 0;font-size:11px}.event small{display:block;color:var(--muted)}.layerrow{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:9px}.layerrow label{display:flex;align-items:center;gap:4px;cursor:pointer}.leaflet-popup-content-wrapper{background:rgba(19,24,39,.96);color:#f3f1fa;border:1px solid #69548f;border-radius:15px;box-shadow:0 14px 36px #08061166;backdrop-filter:blur(12px)}.leaflet-popup-tip{background:#19162a;border:1px solid #69548f;box-shadow:none}.leaflet-popup-content{margin:13px 15px;min-width:170px}.leaflet-popup-close-button{color:#cbb9ee!important;font-size:18px!important}.leaflet-interactive:focus{outline:none!important}.leaflet-popup-tip-container{filter:drop-shadow(0 3px 4px #08061155)}.popup h3{margin:0 0 5px;font-size:14px}.popup p{margin:4px 0;color:#b8c7d4;font-size:11px}.popup button{background:#284a48;border:1px solid #3c7268;border-radius:6px;padding:5px 8px;margin-top:5px;font-size:11px}.leaflet-tooltip{background:#102720;color:#f2fff8;border:1px solid #47776a;box-shadow:0 3px 10px #0003}
 .leaflet-tooltip:before{border-top-color:#47776a}
 .leaflet-tooltip.route-label{background:transparent;color:#174b3c;border:0;border-radius:0;padding:1px 3px;font-size:11px;font-weight:850;letter-spacing:.01em;text-shadow:-1px -1px 0 #f4fff8,1px -1px 0 #f4fff8,-1px 1px 0 #f4fff8,1px 1px 0 #f4fff8,0 1px 5px #fff;box-shadow:none}
 .leaflet-tooltip.route-label:before{display:none}.leaflet-tooltip.route-label.route-hover{font-size:13px;color:#0b7056}
@@ -113,7 +113,13 @@ const EVENTS=[
 ['Easter','26–29 марта','New Zealand','neutral','После окончания поездки; учитывать при бронировании возвратных услуг']
 ];
 const PLANS={short:{title:'Компактный маршрут',nights:[3,3,2,2,2,5,2,1,4,2,1,3]},medium:{title:'Большое путешествие по NZ',nights:[4,4,3,2,2,7,2,2,5,2,2,5]},max:{title:'Расширенное исследование NZ',nights:[4,5,3,2,2,8,2,2,6,3,3,5]}};
-let currentPlan='medium', nights=PLANS.medium.nights.slice(), activeId='auckland', selectedPoi=null, routeLayers=[], branchLayers=[], poiMarkers=[], infraMarkers=[], eventMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], infraLoaded=false, routeStopCache={}, hoverToken=0, baseHoverTimer=null, roadHoverTimer=null, activeRoadLabel=null;
+let currentPlan='medium', nights=PLANS.medium.nights.slice(), activeId='auckland', selectedPoi=null, routeLayers=[], branchLayers=[], poiMarkers=[], infraMarkers=[], eventMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], routePoiCache={}, infraLoaded=false, hoverToken=0, baseHoverTimer=null, roadHoverTimer=null, activeRoadLabel=null, roadPoiLoadPromise=null, roadPoiLoadVersion=0, routeVersion=0;
+const CACHE_DAY=86400000;
+function cacheRead(key,maxAge){try{const item=JSON.parse(localStorage.getItem(key)||'null');if(!item||!item.savedAt||Date.now()-item.savedAt>maxAge){localStorage.removeItem(key);return null}return item.value??null}catch(e){return null}}
+function cacheWrite(key,value){try{localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),value}));return true}catch(e){console.warn('Local cache unavailable',e);return false}}
+function hashText(value){let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+function compactRing(ring,maxPoints=1000){if(!Array.isArray(ring)||ring.length<=maxPoints)return ring;const step=Math.ceil((ring.length-1)/(maxPoints-1)),out=[];for(let i=0;i<ring.length-1;i+=step)out.push(ring[i]);out.push(ring[ring.length-1]);return out}
+function compactGeometry(geometry){if(!geometry)return geometry;if(geometry.type==='Polygon')return {...geometry,coordinates:geometry.coordinates.map(r=>compactRing(r))};if(geometry.type==='MultiPolygon')return {...geometry,coordinates:geometry.coordinates.map(poly=>poly.map(r=>compactRing(r)))};return geometry}
 const map=L.map('map',{scrollWheelZoom:true,zoomControl:false}).setView([-41.2,172.8],5);L.control.zoom({position:'topright'}).addTo(map);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
 const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('ru-RU'), money=n=>'NZ$'+fmt(n);
@@ -129,6 +135,7 @@ if(cityBoundaryLayers.some(x=>x.id===b.id))return;
 let group=L.layerGroup().addTo(map);
 let placeholder=L.circle([b.lat,b.lon],{radius:2200+b.n*420,weight:1,color:'#493078',fillColor:'#9575cd',fillOpacity:.025,dashArray:'4 8'}).addTo(group);
 let label=L.tooltip({permanent:true,direction:'center',className:'base-label',opacity:1}).setLatLng([b.lat,b.lon]).setContent(cityLabelContent(b)).addTo(group);
+group._stayLabel=label;
 [placeholder,label].forEach(m=>{
 m.on('click',()=>selectBase(b.id));
 m.on('mouseover',()=>{placeholder.setStyle({fillOpacity:.08,color:'#59408a',weight:2});previewBase(b)});
@@ -137,12 +144,13 @@ m.on('mouseout',()=>{placeholder.setStyle({fillOpacity:.025,color:'#493078',weig
 baseMarkers[b.id]=group;
 });
 }
+
 function cityLabelContent(base){
 let index=BASES.findIndex(x=>x.id===base.id),num=String(index+1).padStart(2,'0');
-let badge=index===0?' ✈ ARRIVAL':index===BASES.length-1?' ✈ DEPARTURE':'';
-return num+' · '+base.name+' <span>'+nights[index]+' NIGHTS'+badge+'</span>';
+let airport=index===0?'<span class="airport-icon" title="Прилёт">🛬</span>':index===BASES.length-1?'<span class="airport-icon" title="Вылет">🛫</span>':'';
+return '<span class="base-order">'+num+'</span>'+base.name+' <span class="stay-count">🛏 ×'+nights[index]+'</span>'+airport;
 }
-function addCityGeometry(base,geometry){
+function addCityGeometry(base,geometry,persist=true){
 if(!geometry||!['Polygon','MultiPolygon'].includes(geometry.type))return false;
 if(baseMarkers[base.id]){map.removeLayer(baseMarkers[base.id]);delete baseMarkers[base.id]}
 let layer=L.geoJSON(geometry,{style:{color:'#493078',weight:3,opacity:.96,fillColor:'#9575cd',fillOpacity:.075}});
@@ -153,37 +161,56 @@ part.on('click',()=>selectBase(base.id));
 });
 layer.addTo(map);
 let label=L.tooltip({permanent:true,direction:'center',className:'base-label',opacity:1}).setLatLng([base.lat,base.lon]).setContent(cityLabelContent(base)).addTo(map);
-cityBoundaryLayers.push({id:base.id,layer,label});return true;
+cityBoundaryLayers.push({id:base.id,layer,label});
+if(persist)cacheWrite('nztrip:city-boundary:v3:'+base.id,compactGeometry(geometry));
+return true;
 }
-function refreshCityLabels(){cityBoundaryLayers.forEach(x=>{let b=BASES.find(v=>v.id===x.id);if(b)x.label.setContent(cityLabelContent(b))})}
+function refreshCityLabels(){
+cityBoundaryLayers.forEach(x=>{let b=BASES.find(v=>v.id===x.id);if(b)x.label.setContent(cityLabelContent(b))});
+Object.keys(baseMarkers).forEach(id=>{let group=baseMarkers[id],base=BASES.find(b=>b.id===id);if(base&&group._stayLabel)group._stayLabel.setContent(cityLabelContent(base))});
+}
 async function loadCityContours(){
-const names='Auckland|Rotorua|Gisborne|Napier|Wellington|Nelson|Richmond|Hokitika|Franz Josef|Cromwell|Te Anau|Twizel|Christchurch';
-const q='[out:json][timeout:25];(relation["boundary"="administrative"]["name"~"^('+names+')$"];way["place"~"city|town"]["name"~"^('+names+')$"];);out geom;';
+const missing=[];
+for(const base of BASES){
+const cached=cacheRead('nztrip:city-boundary:v3:'+base.id,365*CACHE_DAY);
+if(cached&&addCityGeometry(base,cached,false))continue;
+missing.push(base);
+}
+if(!missing.length)return;
+const normalize=name=>String(name||'').toLowerCase().replace(/\\b(city|district|region|territorial authority)\\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const aliases=missing.flatMap(b=>b.name.split(' / '));
+const regex=aliases.join('|');
+const q='[out:json][timeout:35];(relation["boundary"="administrative"]["name"~"^('+regex+')( City| District| Region)?$",i];way["place"~"city|town"]["name"~"^('+regex+')$",i];);out geom;';
 const loaded=new Set();
 try{
-const r=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q));
-if(!r.ok)throw Error('Overpass '+r.status);
-const data=await r.json();
+const data=await fetchOverpass(q);
 (data.elements||[]).forEach(el=>{
-const name=el.tags?.name||'',base=BASES.find(b=>b.name===name||b.name.split(' / ').includes(name));
+const name=el.tags?.name||'',n=normalize(name);
+const base=missing.find(b=>b.name.split(' / ').some(alias=>normalize(alias)===n)||n.startsWith(normalize(b.name.split(' / ')[0])+' '));
 if(!base)return;
-if(el.type==='way'&&el.geometry?.length>3){if(addCityGeometry(base,{type:'Polygon',coordinates:[el.geometry.map(p=>[p.lon,p.lat])]}))loaded.add(base.id)}
+if(el.type==='way'&&el.geometry?.length>3){
+if(addCityGeometry(base,{type:'Polygon',coordinates:[el.geometry.map(p=>[p.lon,p.lat])]}))loaded.add(base.id);
+}
 if(el.type==='relation'&&el.members){
 const rings=el.members.filter(m=>m.role==='outer'&&m.geometry?.length>3).map(m=>m.geometry.map(p=>[p.lon,p.lat]));
 if(rings.length&&addCityGeometry(base,{type:'MultiPolygon',coordinates:rings.map(r=>[r])}))loaded.add(base.id);
 }
 });
 }catch(e){console.warn('Overpass city contours unavailable; using Nominatim fallback',e)}
-for(const base of BASES){
+for(const base of missing){
 if(loaded.has(base.id))continue;
 try{
-const query=encodeURIComponent(base.name.split(' / ')[0]+' New Zealand');
-const r=await fetch('https://nominatim.openstreetmap.org/search?q='+query+'&format=jsonv2&polygon_geojson=1&limit=1');
-if(r.ok){const results=await r.json();if(addCityGeometry(base,results?.[0]?.geojson))loaded.add(base.id)}
+const query=encodeURIComponent(base.name.split(' / ')[0]+', New Zealand');
+const r=await fetch('https://nominatim.openstreetmap.org/search?q='+query+'&format=jsonv2&polygon_geojson=1&limit=5');
+if(r.ok){
+const results=await r.json(),hit=results.find(x=>x.geojson&&['Polygon','MultiPolygon'].includes(x.geojson.type));
+if(hit&&addCityGeometry(base,hit.geojson))loaded.add(base.id);
+}
 }catch(e){console.warn('No settlement polygon for '+base.name,e)}
 await new Promise(resolve=>setTimeout(resolve,1100));
 }
 }
+
 function selectBase(id){activeId=id;selectedPoi=null;clearBranch();hideRouteStops();clearBasePreview();renderAll();map.panTo([BASES.find(b=>b.id===id).lat,BASES.find(b=>b.id===id).lon])}
 function clearBasePreview(){clearTimeout(baseHoverTimer);baseHoverTimer=setTimeout(()=>{hoverToken++;clearLayers(branchLayers);$('routeInfo').classList.remove('show')},180)}
 function previewBase(b){
@@ -229,15 +256,16 @@ let b=BASES.find(x=>x.id===activeId);
 b.poi.forEach((p,i)=>{
 let m=L.circleMarker([p[1],p[2]],{radius:7,weight:2,color:'#f7f0ff',fillColor:'#7452b7',fillOpacity:1}).addTo(map);
 m.bindTooltip(p[0],{direction:'top'});
-m.on('mouseover',()=>{m.setStyle({radius:8,weight:3,fillColor:'#8068bd'});hoverPoi(b,p)});
-m.on('mouseout',()=>{m.setStyle({radius:7,weight:2,fillColor:'#7452b7'})});
+m._poiData=p;
+m.on('mouseover',()=>{m.setStyle({radius:11,weight:3,color:'#fff',fillColor:'#a58ae8',fillOpacity:1});m.bringToFront();hoverPoi(b,p)});
+m.on('mouseout',()=>{m.setStyle({radius:7,weight:2,color:'#f7f0ff',fillColor:'#7452b7',fillOpacity:1})});
 m.on('click',()=>{showPoi(b,p);});
 poiMarkers.push(m);
 });
 }
 function renderEventLayer(){clearLayers(eventMarkers);if(!$('eventLayer').checked)return;EVENTS.forEach((e,i)=>{let b=BASES.find(x=>x.name===e[2])||BASES.find(x=>e[2]==='Wānaka'&&x.id==='cromwell')||BASES.find(x=>e[2]==='Waikato'&&x.id==='rotorua')||BASES.find(x=>e[2]==='New Zealand'&&x.id==='christchurch');if(!b)return;let m=L.circleMarker([b.lat,b.lon],{radius:9,weight:2,color:'#fff',fillColor:e[3]==='avoid'?'#d66e67':'#e6bc71',fillOpacity:.9,dashArray:'3 3'}).addTo(map);m.bindPopup('<div class="popup"><h3>'+e[0]+'</h3><p>'+e[1]+' · '+e[2]+'</p><p>'+e[4]+'</p></div>');eventMarkers.push(m)})}
 function showPoi(b,p){
-selectedPoi=p;
+selectedPoi=p;poiMarkers.forEach(m=>{if(m._poiData===p)m.setStyle({radius:12,weight:3,color:'#fff',fillColor:'#aa91ed',fillOpacity:1});else m.setStyle({radius:7,weight:2,color:'#f7f0ff',fillColor:'#7452b7',fillOpacity:1})});
 map.flyTo([p[1],p[2]],Math.max(map.getZoom(),8));
 hoverPoi(b,p);
 L.popup().setLatLng([p[1],p[2]]).setContent('<div class="popup"><h3>'+p[0]+'</h3><p>'+p[3]+'</p><p>Маршрут от базы '+b.name+'</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p[0]+' New Zealand')+'">Отзывы, фото и актуальная информация ↗</a></p></div>').openOn(map);
@@ -261,18 +289,21 @@ info.innerHTML='<b>'+p[0]+'</b><br>'+p[3]+'<div style="margin-top:7px">'+fmt(km)
 function formatDuration(min){return min<60?Math.round(min)+' мин':Math.floor(min/60)+' ч '+Math.round(min%60)+' мин'}
 
 async function routeMain(){
-clearLayers(routeLayers);
+const thisVersion=++routeVersion;
+clearLayers(routeLayers);clearLayers(transitMarkers);
+routeData=[];routePoiCache={};roadPoiLoadPromise=null;activeRoadLabel=null;
 let ds=dates(),totalKm=0,totalMin=0,ok=0;
 $('mapStatus').textContent='Прокладываем дороги…';
-async function road(from,to,label){
+async function road(from,to,label,island){
 let url='https://router.project-osrm.org/route/v1/driving/'+from.lon+','+from.lat+';'+to.lon+','+to.lat+'?overview=full&geometries=geojson';
 let res=await fetch(url),j=await res.json();if(!j.routes||!j.routes.length)throw Error('route');
 let r=j.routes[0],km=r.distance/1000,min=r.duration/60;totalKm+=km;totalMin+=min;
+routeData.push({label,island,km,geometry:r.geometry});
 let l=L.geoJSON(r.geometry,{style:{color:'#247d63',weight:5,opacity:.92,lineCap:'round',lineJoin:'round'}}).addTo(map);
 let coords=r.geometry.coordinates,mid=coords[Math.floor(coords.length/2)];
 let routeTip=L.tooltip({permanent:true,direction:'center',className:'route-label',opacity:1}).setLatLng([mid[1],mid[0]]).setContent(fmt(km)+' км · '+formatDuration(min)).addTo(map);
-l.on('mouseover',()=>{clearTimeout(roadHoverTimer);l.setStyle({color:'#2d8c6f',weight:7,opacity:1});routeTip.getElement()?.classList.add('route-hover');routeTip.setContent(fmt(km)+' км · '+formatDuration(min));showRouteStops(r.geometry,label)});
-l.on('mouseout',()=>{l.setStyle({color:'#247d63',weight:5,opacity:.92});routeTip.getElement()?.classList.remove('route-hover');clearTimeout(roadHoverTimer);roadHoverTimer=setTimeout(()=>{clearLayers(transitMarkers)},650)});
+l.on('mouseover',()=>{clearTimeout(roadHoverTimer);activeRoadLabel=label;l.setStyle({color:'#2d8c6f',weight:7,opacity:1});routeTip.getElement()?.classList.add('route-hover');routeTip.setContent(fmt(km)+' км · '+formatDuration(min));showRouteStops(r.geometry,label)});
+l.on('mouseout',()=>{l.setStyle({color:'#247d63',weight:5,opacity:.92});routeTip.getElement()?.classList.remove('route-hover');clearTimeout(roadHoverTimer);roadHoverTimer=setTimeout(()=>{if(activeRoadLabel===label){clearLayers(transitMarkers);$('routeInfo').classList.remove('show');activeRoadLabel=null}},1000)});
 l.on('click',()=>showLeg(label,fmt(km)+' км · '+formatDuration(min)+' по OSRM. Планировать около '+formatDuration(min*1.2)+' (+20%), не считая остановок.'));
 routeLayers.push(l);routeLayers.push(routeTip);ok++;
 }
@@ -284,51 +315,123 @@ let ferry=L.polyline([[ds[i].lat,ds[i].lon],[picton.lat,picton.lon]],{color:'#5c
 ferry.bindTooltip('Паром · около 3 ч 30 мин',{permanent:true,direction:'center',className:'route-label'});
 ferry.on('click',()=>showLeg('Паром Wellington — Picton','Ориентир 3 ч 30 мин на воде. Отдельно проверить тариф автомобиля, расписание и правила возврата у перевозчика.'));
 routeLayers.push(ferry);
-await road(picton,ds[i+1],'Picton → '+ds[i+1].name);
-}else{await road(ds[i],ds[i+1],ds[i].name+' → '+ds[i+1].name)}
+await road(picton,ds[i+1],'Picton → '+ds[i+1].name,'south');
+}else{await road(ds[i],ds[i+1],ds[i].name+' → '+ds[i+1].name,i<4?'north':'south')}
 }catch(e){console.warn('Routing failed',i,e)}
 }
+if(thisVersion!==routeVersion)return;
 let planned=totalMin*1.2;
 $('kmTotal').textContent=fmt(totalKm);$('driveTotal').textContent=Math.round(planned/60)+' ч';$('mapStatus').textContent=ok+' дорожных участков · OSRM';
+prefetchRoadPOIs(thisVersion);
 }
+
 function hideRouteStops(){clearLayers(transitMarkers);$('routeInfo').classList.remove('show')}
 async function fetchOverpass(q){
-const endpoints=['https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];let lastError;
+const endpoints=['https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];
+let lastError;
 for(const endpoint of endpoints){
-try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q)});if(!r.ok)throw Error('Overpass '+r.status);return await r.json()}
-catch(e){lastError=e}
+try{
+const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q)});
+if(!r.ok)throw Error('Overpass '+r.status);
+const data=await r.json();if(data.remark)throw Error(data.remark);
+return data;
+}catch(e){lastError=e;console.warn('Overpass endpoint failed',endpoint,e)}
 }
 throw lastError||Error('Overpass unavailable');
 }
-async function showRouteStops(geometry,label){
-clearLayers(transitMarkers);
-let coords=geometry.coordinates||[],samples=[],count=Math.min(16,coords.length);
-for(let i=0;i<count;i++){let p=coords[Math.round(i*(coords.length-1)/Math.max(1,count-1))];samples.push([p[1],p[0]])}
-let key=label+'|'+samples.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(';');
-let info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+label+'</b><br>Ищу остановки вдоль дороги…';
-try{
-let elements=routeStopCache[key];
-if(!elements){
-let around=samples.map(([lat,lon])=>'nwr(around:2500,'+lat+','+lon+')["amenity"~"fuel|cafe|restaurant|fast_food|toilets"];nwr(around:2500,'+lat+','+lon+')["tourism"~"viewpoint|attraction"];nwr(around:2000,'+lat+','+lon+')["shop"="supermarket"];').join('');
-let data=await fetchOverpass('[out:json][timeout:25];('+around+');out center tags;');elements=data.elements||[];routeStopCache[key]=elements;
+function routeSamplePoints(entry){
+const coords=entry.geometry?.coordinates||[];
+if(!coords.length)return [];
+const count=Math.min(70,Math.max(12,Math.ceil((entry.km||100)/6)));
+const out=[];
+for(let i=0;i<count;i++){
+const p=coords[Math.round(i*(coords.length-1)/Math.max(1,count-1))];
+out.push([p[1],p[0]]);
 }
-let seen=new Set(),shown=0;
-elements.forEach(x=>{
-let lat=x.lat||x.center?.lat,lon=x.lon||x.center?.lon,t=x.tags||{},id=x.type+'/'+x.id;
+return out;
+}
+function pointDistanceKm(lat,lon,point){
+const dy=(lat-point[0])*111.2,dx=(lon-point[1])*111.2*Math.cos(lat*Math.PI/180);
+return Math.hypot(dx,dy);
+}
+function routePoiStorageKey(){
+const signature=routeData.map(x=>x.label+':'+x.km.toFixed(1)+':'+routeSamplePoints(x).map(p=>p.map(v=>v.toFixed(3)).join(',')).join(';')).join('|');
+return 'nztrip:road-pois:v4:'+hashText(signature);
+}
+async function prefetchRoadPOIs(version=routeVersion){
+if(!routeData.length)return;
+const storageKey=routePoiStorageKey();
+const cached=cacheRead(storageKey,30*CACHE_DAY);
+if(cached&&routeData.every(r=>Array.isArray(cached[r.label]))){
+routePoiCache=cached;
+if(activeRoadLabel)renderRoadsidePois(activeRoadLabel);
+return;
+}
+if(roadPoiLoadPromise&&roadPoiLoadVersion===version)return roadPoiLoadPromise;
+roadPoiLoadVersion=version;
+roadPoiLoadPromise=(async()=>{
+const grouped={north:routeData.filter(x=>x.island==='north'),south:routeData.filter(x=>x.island==='south')};
+const result={};routeData.forEach(x=>result[x.label]=[]);
+for(const island of ['north','south']){
+if(version!==routeVersion)return;
+const entries=grouped[island];if(!entries.length)continue;
+const routeSamples=entries.map(entry=>({entry,samples:routeSamplePoints(entry)}));
+const points=routeSamples.flatMap(x=>x.samples);
+if(!points.length)continue;
+const path=points.map(p=>p[0].toFixed(5)+','+p[1].toFixed(5)).join(',');
+const q='[out:json][timeout:45];(nwr(around:4000,'+path+')["amenity"~"fuel|cafe|restaurant|fast_food|toilets"];nwr(around:4000,'+path+')["tourism"~"viewpoint|attraction"];nwr(around:4000,'+path+')["shop"~"supermarket|convenience"];);out center tags;';
+const data=await fetchOverpass(q);
+if(version!==routeVersion)return;
+const seen=new Set();
+(data.elements||[]).forEach(el=>{
+const lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon,t=el.tags||{},id=el.type+'/'+el.id;
 if(!Number.isFinite(lat)||!Number.isFinite(lon)||seen.has(id))return;seen.add(id);
-let name=t.name||t.amenity||t.tourism||t.shop||'Место остановки';
-let category=t.amenity==='fuel'?'Заправка':t.amenity==='cafe'?'Кафе':t.amenity==='restaurant'?'Ресторан':t.amenity==='fast_food'?'Быстрая еда':t.amenity==='toilets'?'Туалет':t.shop==='supermarket'?'Супермаркет':t.tourism==='viewpoint'?'Смотровая площадка':t.tourism==='attraction'?'Достопримечательность':'Остановка';
-let color=t.amenity==='fuel'?'#477bd1':t.tourism==='viewpoint'?'#b18adf':t.shop==='supermarket'?'#36a88a':'#8565bd';
-let m=L.circleMarker([lat,lon],{radius:7,color:'#f7f0ff',weight:2,fillColor:color,fillOpacity:1}).addTo(map);m.bindTooltip(name+' · '+category);m.on('mouseover',()=>clearTimeout(roadHoverTimer));
-m.on('mouseover',()=>m.setStyle({radius:8,weight:3,fillColor:color}));
-m.on('mouseout',()=>m.setStyle({radius:7,weight:2,fillColor:color}));
-m.on('click',()=>L.popup().setLatLng([lat,lon]).setContent('<div class="popup"><h3>'+name+'</h3><p>'+category+'</p><p>'+[t.cuisine,t.opening_hours,t.brand].filter(Boolean).join(' · ')+'</p><p>Источник: OpenStreetMap. Пользовательские рейтинги здесь не доступны.</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name+' New Zealand')+'">Проверить отзывы и фото в Google Maps ↗</a></p></div>').openOn(map));
-transitMarkers.push(m);shown++;
+let best=null,bestDistance=Infinity;
+routeSamples.forEach(route=>route.samples.forEach(point=>{
+const d=pointDistanceKm(lat,lon,point);if(d<bestDistance){bestDistance=d;best=route.entry}
+}));
+if(!best||bestDistance>8)return;
+const amenity=t.amenity||'',tourism=t.tourism||'',shop=t.shop||'';
+const category=amenity==='fuel'?'Заправка':amenity==='cafe'?'Кафе':amenity==='restaurant'?'Ресторан':amenity==='fast_food'?'Быстрая еда':amenity==='toilets'?'Туалет':tourism==='viewpoint'?'Смотровая площадка':tourism==='attraction'?'Достопримечательность':shop==='supermarket'?'Супермаркет':shop==='convenience'?'Магазин':'Остановка';
+result[best.label].push({id,lat,lon,name:t.name||category,category,amenity,tourism,shop,opening_hours:t.opening_hours||'',cuisine:t.cuisine||'',brand:t.brand||'',distance:bestDistance});
 });
-info.innerHTML='<b>'+label+'</b><br>'+shown+' точек остановки вдоль участка<div class="status">Заправки · кафе · рестораны · супермаркеты · смотровые · OSM</div>';
-if(!shown)info.innerHTML+='<div class="status">В этом коридоре OSM не вернул объектов.</div>';
-}catch(e){info.innerHTML='<b>'+label+'</b><br>Сервис POI не ответил. Попробуйте навести ещё раз.';console.warn('Roadside POI query failed',e)}
 }
+if(version!==routeVersion)return;
+routePoiCache=result;cacheWrite(storageKey,result);
+if(activeRoadLabel)renderRoadsidePois(activeRoadLabel);
+})().catch(e=>{
+console.warn('Roadside POI prefetch failed',e);
+if(version===routeVersion&&activeRoadLabel){const info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+activeRoadLabel+'</b><br>Не удалось загрузить остановки. Попробуем при следующем наведении.'}
+}).finally(()=>{if(version===routeVersion)roadPoiLoadPromise=null});
+return roadPoiLoadPromise;
+}
+function renderRoadsidePois(label){
+clearLayers(transitMarkers);
+const pois=routePoiCache[label]||[];
+const info=$('routeInfo');info.classList.add('show');
+if(!pois.length){
+info.innerHTML='<b>'+label+'</b><br>Для этого участка пока нет найденных POI<div class="status">Кэш маршрута сохранён в браузере после успешной загрузки данных OSM.</div>';
+return;
+}
+const colors={Заправка:'#4c8fe0',Кафе:'#9675d1',Ресторан:'#9675d1','Быстрая еда':'#a98bd9',Туалет:'#58b7c5','Смотровая площадка':'#d7ad62','Достопримечательность':'#d7ad62',Супермаркет:'#45ad89',Магазин:'#45ad89'};
+pois.forEach(p=>{
+const color=colors[p.category]||'#9675d1';
+const m=L.circleMarker([p.lat,p.lon],{radius:7,color:'#f7f0ff',weight:2,fillColor:color,fillOpacity:1}).addTo(map);
+m.bindTooltip(p.name+' · '+p.category);
+m.on('mouseover',()=>{clearTimeout(roadHoverTimer);m.setStyle({radius:9,weight:3,fillColor:color})});
+m.on('mouseout',()=>{m.setStyle({radius:7,weight:2,fillColor:color});clearTimeout(roadHoverTimer);roadHoverTimer=setTimeout(()=>{if(activeRoadLabel===label){clearLayers(transitMarkers);$('routeInfo').classList.remove('show');activeRoadLabel=null}},900)});
+m.on('click',()=>L.popup().setLatLng([p.lat,p.lon]).setContent('<div class="popup"><h3>'+p.name+'</h3><p>'+p.category+'</p><p>'+[p.cuisine,p.opening_hours,p.brand].filter(Boolean).join(' · ')+'</p><p>Источник: OpenStreetMap. Пользовательские рейтинги здесь не доступны.</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' New Zealand')+'">Проверить отзывы и фото в Google Maps ↗</a></p></div>').openOn(map));
+transitMarkers.push(m);
+});
+info.innerHTML='<b>'+label+'</b><br>'+pois.length+' мест вдоль маршрута<div class="status">Заправки · кафе · рестораны · супермаркеты · смотровые · OSM · кэш браузера</div>';
+}
+async function showRouteStops(geometry,label){
+activeRoadLabel=label;clearTimeout(roadHoverTimer);
+if(routePoiCache[label]){renderRoadsidePois(label);return}
+const info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+label+'</b><br>Загружаем остановки вдоль маршрута…';
+if(!roadPoiLoadPromise)prefetchRoadPOIs();
+}
+
 function showLeg(title,body){let el=$('routeInfo');el.classList.add('show');el.innerHTML='<b>'+title+'</b><br>'+body}
 function loadInfra(){infraMarkers.forEach(m=>map.removeLayer(m));infraMarkers=[];let b=BASES.find(x=>x.id===activeId),q='[out:json][timeout:20];(node["shop"~"supermarket|convenience"](around:4500,'+b.lat+','+b.lon+');node["amenity"~"fuel|pharmacy|hospital|clinic|laundry|cafe"](around:4500,'+b.lat+','+b.lon+'););out center 80;';fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{infraMarkers.forEach(m=>map.removeLayer(m));infraMarkers=[];(j.elements||[]).forEach(x=>{let lat=x.lat||x.center?.lat,lon=x.lon||x.center?.lon;if(!lat)return;let tags=x.tags||{},name=tags.name||tags.amenity||tags.shop||'POI';let type=tags.amenity||tags.shop||'place';let m=L.circleMarker([lat,lon],{radius:4,color:'#fff',weight:1,fillColor:'#6f9bd4',fillOpacity:.9}).bindTooltip(name+' · '+type);infraMarkers.push(m);if($('infraLayer').checked)m.addTo(map)});infraLoaded=true}).catch(()=>{$('mapStatus').textContent='Overpass недоступен — повторите позже'})}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));['route','detail','events','budget'].forEach(x=>$(x+'Tab').classList.toggle('hide',x!==t.dataset.tab))});
