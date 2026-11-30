@@ -372,7 +372,7 @@ if(roadPoiLoadPromise&&roadPoiLoadVersion===version)return roadPoiLoadPromise;
 roadPoiLoadVersion=version;
 roadPoiLoadPromise=(async()=>{
 const grouped={north:routeData.filter(x=>x.island==='north'),south:routeData.filter(x=>x.island==='south')};
-const result={};routeData.forEach(x=>result[x.label]=[]);let totalFound=0;
+const result={};routeData.forEach(x=>result[x.label]=[]);let totalFound=0,allRegionsOk=true;
 for(const island of ['north','south']){
 if(version!==routeVersion)return;
 const entries=grouped[island];if(!entries.length)continue;
@@ -381,7 +381,8 @@ const points=routeSamples.flatMap(x=>x.samples);
 if(!points.length)continue;
 const path=points.map(p=>p[0].toFixed(5)+','+p[1].toFixed(5)).join(',');
 const q='[out:json][timeout:45];(nwr["amenity"~"fuel|cafe|restaurant|fast_food|toilets"](around:4000,'+path+');nwr["tourism"~"viewpoint|attraction"](around:4000,'+path+');nwr["shop"~"supermarket|convenience"](around:4000,'+path+'););out center tags;';
-const data=await fetchOverpass(q);
+let data;
+try{data=await fetchOverpass(q)}catch(e){allRegionsOk=false;entries.forEach(entry=>result[entry.label]=null);console.warn('POI region lookup failed',island,e);continue}
 if(version!==routeVersion)return;
 const seen=new Set();
 (data.elements||[]).forEach(el=>{
@@ -399,8 +400,10 @@ result[best.label].push({id,lat,lon,name:t.name||category,category,amenity,touri
 }
 if(version!==routeVersion)return;
 if(totalFound===0)throw Error('Overpass returned no route-side POIs; empty response was not cached');
-routePoiCache=result;cacheWrite(storageKey,result);
-if(activeRoadLabel)renderRoadsidePois(activeRoadLabel);
+routePoiCache=result;
+if(allRegionsOk)cacheWrite(storageKey,result);
+if(activeRoadLabel&&Array.isArray(routePoiCache[activeRoadLabel]))renderRoadsidePois(activeRoadLabel);
+else if(activeRoadLabel){const info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+activeRoadLabel+'</b><br>Эта часть маршрута пока не загрузилась. Наведи ещё раз, чтобы повторить поиск.'}
 })().catch(e=>{
 console.warn('Roadside POI prefetch failed',e);
 if(version===routeVersion&&activeRoadLabel){const info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+activeRoadLabel+'</b><br>Не удалось загрузить остановки. Попробуем при следующем наведении.'}
@@ -429,7 +432,7 @@ info.innerHTML='<b>'+label+'</b><br>'+pois.length+' мест вдоль марш
 }
 async function showRouteStops(geometry,label){
 activeRoadLabel=label;clearTimeout(roadHoverTimer);
-if(routePoiCache[label]){renderRoadsidePois(label);return}
+if(Array.isArray(routePoiCache[label])){renderRoadsidePois(label);return}
 const info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+label+'</b><br>Загружаем остановки вдоль маршрута…';
 if(routeRoutesReady&&!roadPoiLoadPromise)prefetchRoadPOIs();
 }
