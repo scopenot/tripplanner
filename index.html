@@ -415,7 +415,7 @@ L.popup().setLatLng([p[1],p[2]]).setContent('<div class="popup"><h3>'+p[0]+'</h3
 }
 function clearBranch(){clearTimeout(baseHoverTimer);baseHoverTimer=setTimeout(()=>{clearLayers(branchLayers);$('routeInfo').classList.remove('show')},420)}
 function hoverPoi(b,p){
-const token=++hoverToken;clearLayers(branchLayers);
+clearTimeout(baseHoverTimer);const token=++hoverToken;clearLayers(branchLayers);
 const km=Math.hypot((p[1]-b.lat)*111,(p[2]-b.lon)*Math.cos(b.lat*Math.PI/180)*111);
 let info=$('routeInfo');info.classList.add('show');
 if(km<18){
