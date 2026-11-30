@@ -188,6 +188,7 @@ let picks=b.poi.map(p=>({p,km:Math.hypot((p[1]-b.lat)*111,(p[2]-b.lon)*Math.cos(
 info.innerHTML='<b>'+b.name+' · '+b.n+' ночей</b><div class="status">Ближайшие места · маршруты от базы</div><div class="hover-cards">'+picks.map((x,i)=>'<div class="hover-card" style="animation-delay:'+i*70+'ms"><img id="hover-img-'+i+'" alt="" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=320&h=150&fit=crop"><b>'+x.p[0]+'</b><small>Загрузка маршрута…</small></div>').join('')+'</div>';
 picks.forEach(async(x,i)=>{
 let card=info.querySelectorAll('.hover-card')[i];
+let poiPin=L.circleMarker([x.p[1],x.p[2]],{radius:8,color:'#effff6',weight:2,fillColor:['#58cdb0','#d5b66e','#78b8d7'][i],fillOpacity:1}).addTo(map);poiPin.bindTooltip(x.p[0],{permanent:true,direction:'top',className:'route-label'});branchLayers.push(poiPin);
 try{
 const [route,img]=await Promise.all([
 fetch('https://router.project-osrm.org/route/v1/driving/'+b.lon+','+b.lat+';'+x.p[2]+','+x.p[1]+'?overview=full&geometries=geojson').then(r=>r.json()),
@@ -293,14 +294,14 @@ throw lastError||Error('Overpass unavailable');
 }
 async function showRouteStops(geometry,label){
 clearLayers(transitMarkers);
-let coords=geometry.coordinates||[],samples=[],count=Math.min(6,coords.length);
+let coords=geometry.coordinates||[],samples=[],count=Math.min(12,coords.length);
 for(let i=0;i<count;i++){let p=coords[Math.round(i*(coords.length-1)/Math.max(1,count-1))];samples.push([p[1],p[0]])}
 let key=label+'|'+samples.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(';');
 let info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+label+'</b><br>Ищу остановки вдоль дороги…';
 try{
 let elements=routeStopCache[key];
 if(!elements){
-let around=samples.map(([lat,lon])=>'nwr(around:2200,'+lat+','+lon+')["amenity"~"fuel|cafe|restaurant|fast_food|toilets"];nwr(around:2200,'+lat+','+lon+')["tourism"~"viewpoint|attraction"];nwr(around:1800,'+lat+','+lon+')["shop"="supermarket"];').join('');
+let around=samples.map(([lat,lon])=>'nwr(around:3800,'+lat+','+lon+')["amenity"~"fuel|cafe|restaurant|fast_food|toilets"];nwr(around:2200,'+lat+','+lon+')["tourism"~"viewpoint|attraction"];nwr(around:3000,'+lat+','+lon+')["shop"="supermarket"];').join('');
 let data=await fetchOverpass('[out:json][timeout:25];('+around+');out center tags;');elements=data.elements||[];routeStopCache[key]=elements;
 }
 let seen=new Set(),shown=0;
