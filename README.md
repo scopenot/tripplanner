@@ -26,9 +26,12 @@ Public community endpoints have fair-use limits and are not an SLA-backed servic
 
 - Three itinerary presets: short, medium, maximum.
 - Editable nights per base; subsequent dates and lodging estimate recalculate.
-- Main route rendered along road geometry, with Wellington–Picton ferry shown separately.
+- Main route rendered along road geometry, with always-visible distance/time labels and a separate Wellington–Picton ferry line.
+- Base areas are translucent approximate city zones, sized by stay length; local POIs use a contrasting warm marker color.
 - Base markers scale with nights; click a base to reveal its local POIs.
-- Click a POI to draw a secondary driving route and show its distance/time.
+- Hover a local POI to preview a secondary driving route; click to open its details.
+- Hover a main road segment to reveal nearby fuel stations, cafés, restaurants, viewpoints, and attractions from OpenStreetMap; markers remain visible until another segment/base is selected.
+- Roadside POI popups link to Google Maps for current reviews and photos. OpenStreetMap generally does not provide dependable user-review scores.
 - Optional events and everyday-infrastructure layers.
 - Cost summary and route totals.
 
