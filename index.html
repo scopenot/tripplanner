@@ -248,7 +248,7 @@ const r=el.getBoundingClientRect(),m=container.getBoundingClientRect();
 const center=L.point((r.left+r.right)/2-m.left,(r.top+r.bottom)/2-m.top);
 const anchor=map.latLngToContainerPoint([base.lat,base.lon]);
 const dx=anchor.x-center.x,dy=anchor.y-center.y;
-if(Math.abs(dx)<.1&&Math.abs(dy)<.1)return center;
+if(Math.abs(dx)<.1&&Math.abs(dy)<.1)return map.containerPointToLatLng(center);
 const tx=Math.abs(dx)>.1?(r.width/2)/Math.abs(dx):Infinity;
 const ty=Math.abs(dy)>.1?(r.height/2)/Math.abs(dy):Infinity;
 const t=Math.min(tx,ty);
@@ -550,7 +550,7 @@ roadHoverTimer=setTimeout(()=>{
 if(activeRoadLabel===key){clearLayers(transitMarkers);$('routeInfo').classList.remove('show');activeRoadLabel=null}
 },1200);
 });
-line.on('click',()=>showLeg(group.labels.join(' / '),'Общий участок основного маршрута. Дорога используется в '+group.labels.length+' сегмент'+(group.labels.length===1?'':'ах')+' поездки.'));
+line.on('click',()=>showLeg(group.labels.join(' / '),group.labels.length>1?'Общий участок основного маршрута. Дорога используется в '+group.labels.length+' сегментах поездки.':'Основной дорожный участок маршрута.'));
 routeLayers.push(line);
 });
 }
