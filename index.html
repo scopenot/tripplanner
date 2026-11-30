@@ -125,6 +125,7 @@ function clearLayers(arr){arr.forEach(x=>map.removeLayer(x));arr.length=0}
 function addBaseMarkers(ds){
 Object.values(baseMarkers).forEach(g=>map.removeLayer(g));baseMarkers={};
 ds.forEach(b=>{
+if(cityBoundaryLayers.some(x=>x.id===b.id))return;
 let group=L.layerGroup().addTo(map);
 let placeholder=L.circle([b.lat,b.lon],{radius:2200+b.n*420,weight:1,color:'#218c70',fillColor:'#51c69c',fillOpacity:.025,dashArray:'4 8'}).addTo(group);
 let label=L.tooltip({permanent:true,direction:'center',className:'base-label',opacity:1}).setLatLng([b.lat,b.lon]).setContent(b.name+' <span>'+b.n+' NIGHTS</span>').addTo(group);
