@@ -87,7 +87,7 @@ m.on('mouseout',()=>{area.setStyle({fillOpacity:.13,color:'#167c65',weight:2});p
 baseMarkers[b.id]=group;
 });
 }
-function selectBase(id){activeId=id;selectedPoi=null;renderAll();map.panTo([BASES.find(b=>b.id===id).lat,BASES.find(b=>b.id===id).lon])}
+function selectBase(id){activeId=id;selectedPoi=null;clearBranch();hideRouteStops();renderAll();map.panTo([BASES.find(b=>b.id===id).lat,BASES.find(b=>b.id===id).lon])}
 function renderRouteList(ds){$('routeTab').innerHTML=ds.map((b,i)=>'<div class="stop '+(b.id===activeId?'active':'')+'"><div class="stophead" data-id="'+b.id+'"><div class="num">'+(i+1)+'</div><div><div class="stopname">'+b.name+'</div><div class="stopmeta">'+fmtDate(b.a)+' — '+fmtDate(b.z)+' · '+b.n+' ноч.</div></div><div class="nights"><button data-change="-1" data-index="'+i+'">−</button><strong>'+b.n+'</strong><button data-change="1" data-index="'+i+'">+</button></div></div>'+(b.id===activeId?'<div class="stopbody">'+b.desc+'<div class="chips">'+b.poi.slice(0,5).map((p,j)=>'<span class="chip poi" data-poi="'+j+'">'+p[0]+'</span>').join('')+'</div></div>':'')+'</div>').join('')+'<div class="notice">Нажмите на базу, чтобы раскрыть локальные POI. Изменение ночёвок автоматически сдвигает даты следующих остановок. Ночи после возврата машины также входят в план.</div>';
 $('routeTab').querySelectorAll('.stophead').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('.nights'))return;selectBase(el.dataset.id)}));
 $('routeTab').querySelectorAll('[data-change]').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();let i=+el.dataset.index,delta=+el.dataset.change;if(nights[i]+delta<1)return;nights[i]+=delta;renderAll()}));
@@ -148,7 +148,7 @@ let l=L.geoJSON(r.geometry,{style:{color:'#188d70',weight:5,opacity:.92,lineCap:
 let coords=r.geometry.coordinates,mid=coords[Math.floor(coords.length/2)];
 l.bindTooltip(fmt(km)+' км · '+formatDuration(min),{permanent:true,direction:'center',className:'route-label',opacity:1});
 l.on('mouseover',()=>{l.setStyle({color:'#e0a84e',weight:8,opacity:1});showRouteStops(r.geometry,label)});
-l.on('mouseout',()=>{l.setStyle({color:'#188d70',weight:5,opacity:.92});hideRouteStops()});
+l.on('mouseout',()=>{l.setStyle({color:'#188d70',weight:5,opacity:.92})});
 l.on('click',()=>showLeg(label,fmt(km)+' км · '+formatDuration(min)+' по OSRM. Планировать около '+formatDuration(min*1.2)+' (+20%), не считая остановок.'));
 routeLayers.push(l);ok++;
 }
@@ -171,14 +171,14 @@ function hideRouteStops(){clearLayers(transitMarkers);$('routeInfo').classList.r
 async function showRouteStops(geometry,label){
 clearLayers(transitMarkers);
 let coords=geometry.coordinates||[],samples=[];
-for(let i=0;i<coords.length;i+=Math.max(1,Math.floor(coords.length/7))){let p=coords[i];samples.push([p[1],p[0]])}
+for(let i=0;i<coords.length;i+=Math.max(1,Math.floor(coords.length/16))){let p=coords[i];samples.push([p[1],p[0]])}
 let last=coords[coords.length-1];if(last)samples.push([last[1],last[0]]);
 let key=label+'|'+samples.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(';');
 let info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+label+'</b><br>Ищу остановки вдоль дороги…';
 try{
 let elements=routeStopCache[key];
 if(!elements){
-let around=samples.slice(0,8).map(([lat,lon])=>'(node(around:1100,'+lat+','+lon+')["amenity"~"fuel|cafe|restaurant|fast_food"];node(around:1100,'+lat+','+lon+')["tourism"~"viewpoint|attraction"];way(around:1100,'+lat+','+lon+')["tourism"~"viewpoint|attraction"];)').join('');
+let around=samples.slice(0,16).map(([lat,lon])=>'(node(around:1500,'+lat+','+lon+')["amenity"~"fuel|cafe|restaurant|fast_food"];node(around:1500,'+lat+','+lon+')["tourism"~"viewpoint|attraction"];way(around:1500,'+lat+','+lon+')["tourism"~"viewpoint|attraction"];)').join('');
 let q='[out:json][timeout:18];('+around+');out center tags;';
 let res=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q));
 let data=await res.json();elements=data.elements||[];routeStopCache[key]=elements;
