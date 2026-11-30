@@ -123,7 +123,7 @@ function hashText(value){let h=2166136261;for(let i=0;i<value.length;i++){h^=val
 function compactRing(ring,maxPoints=1000){if(!Array.isArray(ring)||ring.length<=maxPoints)return ring;const step=Math.ceil((ring.length-1)/(maxPoints-1)),out=[];for(let i=0;i<ring.length-1;i+=step)out.push(ring[i]);out.push(ring[ring.length-1]);return out}
 function compactGeometry(geometry){if(!geometry)return geometry;if(geometry.type==='Polygon')return {...geometry,coordinates:geometry.coordinates.map(r=>compactRing(r))};if(geometry.type==='MultiPolygon')return {...geometry,coordinates:geometry.coordinates.map(poly=>poly.map(r=>compactRing(r)))};return geometry}
 async function loadStaticJson(path,key,maxAge){const cached=cacheRead(key,maxAge);if(cached&&cached.version===DATA_VERSION)return cached;const response=await fetch(path+'?v='+DATA_VERSION,{cache:'force-cache'});if(!response.ok)throw Error('Static data '+path+' returned '+response.status);const data=await response.json();cacheWrite(key,data);return data}
-const map=L.map('map',{scrollWheelZoom:true,zoomControl:false}).setView([-41.2,172.8],5);L.control.zoom({position:'topright'}).addTo(map);
+const map=L.map('map',{scrollWheelZoom:true,zoomControl:false}).setView([-41.2,172.8],5);L.control.zoom({position:'topright'}).addTo(map);map.on('moveend zoomend',updateCityCallouts);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
 const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('ru-RU'), money=n=>'NZ$'+fmt(n);
 function dateAdd(start,days){let d=new Date(start+'T12:00:00');d.setDate(d.getDate()+days);return d}
@@ -217,7 +217,7 @@ let picks=b.poi.map(p=>({p,km:Math.hypot((p[1]-b.lat)*111,(p[2]-b.lon)*Math.cos(
 info.innerHTML='<b>'+b.name+' · '+b.n+' ночей</b><div class="status">Ближайшие места · маршруты от базы</div><div class="hover-cards">'+picks.map((x,i)=>'<div class="hover-card" style="animation-delay:'+i*70+'ms"><img id="hover-img-'+i+'" alt="" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=320&h=150&fit=crop"><b>'+x.p[0]+'</b><small>Загрузка маршрута…</small></div>').join('')+'</div>';
 picks.forEach(async(x,i)=>{
 let card=info.querySelectorAll('.hover-card')[i];
-let poiPin=L.circleMarker([x.p[1],x.p[2]],{radius:8,color:'#f7f0ff',weight:2,fillColor:['#8e6bd0','#a88add','#7452b7'][i],fillOpacity:1}).addTo(map);poiPin.bindTooltip(x.p[0],{permanent:true,direction:'top',className:'route-label'});poiPin.on('mouseover',()=>clearTimeout(baseHoverTimer));branchLayers.push(poiPin);
+let poiPin=L.circleMarker([x.p[1],x.p[2]],{radius:8,color:'#f7f0ff',weight:2,fillColor:['#8e6bd0','#a88add','#7452b7'][i],fillOpacity:1}).addTo(map);poiPin.bindTooltip('<span>'+x.p[0]+'</span><small>Местный маршрут</small>',{permanent:true,direction:i%2?'left':'right',offset:L.point(i%2?-14:14,-7),className:'poi-callout'});poiPin.on('mouseover',()=>clearTimeout(baseHoverTimer));branchLayers.push(poiPin);
 try{
 const [route,img]=await Promise.all([
 fetch('https://router.project-osrm.org/route/v1/driving/'+b.lon+','+b.lat+';'+x.p[2]+','+x.p[1]+'?overview=full&geometries=geojson').then(r=>r.json()),
@@ -228,7 +228,7 @@ if(route.routes?.[0]){
 let rt=route.routes[0],layer=L.geoJSON(rt.geometry,{style:{color:['#8565bd','#a58ad2','#6e55a8'][i],weight:4,dashArray:'6 6',opacity:.95}}).addTo(map);
 branchLayers.push(layer);
 let km=rt.distance/1000,min=rt.duration/60,mid=rt.geometry.coordinates[Math.floor(rt.geometry.coordinates.length/2)];
-L.tooltip({permanent:true,direction:'top',className:'route-label'}).setLatLng([mid[1],mid[0]]).setContent(x.p[0]+' · '+fmt(km)+' км · '+formatDuration(min)).addTo(layer);
+L.tooltip({permanent:true,direction:'right',offset:L.point(14,-6),className:'poi-callout'}).setLatLng([mid[1],mid[0]]).setContent('<span>'+x.p[0]+' · '+fmt(km)+' км</span><small>'+formatDuration(min)+' от базы</small>').addTo(layer);
 if(card)card.querySelector('small').textContent=fmt(km)+' км · '+formatDuration(min);
 }
 let page=img?.query?.pages?Object.values(img.query.pages).find(p=>p.thumbnail):null;
@@ -252,7 +252,7 @@ clearLayers(poiMarkers);if(!$('poiLayer').checked)return;
 let b=BASES.find(x=>x.id===activeId);
 b.poi.forEach((p,i)=>{
 let m=L.circleMarker([p[1],p[2]],{radius:7,weight:2,color:'#f7f0ff',fillColor:'#7452b7',fillOpacity:1}).addTo(map);
-m.bindTooltip(p[0],{direction:'top'});
+const direction=i%2?'left':'right';m.bindTooltip('<span>'+p[0]+'</span><small>Достопримечательность</small>',{direction,offset:L.point(direction==='right'?14:-14,-7),className:'poi-callout'});
 m._poiData=p;
 m.on('mouseover',()=>{m.setStyle({radius:11,weight:3,color:'#fff',fillColor:'#a58ae8',fillOpacity:1});m.bringToFront();hoverPoi(b,p)});
 m.on('mouseout',()=>{if(selectedPoi===p)m.setStyle({radius:12,weight:3,color:'#fff',fillColor:'#aa91ed',fillOpacity:1});else m.setStyle({radius:7,weight:2,color:'#f7f0ff',fillColor:'#7452b7',fillOpacity:1})});
@@ -422,6 +422,6 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelect
 $('plan').onchange=e=>{currentPlan=e.target.value;nights=PLANS[currentPlan].nights.slice();activeId='auckland';renderAll()};
 $('reset').onclick=()=>{$('plan').value='medium';currentPlan='medium';nights=PLANS.medium.nights.slice();activeId='auckland';renderAll()};
 $('poiLayer').onchange=renderPoi;$('eventLayer').onchange=renderEventLayer;$('infraLayer').onchange=e=>{if(e.target.checked){loadInfra()}else infraMarkers.forEach(m=>map.removeLayer(m))};
-renderAll();loadCityContours();map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35]});
+renderAll();loadCityContours();loadRoadsidePOIs();map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35]});
 </script>
 </body></html>
