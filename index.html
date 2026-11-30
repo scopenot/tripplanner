@@ -340,34 +340,48 @@ info.innerHTML='<b>'+p[0]+'</b><br>'+p[3]+'<div style="margin-top:7px">'+fmt(km)
 }catch(e){info.innerHTML='<b>'+p[0]+'</b><br>Маршрутный сервис временно недоступен.'}
 }
 function formatDuration(min){return min<60?Math.round(min)+' мин':Math.floor(min/60)+' ч '+Math.round(min%60)+' мин'}
-function routeLabelAngle(coords){
+function routeLabelAngle(coords,index){
 if(!coords||coords.length<2)return 0;
-const index=Math.max(1,Math.min(coords.length-1,Math.floor(coords.length*.52)));
 const before=coords[Math.max(0,index-5)],after=coords[Math.min(coords.length-1,index+5)];
 const a=map.latLngToContainerPoint([before[1],before[0]]),b=map.latLngToContainerPoint([after[1],after[0]]);
 let angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
 if(angle>90)angle-=180;if(angle<-90)angle+=180;return angle;
 }
 function updateRouteLabels(){
-const visible=map.getZoom()>=7;
+const visible=map.getZoom()>=7,occupied=[];
 routeLabelRecords.forEach(rec=>{
 if(!visible){rec.tip.setOpacity(0);return}
 const coords=rec.geometry?.coordinates||[];
-if(!coords.length){rec.tip.setOpacity(0);return}
-const index=Math.max(0,Math.min(coords.length-1,Math.floor(coords.length*.52))),p=coords[index];
-const angle=routeLabelAngle(coords);
-rec.tip.setLatLng([p[1],p[0]]);
+if(coords.length<2){rec.tip.setOpacity(0);return}
+const fractions=[.52,.36,.68,.24,.78,.44,.60,.15,.86];
+let best=null,bestClearance=-1;
+fractions.forEach(frac=>{
+const index=Math.max(1,Math.min(coords.length-2,Math.floor(coords.length*frac)));
+const p=coords[index],screen=map.latLngToContainerPoint([p[1],p[0]]);
+const clearance=occupied.length?Math.min(...occupied.map(q=>screen.distanceTo(q))):Infinity;
+if(clearance>bestClearance){bestClearance=clearance;best={index,p,screen}}
+});
+if(!best){rec.tip.setOpacity(0);return}
+const angle=routeLabelAngle(coords,best.index);
+rec.tip.setLatLng([best.p[1],best.p[0]]);
 rec.tip.setContent('<span class="route-label-text" style="transform:rotate('+angle.toFixed(1)+'deg)">'+rec.text+'</span>');
 rec.tip.setOpacity(1);
+occupied.push(best.screen);
 });
 }
-map.on('zoomend',updateRouteLabels);
-
+function routeGeometrySignature(geometry){
+const coords=geometry?.coordinates||[];
+const forward=coords.map(p=>Math.round(p[0]*10000)+','+Math.round(p[1]*10000)).join(';');
+const reverse=coords.slice().reverse().map(p=>Math.round(p[0]*10000)+','+Math.round(p[1]*10000)).join(';');
+return forward<reverse?forward:reverse;
+}
+map.on('zoomend moveend',updateRouteLabels);
 
 async function routeMain(){
 const thisVersion=++routeVersion;
 clearLayers(routeLayers);clearLayers(transitMarkers);
 routeLabelRecords=[];routeData=[];activeRoadLabel=null;
+const renderedRoutes=new Map();
 let ds=dates(),totalKm=0,totalMin=0,ok=0;
 $('mapStatus').textContent='Прокладываем дороги…';
 async function road(from,to,label,island){
@@ -375,22 +389,49 @@ let url='https://router.project-osrm.org/route/v1/driving/'+from.lon+','+from.la
 let res=await fetch(url),j=await res.json();if(!j.routes||!j.routes.length)throw Error('route');
 let r=j.routes[0],km=r.distance/1000,min=r.duration/60;totalKm+=km;totalMin+=min;
 routeData.push({label,island,km,geometry:r.geometry});
-let l=L.geoJSON(r.geometry,{style:{color:'#247d63',weight:5,opacity:.92,lineCap:'round',lineJoin:'round'}}).addTo(map);
+const signature=routeGeometrySignature(r.geometry);
+const existing=renderedRoutes.get(signature);
+if(existing){
+existing.labels.push(label);
+existing.text=fmt(km)+' км · '+formatDuration(min)+' · ×'+existing.labels.length;
+existing.tip.setContent(existing.text);
+ok++;return;
+}
+let l=L.geoJSON(r.geometry,{style:{color:'#247d79',weight:5,opacity:.94,lineCap:'round',lineJoin:'round',className:'route-main-line'}}).addTo(map);
 let routeTip=L.tooltip({permanent:true,direction:'center',className:'route-label',opacity:0}).setLatLng([from.lat,from.lon]).addTo(map);
-routeLabelRecords.push({tip:routeTip,geometry:r.geometry,text:fmt(km)+' км · '+formatDuration(min)});
-l.on('mouseover',()=>{clearTimeout(roadHoverTimer);activeRoadLabel=label;l.setStyle({color:'#2d8c6f',weight:7,opacity:1});showRouteStops(r.geometry,label)});
-l.on('mouseout',()=>{l.setStyle({color:'#247d63',weight:5,opacity:.92});clearTimeout(roadHoverTimer);roadHoverTimer=setTimeout(()=>{if(activeRoadLabel===label){clearLayers(transitMarkers);$('routeInfo').classList.remove('show');activeRoadLabel=null}},1200)});
-l.on('click',()=>showLeg(label,fmt(km)+' км · '+formatDuration(min)+' по OSRM. Планировать около '+formatDuration(min*1.2)+' (+20%), не считая остановок.'));
+const record={tip:routeTip,geometry:r.geometry,text:fmt(km)+' км · '+formatDuration(min),labels:[label]};
+routeLabelRecords.push(record);renderedRoutes.set(signature,record);
+const routeKey=()=>record.labels.join('||');
+l.on('mouseover',()=>{
+clearTimeout(roadHoverTimer);
+activeRoadLabel=routeKey();
+l.setStyle({color:'#13d5aa',weight:8,opacity:1});
+l.eachLayer(part=>{const el=part.getElement();if(el)el.style.filter='drop-shadow(0 0 5px rgba(19,213,170,.82))'});
+showRouteStops(r.geometry,record.labels);
+});
+l.on('mouseout',()=>{
+l.setStyle({color:'#247d79',weight:5,opacity:.94});
+l.eachLayer(part=>{const el=part.getElement();if(el)el.style.filter='none'});
+clearTimeout(roadHoverTimer);
+roadHoverTimer=setTimeout(()=>{
+if(activeRoadLabel===routeKey()){
+clearLayers(transitMarkers);$('routeInfo').classList.remove('show');activeRoadLabel=null;
+}
+},1200);
+});
+l.on('click',()=>showLeg(record.labels.join(' / '),fmt(km)+' км · '+formatDuration(min)+' по OSRM. Планировать около '+formatDuration(min*1.2)+' (+20%), не считая остановок.'));
 routeLayers.push(l);routeLayers.push(routeTip);ok++;
 }
 for(let i=0;i<ds.length-1;i++){
 try{
 if(i===4){
 let picton={name:'Picton ferry terminal',lat:-41.2906,lon:174.0010};
-let ferry=L.polyline([[ds[i].lat,ds[i].lon],[picton.lat,picton.lon]],{color:'#5c4a91',weight:4,dashArray:'4 9',opacity:.95}).addTo(map);
+let ferry=L.polyline([[ds[i].lat,ds[i].lon],[picton.lat,picton.lon]],{color:'#7660ad',weight:4,dashArray:'4 9',opacity:.95}).addTo(map);
 const ferryCoords=[[ds[i].lon,ds[i].lat],[picton.lon,picton.lat]];
 let ferryTip=L.tooltip({permanent:true,direction:'center',className:'route-label',opacity:0}).setLatLng([(ds[i].lat+picton.lat)/2,(ds[i].lon+picton.lon)/2]).addTo(map);
 routeLabelRecords.push({tip:ferryTip,geometry:{coordinates:ferryCoords},text:'Паром · 3 ч 30 мин'});
+ferry.on('mouseover',()=>ferry.setStyle({color:'#b59be9',weight:6,opacity:1}));
+ferry.on('mouseout',()=>ferry.setStyle({color:'#7660ad',weight:4,opacity:.95}));
 ferry.on('click',()=>showLeg('Паром Wellington — Picton','Ориентир 3 ч 30 мин на воде. Отдельно проверить тариф автомобиля, расписание и правила возврата у перевозчика.'));
 routeLayers.push(ferry);routeLayers.push(ferryTip);
 await road(picton,ds[i+1],'Picton → '+ds[i+1].name,'south');
@@ -402,6 +443,7 @@ routeRoutesReady=true;updateRouteLabels();
 let planned=totalMin*1.2;
 $('kmTotal').textContent=fmt(totalKm);$('driveTotal').textContent=Math.round(planned/60)+' ч';
 const poiCount=roadsidePoiData?.routes?Object.values(roadsidePoiData.routes).reduce((n,a)=>n+a.length,0):0;
+$('mapStatus').textContent+='';
 $('mapStatus').textContent=ok+' дорожных участков · '+(poiCount?poiCount+' POI готовы':'POI загружаются');
 }
 
