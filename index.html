@@ -442,50 +442,111 @@ return forward<reverse?forward:reverse;
 }
 map.on('zoomend moveend',updateRouteLabels);
 
+function routePointKey(point){
+return Math.round(point[0]*100000)+','+Math.round(point[1]*100000);
+}
+function mergeRouteEdges(edges){
+const adjacency=new Map(),used=new Set(),paths=[];
+edges.forEach((edge,index)=>{
+[edge.a,edge.b].forEach(point=>{
+const key=routePointKey(point);
+if(!adjacency.has(key))adjacency.set(key,[]);
+adjacency.get(key).push(index);
+});
+});
+function extend(path,atStart){
+while(true){
+const point=atStart?path[0]:path[path.length-1],key=routePointKey(point);
+const next=(adjacency.get(key)||[]).find(index=>!used.has(index));
+if(next===undefined)break;
+used.add(next);
+const edge=edges[next],other=routePointKey(edge.a)===key?edge.b:edge.a;
+if(atStart)path.unshift(other);else path.push(other);
+}
+}
+for(let i=0;i<edges.length;i++){
+if(used.has(i))continue;
+used.add(i);
+const path=[edges[i].a,edges[i].b];
+extend(path,false);extend(path,true);
+paths.push(path.map(p=>[p[1],p[0]]));
+}
+return paths;
+}
+function drawUniqueRoadNetwork(){
+const edgeMap=new Map(),routeOrder=new Map(routeData.map((r,i)=>[r.label,i]));
+routeData.forEach(route=>{
+const coords=route.geometry?.coordinates||[];
+for(let i=0;i<coords.length-1;i++){
+const a=coords[i],b=coords[i+1],ka=routePointKey(a),kb=routePointKey(b);
+if(ka===kb)continue;
+const key=ka<kb?ka+'|'+kb:kb+'|'+ka;
+let edge=edgeMap.get(key);
+if(!edge){edge={a:ka<kb?a:b,b:ka<kb?b:a,labels:new Set()};edgeMap.set(key,edge)}
+edge.labels.add(route.label);
+}
+});
+const groups=new Map();
+edgeMap.forEach(edge=>{
+const labels=[...edge.labels].sort((a,b)=>(routeOrder.get(a)??999)-(routeOrder.get(b)??999));
+const key=labels.join('||');
+if(!groups.has(key))groups.set(key,{labels,edges:[]});
+groups.get(key).edges.push(edge);
+});
+groups.forEach(group=>{
+const paths=mergeRouteEdges(group.edges);
+if(!paths.length)return;
+const line=L.polyline(paths,{color:'#247d79',weight:5,opacity:.94,lineCap:'round',lineJoin:'round',className:'route-main-line'}).addTo(map);
+const key=group.labels.join('||');
+line.on('mouseover',()=>{
+clearTimeout(roadHoverTimer);activeRoadLabel=key;
+line.setStyle({color:'#13d5aa',weight:8,opacity:1});
+const el=line.getElement();if(el)el.style.filter='drop-shadow(0 0 5px rgba(19,213,170,.82))';
+showRouteStops(null,group.labels);
+});
+line.on('mouseout',()=>{
+line.setStyle({color:'#247d79',weight:5,opacity:.94});
+const el=line.getElement();if(el)el.style.filter='none';
+clearTimeout(roadHoverTimer);
+roadHoverTimer=setTimeout(()=>{
+if(activeRoadLabel===key){clearLayers(transitMarkers);$('routeInfo').classList.remove('show');activeRoadLabel=null}
+},1200);
+});
+line.on('click',()=>showLeg(group.labels.join(' / '),'Общий участок основного маршрута. Дорога используется в '+group.labels.length+' сегмент'+(group.labels.length===1?'':'ах')+' поездки.'));
+routeLayers.push(line);
+});
+}
+function buildRouteDistanceLabels(){
+const seen=new Map();
+routeData.forEach(route=>{
+const signature=routeGeometrySignature(route.geometry);
+const existing=seen.get(signature);
+if(existing){
+existing.labels.push(route.label);
+existing.text=fmt(route.km)+' км · '+formatDuration(route.durationMin)+' · ×'+existing.labels.length;
+existing.tip.setContent(existing.text);
+return;
+}
+const coords=route.geometry.coordinates,mid=coords[Math.floor(coords.length*.52)];
+const tip=L.tooltip({permanent:true,direction:'center',className:'route-label',opacity:0})
+ .setLatLng([mid[1],mid[0]]).addTo(map);
+const record={tip,geometry:route.geometry,text:fmt(route.km)+' км · '+formatDuration(route.durationMin),labels:[route.label]};
+routeLabelRecords.push(record);routeLayers.push(tip);seen.set(signature,record);
+});
+}
 async function routeMain(){
 const thisVersion=++routeVersion;
 clearLayers(routeLayers);clearLayers(transitMarkers);
 routeLabelRecords=[];routeData=[];activeRoadLabel=null;
-const renderedRoutes=new Map();
 let ds=dates(),totalKm=0,totalMin=0,ok=0;
 $('mapStatus').textContent='Прокладываем дороги…';
 async function road(from,to,label,island){
 let url='https://router.project-osrm.org/route/v1/driving/'+from.lon+','+from.lat+';'+to.lon+','+to.lat+'?overview=full&geometries=geojson';
 let res=await fetch(url),j=await res.json();if(!j.routes||!j.routes.length)throw Error('route');
-let r=j.routes[0],km=r.distance/1000,min=r.duration/60;totalKm+=km;totalMin+=min;
-routeData.push({label,island,km,geometry:r.geometry});
-const signature=routeGeometrySignature(r.geometry);
-const existing=renderedRoutes.get(signature);
-if(existing){
-existing.labels.push(label);
-existing.text=fmt(km)+' км · '+formatDuration(min)+' · ×'+existing.labels.length;
-existing.tip.setContent(existing.text);
-ok++;return;
-}
-let l=L.geoJSON(r.geometry,{style:{color:'#247d79',weight:5,opacity:.94,lineCap:'round',lineJoin:'round',className:'route-main-line'}}).addTo(map);
-let routeTip=L.tooltip({permanent:true,direction:'center',className:'route-label',opacity:0}).setLatLng([from.lat,from.lon]).addTo(map);
-const record={tip:routeTip,geometry:r.geometry,text:fmt(km)+' км · '+formatDuration(min),labels:[label]};
-routeLabelRecords.push(record);renderedRoutes.set(signature,record);
-const routeKey=()=>record.labels.join('||');
-l.on('mouseover',()=>{
-clearTimeout(roadHoverTimer);
-activeRoadLabel=routeKey();
-l.setStyle({color:'#13d5aa',weight:8,opacity:1});
-l.eachLayer(part=>{const el=part.getElement();if(el)el.style.filter='drop-shadow(0 0 5px rgba(19,213,170,.82))'});
-showRouteStops(r.geometry,record.labels);
-});
-l.on('mouseout',()=>{
-l.setStyle({color:'#247d79',weight:5,opacity:.94});
-l.eachLayer(part=>{const el=part.getElement();if(el)el.style.filter='none'});
-clearTimeout(roadHoverTimer);
-roadHoverTimer=setTimeout(()=>{
-if(activeRoadLabel===routeKey()){
-clearLayers(transitMarkers);$('routeInfo').classList.remove('show');activeRoadLabel=null;
-}
-},1200);
-});
-l.on('click',()=>showLeg(record.labels.join(' / '),fmt(km)+' км · '+formatDuration(min)+' по OSRM. Планировать около '+formatDuration(min*1.2)+' (+20%), не считая остановок.'));
-routeLayers.push(l);routeLayers.push(routeTip);ok++;
+let r=j.routes[0],km=r.distance/1000,min=r.duration/60;
+totalKm+=km;totalMin+=min;
+routeData.push({label,island,km,durationMin:min,geometry:r.geometry});
+ok++;
 }
 for(let i=0;i<ds.length-1;i++){
 try{
@@ -493,8 +554,9 @@ if(i===4){
 let picton={name:'Picton ferry terminal',lat:-41.2906,lon:174.0010};
 let ferry=L.polyline([[ds[i].lat,ds[i].lon],[picton.lat,picton.lon]],{color:'#7660ad',weight:4,dashArray:'4 9',opacity:.95}).addTo(map);
 const ferryCoords=[[ds[i].lon,ds[i].lat],[picton.lon,picton.lat]];
-let ferryTip=L.tooltip({permanent:true,direction:'center',className:'route-label',opacity:0}).setLatLng([(ds[i].lat+picton.lat)/2,(ds[i].lon+picton.lon)/2]).addTo(map);
-routeLabelRecords.push({tip:ferryTip,geometry:{coordinates:ferryCoords},text:'Паром · 3 ч 30 мин'});
+let ferryTip=L.tooltip({permanent:true,direction:'center',className:'route-label',opacity:0})
+ .setLatLng([(ds[i].lat+picton.lat)/2,(ds[i].lon+picton.lon)/2]).addTo(map);
+routeLabelRecords.push({tip:ferryTip,geometry:{coordinates:ferryCoords},text:'Паром · 3 ч 30 мин',labels:['Wellington → Picton']});
 ferry.on('mouseover',()=>ferry.setStyle({color:'#b59be9',weight:6,opacity:1}));
 ferry.on('mouseout',()=>ferry.setStyle({color:'#7660ad',weight:4,opacity:.95}));
 ferry.on('click',()=>showLeg('Паром Wellington — Picton','Ориентир 3 ч 30 мин на воде. Отдельно проверить тариф автомобиля, расписание и правила возврата у перевозчика.'));
@@ -504,11 +566,13 @@ await road(picton,ds[i+1],'Picton → '+ds[i+1].name,'south');
 }catch(e){console.warn('Routing failed',i,e)}
 }
 if(thisVersion!==routeVersion)return;
+drawUniqueRoadNetwork();
+buildRouteDistanceLabels();
 routeRoutesReady=true;updateRouteLabels();
 let planned=totalMin*1.2;
 $('kmTotal').textContent=fmt(totalKm);$('driveTotal').textContent=Math.round(planned/60)+' ч';
 const poiCount=roadsidePoiData?.routes?Object.values(roadsidePoiData.routes).reduce((n,a)=>n+a.length,0):0;
-$('mapStatus').textContent=ok+' дорожных участков · '+(poiCount?poiCount+' POI готовы':'POI загружаются');
+$('mapStatus').textContent=ok+' участков · '+(poiCount?poiCount+' POI готовы':'POI загружаются');
 }
 
 function hideRouteStops(){clearLayers(transitMarkers);$('routeInfo').classList.remove('show')}
