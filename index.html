@@ -44,9 +44,9 @@
 .route-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .route-summary-item{min-width:0}.route-summary-item small{display:block;color:#9bb9ad;font-size:10px}.route-summary-item strong{display:block;font-size:15px;color:#effaf4;font-variant-numeric:tabular-nums}
 .route-summary-foot{margin-top:8px;padding-top:7px;border-top:1px solid #315347;display:flex;justify-content:space-between;gap:8px;color:#a5c1b4;font-size:10px}
-.base-label{background:#102d26eF;color:#eafff3;border:1px solid #6ab99a;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:800;letter-spacing:.02em;box-shadow:0 5px 18px #092a2240}
+.base-label{background:rgba(24,18,47,.95);color:#f7f2ff;border:1px solid #9274c8;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.01em;box-shadow:0 5px 18px #1a103a55;backdrop-filter:blur(8px);white-space:nowrap}
 .base-label:before{display:none}
-.base-label span{color:#8ce5c5;margin-left:6px;font-size:10px}
+.base-label .base-order{color:#c8b3f2;font-size:10px;margin-right:3px}.base-label .stay-count{color:#e1d4ff;margin-left:7px;font-size:10px;white-space:nowrap}.base-label .airport-icon{font-size:15px;margin-left:5px;vertical-align:-1px;filter:drop-shadow(0 1px 3px #0005)}
 .city-outline{fill:#51c69c;fill-opacity:.09;stroke:#218c70;stroke-width:2.5;stroke-opacity:.9;vector-effect:non-scaling-stroke}
 .city-outline.is-hover{fill-opacity:.19;stroke:#d9b96d;stroke-width:4}
 .hover-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}
@@ -177,7 +177,7 @@ if(cached&&addCityGeometry(base,cached,false))continue;
 missing.push(base);
 }
 if(!missing.length)return;
-const normalize=name=>String(name||'').toLowerCase().replace(/\\b(city|district|region|territorial authority)\\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const normalize=name=>String(name||'').toLowerCase().replace(/\\s+(city|district|region|territorial authority)$/i,'').replace(/[^a-z0-9]+/g,' ').trim();
 const aliases=missing.flatMap(b=>b.name.split(' / '));
 const regex=aliases.join('|');
 const q='[out:json][timeout:35];(relation["boundary"="administrative"]["name"~"^('+regex+')( City| District| Region)?$",i];way["place"~"city|town"]["name"~"^('+regex+')$",i];);out geom;';
@@ -429,7 +429,7 @@ async function showRouteStops(geometry,label){
 activeRoadLabel=label;clearTimeout(roadHoverTimer);
 if(routePoiCache[label]){renderRoadsidePois(label);return}
 const info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+label+'</b><br>Загружаем остановки вдоль маршрута…';
-if(!roadPoiLoadPromise)prefetchRoadPOIs();
+/* POIs are prefetched once the complete road itinerary has been routed. */
 }
 
 function showLeg(title,body){let el=$('routeInfo');el.classList.add('show');el.innerHTML='<b>'+title+'</b><br>'+body}
