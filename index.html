@@ -98,7 +98,7 @@ let picton={name:'Picton ferry terminal',lat:-41.2906,lon:174.0010};
 let ferry=L.polyline([[ds[i].lat,ds[i].lon],[picton.lat,picton.lon]],{color:'#8d9ba9',weight:3,dashArray:'3 8',opacity:.9}).addTo(map);
 ferry.bindTooltip('Interislander / Bluebridge · Wellington → Picton · около 3 ч 30 мин');
 ferry.on('click',()=>showLeg('Паром Wellington — Picton','Ориентир 3 ч 30 мин на воде. Отдельно проверить тариф автомобиля, расписание и правила возврата у перевозчика.'));
-routeLayers.push(ferry);totalMin+=210;
+routeLayers.push(ferry);
 await road(picton,ds[i+1],'Picton → '+ds[i+1].name);
 }else{await road(ds[i],ds[i+1],ds[i].name+' → '+ds[i+1].name)}
 }catch(e){console.warn('Routing failed',i,e)}
