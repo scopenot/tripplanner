@@ -31,7 +31,7 @@ Public community endpoints have fair-use limits and are not an SLA-backed servic
 - Main route rendered along road geometry, with distance/time labels that appear at close zoom and rotate to follow the road direction; Wellington–Picton ferry is shown separately.
 - City outlines are stored in `data/city-boundaries.json`; base labels are side callouts connected to their settlement outline and use a bed icon, stay count, and airport arrival/departure pictograms. Most outlines use 2013 Stats NZ urban-area geometry; Auckland, Christchurch, and Franz Josef are explicitly approximate footprints.
 - Hovering a base animates nearby POIs, three local driving branches, and photo thumbnails (Wikipedia page images where available).
-- Base markers scale with nights; click a base to reveal its local POIs.
+- Base city contours are labelled with route order and nights; hovering a base previews three nearby POIs, their driving branches, and photo thumbnails.
 - Hover a local POI to preview a secondary driving route; click to open its details.
 - Roadside POIs are a curated planning dataset of town service hubs and scenic stops, assigned to each leg. Town markers indicate an area with services, not a particular petrol station or café; the popup opens Google Maps to check current businesses, photos, and reviews. Ratings are not fabricated.
 - Route summary is integrated into the left sidebar; the footer has been removed. Map zoom controls sit separately from the map legend.
