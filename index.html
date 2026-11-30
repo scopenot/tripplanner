@@ -350,120 +350,70 @@ $('mapStatus').textContent=ok+' дорожных участков · '+(poiCount
 }
 
 function hideRouteStops(){clearLayers(transitMarkers);$('routeInfo').classList.remove('show')}
-async function fetchOverpass(q){
-const endpoints=['https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];
-let lastError;
-for(const endpoint of endpoints){
-try{
-const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q)});
-if(!r.ok)throw Error('Overpass '+r.status);
-const data=await r.json();if(data.remark)throw Error(data.remark);
-return data;
-}catch(e){lastError=e;console.warn('Overpass endpoint failed',endpoint,e)}
-}
-throw lastError||Error('Overpass unavailable');
-}
-function routeSamplePoints(entry){
-const coords=entry.geometry?.coordinates||[];
-if(!coords.length)return [];
-const count=Math.min(70,Math.max(12,Math.ceil((entry.km||100)/6)));
-const out=[];
-for(let i=0;i<count;i++){
-const p=coords[Math.round(i*(coords.length-1)/Math.max(1,count-1))];
-out.push([p[1],p[0]]);
-}
-return out;
-}
-function pointDistanceKm(lat,lon,point){
-const dy=(lat-point[0])*111.2,dx=(lon-point[1])*111.2*Math.cos(lat*Math.PI/180);
-return Math.hypot(dx,dy);
-}
-function routePoiStorageKey(){
-const signature=routeData.map(x=>x.label+':'+x.km.toFixed(1)+':'+routeSamplePoints(x).map(p=>p.map(v=>v.toFixed(3)).join(',')).join(';')).join('|');
-return 'nztrip:road-pois:v4:'+hashText(signature);
-}
-async function prefetchRoadPOIs(version=routeVersion){
-if(!routeData.length)return;
-const storageKey=routePoiStorageKey();
-$('mapStatus').textContent=routeData.length+' дорожных участков · POI загружаются';
-const cached=cacheRead(storageKey,30*CACHE_DAY);
-if(cached&&routeData.every(r=>Array.isArray(cached[r.label]))){
-routePoiCache=cached;
-$('mapStatus').textContent=routeData.length+' дорожных участков · POI из кэша';
+async function loadRoadsidePOIs(){
+if(roadsidePoiData)return roadsidePoiData;
+if(roadsidePoiPromise)return roadsidePoiPromise;
+roadsidePoiPromise=(async()=>{
+const data=await loadStaticJson('data/roadside-poi.json','nztrip:roadside-poi:'+DATA_VERSION,30*CACHE_DAY);
+roadsidePoiData=data;
+const count=Object.values(data.routes||{}).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0);
+if(routeRoutesReady)$('mapStatus').textContent=routeData.length+' дорожных участков · '+count+' POI из GitHub';
 if(activeRoadLabel)renderRoadsidePois(activeRoadLabel);
-return;
-}
-if(roadPoiLoadPromise&&roadPoiLoadVersion===version)return roadPoiLoadPromise;
-roadPoiLoadVersion=version;
-roadPoiLoadPromise=(async()=>{
-const grouped={north:routeData.filter(x=>x.island==='north'),south:routeData.filter(x=>x.island==='south')};
-const result={};routeData.forEach(x=>result[x.label]=[]);let totalFound=0,allRegionsOk=true;
-for(const island of ['north','south']){
-if(version!==routeVersion)return;
-const entries=grouped[island];if(!entries.length)continue;
-const routeSamples=entries.map(entry=>({entry,samples:routeSamplePoints(entry)}));
-const points=routeSamples.flatMap(x=>x.samples);
-if(!points.length)continue;
-const path=points.map(p=>p[0].toFixed(5)+','+p[1].toFixed(5)).join(',');
-const q='[out:json][timeout:45];(nwr["amenity"~"fuel|cafe|restaurant|fast_food|toilets"](around:4000,'+path+');nwr["tourism"~"viewpoint|attraction"](around:4000,'+path+');nwr["shop"~"supermarket|convenience"](around:4000,'+path+'););out center tags;';
-let data;
-try{data=await fetchOverpass(q)}catch(e){allRegionsOk=false;entries.forEach(entry=>result[entry.label]=null);console.warn('POI region lookup failed',island,e);continue}
-if(version!==routeVersion)return;
-const seen=new Set();let regionFound=0;
-(data.elements||[]).forEach(el=>{
-const lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon,t=el.tags||{},id=el.type+'/'+el.id;
-if(!Number.isFinite(lat)||!Number.isFinite(lon)||seen.has(id))return;seen.add(id);
-let best=null,bestDistance=Infinity;
-routeSamples.forEach(route=>route.samples.forEach(point=>{
-const d=pointDistanceKm(lat,lon,point);if(d<bestDistance){bestDistance=d;best=route.entry}
-}));
-if(!best||bestDistance>8)return;
-const amenity=t.amenity||'',tourism=t.tourism||'',shop=t.shop||'';
-const category=amenity==='fuel'?'Заправка':amenity==='cafe'?'Кафе':amenity==='restaurant'?'Ресторан':amenity==='fast_food'?'Быстрая еда':amenity==='toilets'?'Туалет':tourism==='viewpoint'?'Смотровая площадка':tourism==='attraction'?'Достопримечательность':shop==='supermarket'?'Супермаркет':shop==='convenience'?'Магазин':'Остановка';
-result[best.label].push({id,lat,lon,name:t.name||category,category,amenity,tourism,shop,opening_hours:t.opening_hours||'',cuisine:t.cuisine||'',brand:t.brand||'',distance:bestDistance});totalFound++;regionFound++;
-});
-if(regionFound===0){allRegionsOk=false;entries.forEach(entry=>result[entry.label]=null)}
-}
-if(version!==routeVersion)return;
-if(totalFound===0)throw Error('Overpass returned no route-side POIs; empty response was not cached');
-routePoiCache=result;
-if(allRegionsOk)cacheWrite(storageKey,result);
-$('mapStatus').textContent=routeData.length+' дорожных участков · POI '+(allRegionsOk?'сохранены':'частично загружены');
-if(activeRoadLabel&&Array.isArray(routePoiCache[activeRoadLabel]))renderRoadsidePois(activeRoadLabel);
-else if(activeRoadLabel){const info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+activeRoadLabel+'</b><br>Эта часть маршрута пока не загрузилась. Наведи ещё раз, чтобы повторить поиск.'}
+return data;
 })().catch(e=>{
-console.warn('Roadside POI prefetch failed',e);
-if(version===routeVersion)$('mapStatus').textContent=routeData.length+' дорожных участков · POI временно недоступны';
-if(version===routeVersion&&activeRoadLabel){const info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+activeRoadLabel+'</b><br>Не удалось загрузить остановки. Попробуем при следующем наведении.'}
-}).finally(()=>{if(version===routeVersion)roadPoiLoadPromise=null});
-return roadPoiLoadPromise;
+console.warn('Static roadside POI data unavailable',e);
+$('mapStatus').textContent='Не удалось загрузить статические POI';
+return null;
+}).finally(()=>{roadsidePoiPromise=null});
+return roadsidePoiPromise;
 }
 function renderRoadsidePois(label){
 clearLayers(transitMarkers);
-const pois=routePoiCache[label]||[];
+const pois=roadsidePoiData?.routes?.[label]||[];
 const info=$('routeInfo');info.classList.add('show');
 if(!pois.length){
-info.innerHTML='<b>'+label+'</b><br>Для этого участка пока нет найденных POI<div class="status">Кэш маршрута сохранён в браузере после успешной загрузки данных OSM.</div>';
+info.innerHTML='<b>'+label+'</b><br>Для этого участка пока нет подготовленных точек остановки';
 return;
 }
-const colors={Заправка:'#4c8fe0',Кафе:'#9675d1',Ресторан:'#9675d1','Быстрая еда':'#a98bd9',Туалет:'#58b7c5','Смотровая площадка':'#d7ad62','Достопримечательность':'#d7ad62',Супермаркет:'#45ad89',Магазин:'#45ad89'};
-pois.forEach(p=>{
-const color=colors[p.category]||'#9675d1';
-const m=L.circleMarker([p.lat,p.lon],{radius:7,color:'#f7f0ff',weight:2,fillColor:color,fillOpacity:1}).addTo(map);
-m.bindTooltip(p.name+' · '+p.category);
-const hoverColor=p.category==='Заправка'?'#78aaf0':p.category==='Смотровая площадка'||p.category==='Достопримечательность'?'#e7c37e':p.category==='Супермаркет'||p.category==='Магазин'?'#72d0ad':'#b29be9';
-m.on('mouseover',()=>{clearTimeout(roadHoverTimer);m.setStyle({radius:10,weight:3,fillColor:hoverColor});m.bringToFront()});
-m.on('mouseout',()=>{m.setStyle({radius:7,weight:2,fillColor:color});clearTimeout(roadHoverTimer);roadHoverTimer=setTimeout(()=>{if(activeRoadLabel===label){clearLayers(transitMarkers);$('routeInfo').classList.remove('show');activeRoadLabel=null}},900)});
-m.on('click',()=>L.popup().setLatLng([p.lat,p.lon]).setContent('<div class="popup"><h3>'+p.name+'</h3><p>'+p.category+'</p><p>'+[p.cuisine,p.opening_hours,p.brand].filter(Boolean).join(' · ')+'</p><p>Источник: OpenStreetMap. Пользовательские рейтинги здесь не доступны.</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' New Zealand')+'">Проверить отзывы и фото в Google Maps ↗</a></p></div>').openOn(map));
-transitMarkers.push(m);
+const colors={
+'Сервисы города':'#8c70c7','Смотровая площадка':'#b293dc','Природная остановка':'#7b9dbe',
+'Термальные источники':'#b17fcb','Кафе и остановка':'#987bd0','Короткая остановка':'#a58bd4',
+'Сервисы и достопримечательности':'#9275cb'
+};
+pois.forEach((p,i)=>{
+const color=colors[p.category]||'#9275cb';
+const marker=L.circleMarker([p.lat,p.lon],{radius:7,color:'#f7f0ff',weight:2,fillColor:color,fillOpacity:1}).addTo(map);
+const direction=i%2?'left':'right';
+marker.bindTooltip('<span>'+p.name+'</span><small>'+p.category+'</small>',{
+ direction,offset:L.point(direction==='right'?14:-14,-7),className:'poi-callout',opacity:1
 });
-info.innerHTML='<b>'+label+'</b><br>'+pois.length+' мест вдоль маршрута<div class="status">Заправки · кафе · рестораны · супермаркеты · смотровые · OSM · кэш браузера</div>';
+marker.on('mouseover',()=>{
+clearTimeout(roadHoverTimer);
+marker.setStyle({radius:9,weight:3,fillColor:'#b7a0e8',color:'#fff'});
+marker.bringToFront();
+});
+marker.on('mouseout',()=>{
+marker.setStyle({radius:7,weight:2,fillColor:color,color:'#f7f0ff'});
+clearTimeout(roadHoverTimer);
+roadHoverTimer=setTimeout(()=>{
+if(activeRoadLabel===label){clearLayers(transitMarkers);$('routeInfo').classList.remove('show');activeRoadLabel=null}
+},1200);
+});
+marker.on('click',()=>{
+const mapsUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.mapsQuery||p.name+' New Zealand');
+L.popup().setLatLng([p.lat,p.lon]).setContent(
+'<div class="popup"><h3>'+p.name+'</h3><p>'+p.category+'</p><p>'+p.note+'</p><p><a target="_blank" rel="noopener" href="'+mapsUrl+'">Посмотреть кафе, АЗС, фотографии и отзывы ↗</a></p><p class="status">Координата — ориентир остановки, не вход конкретного заведения</p></div>'
+).openOn(map);
+});
+transitMarkers.push(marker);
+});
+info.innerHTML='<b>'+label+'</b><br>'+pois.length+' подготовленных точек вдоль дороги<div class="status">Сервисы городов · кафе и топливо · смотровые · природные остановки · данные из GitHub</div>';
 }
 async function showRouteStops(geometry,label){
 activeRoadLabel=label;clearTimeout(roadHoverTimer);
-if(Array.isArray(routePoiCache[label])){renderRoadsidePois(label);return}
-const info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+label+'</b><br>Загружаем остановки вдоль маршрута…';
-if(routeRoutesReady&&!roadPoiLoadPromise)prefetchRoadPOIs();
+if(roadsidePoiData){renderRoadsidePois(label);return}
+const info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+label+'</b><br>Загружаем готовый список остановок…';
+loadRoadsidePOIs();
 }
 
 function showLeg(title,body){let el=$('routeInfo');el.classList.add('show');el.innerHTML='<b>'+title+'</b><br>'+body}
