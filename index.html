@@ -254,16 +254,17 @@ const base=BASES.find(b=>b.id===rec.id);if(base)rec.label.setContent(cityLabelCo
 requestAnimationFrame(updateCityCallouts);
 }
 function setBaseHover(base,active,part=null,style=null){
+const rec=cityBoundaryLayers.find(x=>x.id===base.id);
 if(active){
 clearTimeout(baseHoverTimer);
-if(part)part.setStyle({color:base.approximate?'#a58bd5':'#7256a8',weight:4,fillOpacity:base.approximate ? 0.075 : 0.12});
-const rec=cityBoundaryLayers.find(x=>x.id===base.id);
+const hoverStyle={color:base.approximate?'#a58bd5':'#7256a8',weight:4,fillOpacity:base.approximate ? 0.075 : 0.12};
+if(part)part.setStyle(hoverStyle);else rec?.layer.eachLayer(x=>x.setStyle(hoverStyle));
+rec?.leader.setStyle({color:'#b9a2ed',weight:2,opacity:1});
 rec?.label.getElement()?.classList.add('is-hover');
 previewBase(base);
 }else{
-if(part&&style)part.setStyle(style);
-const rec=cityBoundaryLayers.find(x=>x.id===base.id);
-rec?.label.getElement()?.classList.remove('is-hover');
+if(part&&style)part.setStyle(style);else if(rec)rec.layer.eachLayer(x=>x.setStyle(rec.style));
+if(rec){rec.leader.setStyle({color:'#8068b5',weight:1.5,opacity:.92});rec.label.getElement()?.classList.remove('is-hover')}
 clearBasePreview();
 }
 }
@@ -395,7 +396,7 @@ L.popup().setLatLng([p[1],p[2]]).setContent('<div class="popup"><h3>'+p[0]+'</h3
 }
 function clearBranch(){clearTimeout(baseHoverTimer);baseHoverTimer=setTimeout(()=>{clearLayers(branchLayers);$('routeInfo').classList.remove('show')},420)}
 function hoverPoi(b,p){
-clearLayers(branchLayers);
+const token=++hoverToken;clearLayers(branchLayers);
 const km=Math.hypot((p[1]-b.lat)*111,(p[2]-b.lon)*Math.cos(b.lat*Math.PI/180)*111);
 let info=$('routeInfo');info.classList.add('show');
 if(km<18){
