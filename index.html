@@ -147,7 +147,7 @@ if(!geometry||!['Polygon','MultiPolygon'].includes(geometry.type))return false;
 if(baseMarkers[base.id]){map.removeLayer(baseMarkers[base.id]);delete baseMarkers[base.id]}
 let layer=L.geoJSON(geometry,{style:{color:'#493078',weight:3,opacity:.96,fillColor:'#9575cd',fillOpacity:.075}});
 layer.eachLayer(part=>{
-part.on('mouseover',()=>{clearTimeout(baseHoverTimer);part.setStyle({color:'#7652b8',weight:4,fillOpacity:.14});previewBase(base)});
+part.on('mouseover',()=>{clearTimeout(baseHoverTimer);part.setStyle({color:'#59408a',weight:4,fillOpacity:.11});previewBase(base)});
 part.on('mouseout',()=>{part.setStyle({color:'#493078',weight:3,fillOpacity:.075});clearTimeout(baseHoverTimer);baseHoverTimer=setTimeout(()=>clearBasePreview(),180)});
 part.on('click',()=>selectBase(base.id));
 });
@@ -193,7 +193,7 @@ let picks=b.poi.map(p=>({p,km:Math.hypot((p[1]-b.lat)*111,(p[2]-b.lon)*Math.cos(
 info.innerHTML='<b>'+b.name+' · '+b.n+' ночей</b><div class="status">Ближайшие места · маршруты от базы</div><div class="hover-cards">'+picks.map((x,i)=>'<div class="hover-card" style="animation-delay:'+i*70+'ms"><img id="hover-img-'+i+'" alt="" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=320&h=150&fit=crop"><b>'+x.p[0]+'</b><small>Загрузка маршрута…</small></div>').join('')+'</div>';
 picks.forEach(async(x,i)=>{
 let card=info.querySelectorAll('.hover-card')[i];
-let poiPin=L.circleMarker([x.p[1],x.p[2]],{radius:8,color:'#effff6',weight:2,fillColor:['#58cdb0','#d5b66e','#78b8d7'][i],fillOpacity:1}).addTo(map);poiPin.bindTooltip(x.p[0],{permanent:true,direction:'top',className:'route-label'});branchLayers.push(poiPin);
+let poiPin=L.circleMarker([x.p[1],x.p[2]],{radius:8,color:'#f7f0ff',weight:2,fillColor:['#8e6bd0','#a88add','#7452b7'][i],fillOpacity:1}).addTo(map);poiPin.bindTooltip(x.p[0],{permanent:true,direction:'top',className:'route-label'});poiPin.on('mouseover',()=>clearTimeout(baseHoverTimer));branchLayers.push(poiPin);
 try{
 const [route,img]=await Promise.all([
 fetch('https://router.project-osrm.org/route/v1/driving/'+b.lon+','+b.lat+';'+x.p[2]+','+x.p[1]+'?overview=full&geometries=geojson').then(r=>r.json()),
@@ -229,8 +229,8 @@ let b=BASES.find(x=>x.id===activeId);
 b.poi.forEach((p,i)=>{
 let m=L.circleMarker([p[1],p[2]],{radius:7,weight:2,color:'#f7f0ff',fillColor:'#7452b7',fillOpacity:1}).addTo(map);
 m.bindTooltip(p[0],{direction:'top'});
-m.on('mouseover',()=>{m.setStyle({radius:8,weight:3,fillColor:'#a68ae0'});hoverPoi(b,p)});
-m.on('mouseout',()=>{m.setStyle({radius:7,weight:2,fillColor:'#7452b7'});clearBranch()});
+m.on('mouseover',()=>{m.setStyle({radius:8,weight:3,fillColor:'#8068bd'});hoverPoi(b,p)});
+m.on('mouseout',()=>{m.setStyle({radius:7,weight:2,fillColor:'#7452b7'})});
 m.on('click',()=>{showPoi(b,p);});
 poiMarkers.push(m);
 });
@@ -242,7 +242,7 @@ map.flyTo([p[1],p[2]],Math.max(map.getZoom(),8));
 hoverPoi(b,p);
 L.popup().setLatLng([p[1],p[2]]).setContent('<div class="popup"><h3>'+p[0]+'</h3><p>'+p[3]+'</p><p>Маршрут от базы '+b.name+'</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p[0]+' New Zealand')+'">Отзывы, фото и актуальная информация ↗</a></p></div>').openOn(map);
 }
-function clearBranch(){clearTimeout(baseHoverTimer);clearLayers(branchLayers);$('routeInfo').classList.remove('show')}
+function clearBranch(){clearTimeout(baseHoverTimer);baseHoverTimer=setTimeout(()=>{clearLayers(branchLayers);$('routeInfo').classList.remove('show')},420)}
 function hoverPoi(b,p){
 clearLayers(branchLayers);
 let info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+p[0]+'</b><br>'+p[3]+'<div class="status">Маршрут от '+b.name+'…</div>';
@@ -253,7 +253,7 @@ try{
 let r=await fetch('https://router.project-osrm.org/route/v1/driving/'+b.lon+','+b.lat+';'+p[2]+','+p[1]+'?overview=full&geometries=geojson');
 let j=await r.json();if(!j.routes||!j.routes.length)throw Error('no route');
 let rt=j.routes[0],layer=L.geoJSON(rt.geometry,{style:{color:'#8565bd',weight:4,dashArray:'7 7',opacity:.9}}).addTo(map);
-branchLayers.push(layer);
+layer.on('mouseover',()=>clearTimeout(baseHoverTimer));branchLayers.push(layer);
 let km=rt.distance/1000,min=rt.duration/60;
 info.innerHTML='<b>'+p[0]+'</b><br>'+p[3]+'<div style="margin-top:7px">'+fmt(km)+' км · '+formatDuration(min)+' в одну сторону</div><div class="status">OSRM · дорожная оценка без длительных остановок</div>';
 }catch(e){info.innerHTML='<b>'+p[0]+'</b><br>Маршрутный сервис временно недоступен.'}
@@ -271,8 +271,8 @@ let r=j.routes[0],km=r.distance/1000,min=r.duration/60;totalKm+=km;totalMin+=min
 let l=L.geoJSON(r.geometry,{style:{color:'#247d63',weight:5,opacity:.92,lineCap:'round',lineJoin:'round'}}).addTo(map);
 let coords=r.geometry.coordinates,mid=coords[Math.floor(coords.length/2)];
 let routeTip=L.tooltip({permanent:true,direction:'center',className:'route-label',opacity:1}).setLatLng([mid[1],mid[0]]).setContent(fmt(km)+' км · '+formatDuration(min)).addTo(map);
-l.on('mouseover',()=>{l.setStyle({color:'#1a9872',weight:7,opacity:1});routeTip.getElement()?.classList.add('route-hover');routeTip.setContent(fmt(km)+' км · '+formatDuration(min));showRouteStops(r.geometry,label)});
-l.on('mouseout',()=>{l.setStyle({color:'#247d63',weight:5,opacity:.92});routeTip.getElement()?.classList.remove('route-hover')});
+l.on('mouseover',()=>{clearTimeout(roadHoverTimer);l.setStyle({color:'#2d8c6f',weight:7,opacity:1});routeTip.getElement()?.classList.add('route-hover');routeTip.setContent(fmt(km)+' км · '+formatDuration(min));showRouteStops(r.geometry,label)});
+l.on('mouseout',()=>{l.setStyle({color:'#247d63',weight:5,opacity:.92});routeTip.getElement()?.classList.remove('route-hover');clearTimeout(roadHoverTimer);roadHoverTimer=setTimeout(()=>{clearLayers(transitMarkers)},650)});
 l.on('click',()=>showLeg(label,fmt(km)+' км · '+formatDuration(min)+' по OSRM. Планировать около '+formatDuration(min*1.2)+' (+20%), не считая остановок.'));
 routeLayers.push(l);routeLayers.push(routeTip);ok++;
 }
@@ -293,7 +293,7 @@ $('kmTotal').textContent=fmt(totalKm);$('driveTotal').textContent=Math.round(pla
 }
 function hideRouteStops(){clearLayers(transitMarkers);$('routeInfo').classList.remove('show')}
 async function fetchOverpass(q){
-const endpoints=['https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter'];let lastError;
+const endpoints=['https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];let lastError;
 for(const endpoint of endpoints){
 try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q)});if(!r.ok)throw Error('Overpass '+r.status);return await r.json()}
 catch(e){lastError=e}
@@ -302,7 +302,7 @@ throw lastError||Error('Overpass unavailable');
 }
 async function showRouteStops(geometry,label){
 clearLayers(transitMarkers);
-let coords=geometry.coordinates||[],samples=[],count=Math.min(5,coords.length);
+let coords=geometry.coordinates||[],samples=[],count=Math.min(16,coords.length);
 for(let i=0;i<count;i++){let p=coords[Math.round(i*(coords.length-1)/Math.max(1,count-1))];samples.push([p[1],p[0]])}
 let key=label+'|'+samples.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(';');
 let info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+label+'</b><br>Ищу остановки вдоль дороги…';
@@ -319,7 +319,7 @@ if(!Number.isFinite(lat)||!Number.isFinite(lon)||seen.has(id))return;seen.add(id
 let name=t.name||t.amenity||t.tourism||t.shop||'Место остановки';
 let category=t.amenity==='fuel'?'Заправка':t.amenity==='cafe'?'Кафе':t.amenity==='restaurant'?'Ресторан':t.amenity==='fast_food'?'Быстрая еда':t.amenity==='toilets'?'Туалет':t.shop==='supermarket'?'Супермаркет':t.tourism==='viewpoint'?'Смотровая площадка':t.tourism==='attraction'?'Достопримечательность':'Остановка';
 let color=t.amenity==='fuel'?'#477bd1':t.tourism==='viewpoint'?'#b18adf':t.shop==='supermarket'?'#36a88a':'#8565bd';
-let m=L.circleMarker([lat,lon],{radius:7,color:'#f7f0ff',weight:2,fillColor:color,fillOpacity:1}).addTo(map);m.bindTooltip(name+' · '+category);
+let m=L.circleMarker([lat,lon],{radius:7,color:'#f7f0ff',weight:2,fillColor:color,fillOpacity:1}).addTo(map);m.bindTooltip(name+' · '+category);m.on('mouseover',()=>clearTimeout(roadHoverTimer));
 m.on('mouseover',()=>m.setStyle({radius:8,weight:3,fillColor:color}));
 m.on('mouseout',()=>m.setStyle({radius:7,weight:2,fillColor:color}));
 m.on('click',()=>L.popup().setLatLng([lat,lon]).setContent('<div class="popup"><h3>'+name+'</h3><p>'+category+'</p><p>'+[t.cuisine,t.opening_hours,t.brand].filter(Boolean).join(' · ')+'</p><p>Источник: OpenStreetMap. Пользовательские рейтинги здесь не доступны.</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name+' New Zealand')+'">Проверить отзывы и фото в Google Maps ↗</a></p></div>').openOn(map));
