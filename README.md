@@ -17,8 +17,10 @@ To publish with GitHub Pages:
 
 - Leaflet + OpenStreetMap tiles for the map.
 - OSRM public routing demo for road geometry, distance, and driving-time estimates.
-- Overpass API for nearby supermarkets, fuel, pharmacies, clinics, laundries, and cafés.
-- Route, POI, event, and lodging-budget seed data are currently embedded in `index.html`.
+- `data/city-boundaries.json` stores settlement polygons for the itinerary bases; `data/roadside-poi.json` stores 44 prepared roadside stop and service-hub POIs across all 11 driving legs.
+- The two JSON files are committed to GitHub and served as static files by Pages. Browser `localStorage` is only a secondary cache; it is not the source of truth.
+- OSRM still calculates route geometry, distance, and driving time on page load. Route distance labels appear from zoom level 7 and follow the general direction of the road.
+- No Overpass request is needed to show the prepared roadside POIs.
 
 Public community endpoints have fair-use limits and are not an SLA-backed service. If the project grows, consider a hosted routing/POI provider or a self-hosted endpoint.
 
@@ -26,13 +28,12 @@ Public community endpoints have fair-use limits and are not an SLA-backed servic
 
 - Three itinerary presets: short, medium, maximum.
 - Editable nights per base; subsequent dates and lodging estimate recalculate.
-- Main route rendered along road geometry, with always-visible distance/time labels and a separate Wellington–Picton ferry line.
-- Settlement contours are loaded from OpenStreetMap/Nominatim where polygon boundaries are available; each base label uses a bed icon and stay count, plus airport arrival/departure pictograms. City geometry is cached in browser localStorage for up to one year; a faint approximate fallback outline is used when no boundary polygon is returned.
+- Main route rendered along road geometry, with distance/time labels that appear at close zoom and rotate to follow the road direction; Wellington–Picton ferry is shown separately.
+- City outlines are stored in `data/city-boundaries.json`; base labels are side callouts connected to their settlement outline and use a bed icon, stay count, and airport arrival/departure pictograms. Most outlines use 2013 Stats NZ urban-area geometry; Auckland, Christchurch, and Franz Josef are explicitly approximate footprints.
 - Hovering a base animates nearby POIs, three local driving branches, and photo thumbnails (Wikipedia page images where available).
 - Base markers scale with nights; click a base to reveal its local POIs.
 - Hover a local POI to preview a secondary driving route; click to open its details.
-- Roadside fuel stations, cafés, restaurants, supermarkets, toilets, viewpoints, and attractions are prefetched along each island's full road corridor from OpenStreetMap, assigned to individual legs, and cached in browser localStorage for 30 days. Hovering a leg reveals the cached markers; if a lookup fails, it can retry on the next hover.
-- Roadside POI popups link to Google Maps for current reviews and photos. OpenStreetMap generally does not provide dependable user-review scores. POI lookups use an Overpass `around` linestring corridor, not a handful of isolated points.
+- Roadside POIs are a curated planning dataset of town service hubs and scenic stops, assigned to each leg. Town markers indicate an area with services, not a particular petrol station or café; the popup opens Google Maps to check current businesses, photos, and reviews. Ratings are not fabricated.
 - Route summary is integrated into the left sidebar; the footer has been removed. Map zoom controls sit separately from the map legend.
 - Optional events and everyday-infrastructure layers.
 - Cost summary and route totals.
@@ -44,3 +45,8 @@ Public community endpoints have fair-use limits and are not an SLA-backed servic
 - Ferry passenger estimate excludes a confirmed vehicle fare.
 - Event dates need confirmation on official organiser pages before booking.
 - OSRM duration is a routing estimate; the displayed trip planning total adds 20% and does not include long sightseeing stops.
+
+## Static data attribution
+
+- Settlement polygons: Statistics New Zealand 2013 Census Urban Area boundaries, redistributed as GeoJSON by `nzherald/nz_urban_areas_geojson`, CC BY 3.0 New Zealand. Auckland, Christchurch, and Franz Josef outlines are approximate and marked as such in the JSON.
+- Roadside stop coordinates: town centroids derived from the same urban-area polygons plus manually curated scenic-stop anchors. They are planning waypoints, not verified business entrances.
