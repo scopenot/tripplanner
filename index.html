@@ -78,11 +78,34 @@ function renderPoi(){clearLayers(poiMarkers);if(!$('poiLayer').checked)return;le
 function renderEventLayer(){clearLayers(eventMarkers);if(!$('eventLayer').checked)return;EVENTS.forEach((e,i)=>{let b=BASES.find(x=>x.name===e[2])||BASES.find(x=>e[2]==='Wānaka'&&x.id==='cromwell')||BASES.find(x=>e[2]==='Waikato'&&x.id==='rotorua')||BASES.find(x=>e[2]==='New Zealand'&&x.id==='christchurch');if(!b)return;let m=L.circleMarker([b.lat,b.lon],{radius:9,weight:2,color:'#fff',fillColor:e[3]==='avoid'?'#d66e67':'#e6bc71',fillOpacity:.9,dashArray:'3 3'}).addTo(map);m.bindPopup('<div class="popup"><h3>'+e[0]+'</h3><p>'+e[1]+' · '+e[2]+'</p><p>'+e[4]+'</p></div>');eventMarkers.push(m)})}
 function showPoi(b,p){selectedPoi=p;renderPoi();let marker=L.circleMarker([p[1],p[2]],{radius:10,color:'#fff',weight:2,fillColor:'#e6a84d',fillOpacity:1}).addTo(map);poiMarkers.push(marker);map.flyTo([p[1],p[2]],Math.max(map.getZoom(),8));let info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+p[0]+'</b><br>'+p[3]+'<div class="status">Строим ответвление от '+b.name+'…</div>';routeBranch(b,p,info);L.popup().setLatLng([p[1],p[2]]).setContent('<div class="popup"><h3>'+p[0]+'</h3><p>'+p[3]+'</p><p>Локальная поездка от базы '+b.name+'</p></div>').openOn(map)}
 async function routeBranch(b,p,info){try{let r=await fetch('https://router.project-osrm.org/route/v1/driving/'+b.lon+','+b.lat+';'+p[2]+','+p[1]+'?overview=full&geometries=geojson');let j=await r.json();if(!j.routes||!j.routes.length)throw Error('no route');let rt=j.routes[0],layer=L.geoJSON(rt.geometry,{style:{color:'#39a9c8',weight:4,dashArray:'7 7',opacity:.9}}).addTo(map);routeLayers.push(layer);let km=rt.distance/1000,min=rt.duration/60;info.innerHTML='<b>'+p[0]+'</b><br>'+p[3]+'<div style="margin-top:7px">'+km.toFixed(0)+' km · '+Math.round(min)+' min one way</div><div class="status">OSRM · road estimate, conditions not included</div>'}catch(e){info.innerHTML='<b>'+p[0]+'</b><br>Маршрутный сервис временно недоступен. Координаты POI показаны на карте.'}}
-async function routeMain(){clearLayers(routeLayers);let ds=dates(),coords=ds.map(b=>b.lon+','+b.lat);let totalKm=0,totalMin=0;let segments=[];for(let i=0;i<coords.length-1;i++){if(i===4){segments.push({ferry:true,from:ds[i],to:ds[i+1],km:92,min:210});continue}segments.push({from:ds[i],to:ds[i+1]})}
-$('mapStatus').textContent='Прокладываем дороги…';let ok=0;
-for(let i=0;i<segments.length;i++){let s=segments[i];if(s.ferry){let layer=L.polyline([[s.from.lat,s.from.lon],[s.to.lat,s.to.lon]],{color:'#8d9ba9',weight:3,dashArray:'3 8',opacity:.8}).addTo(map);layer.bindTooltip('Interislander ferry · Wellington → Picton · ориентир 3 ч 30 мин');layer.on('click',()=>showLeg('Паром Wellington — Picton','Около 3 ч 30 мин на воде · время и стоимость уточнить у Interislander / Bluebridge'));routeLayers.push(layer);totalKm+=s.km;totalMin+=s.min;continue}
-try{let url='https://router.project-osrm.org/route/v1/driving/'+s.from.lon+','+s.from.lat+';'+s.to.lon+','+s.to.lat+'?overview=full&geometries=geojson';let res=await fetch(url),j=await res.json();if(!j.routes||!j.routes.length)throw Error('route');let r=j.routes[0],km=r.distance/1000,min=r.duration/60;totalKm+=km;totalMin+=min;let l=L.geoJSON(r.geometry,{style:{color:'#e4a64d',weight:4,opacity:.88}}).addTo(map);l.bindTooltip(s.from.name+' → '+s.to.name+' · '+km.toFixed(0)+' км · '+Math.round(min)+' мин');l.on('click',()=>showLeg(s.from.name+' → '+s.to.name,km.toFixed(0)+' км · '+Math.round(min)+' мин по расчёту OSRM. Для планирования заложить около '+Math.round(min*1.2)+' мин (+20%), без длительных остановок.');routeLayers.push(l);ok++}catch(e){console.warn('Routing failed',s.from.name,s.to.name)}}
-let planned=totalMin*1.2;$('kmTotal').textContent=fmt(totalKm);$('driveTotal').textContent=Math.round(planned/60)+' ч';$('mapStatus').textContent=ok+' дорожных участков · OSRM';}
+async function routeMain(){
+clearLayers(routeLayers);
+let ds=dates(),totalKm=0,totalMin=0,ok=0;
+$('mapStatus').textContent='Прокладываем дороги…';
+async function road(from,to,label){
+let url='https://router.project-osrm.org/route/v1/driving/'+from.lon+','+from.lat+';'+to.lon+','+to.lat+'?overview=full&geometries=geojson';
+let res=await fetch(url),j=await res.json();if(!j.routes||!j.routes.length)throw Error('route');
+let r=j.routes[0],km=r.distance/1000,min=r.duration/60;totalKm+=km;totalMin+=min;
+let l=L.geoJSON(r.geometry,{style:{color:'#e4a64d',weight:4,opacity:.88}}).addTo(map);
+l.bindTooltip(label+' · '+km.toFixed(0)+' км · '+Math.round(min)+' мин');
+l.on('click',()=>showLeg(label,km.toFixed(0)+' км · '+Math.round(min)+' мин по расчёту OSRM. Для планирования заложить около '+Math.round(min*1.2)+' мин (+20%), без длительных остановок.'));
+routeLayers.push(l);ok++;
+}
+for(let i=0;i<ds.length-1;i++){
+try{
+if(i===4){
+let picton={name:'Picton ferry terminal',lat:-41.2906,lon:174.0010};
+let ferry=L.polyline([[ds[i].lat,ds[i].lon],[picton.lat,picton.lon]],{color:'#8d9ba9',weight:3,dashArray:'3 8',opacity:.9}).addTo(map);
+ferry.bindTooltip('Interislander / Bluebridge · Wellington → Picton · около 3 ч 30 мин');
+ferry.on('click',()=>showLeg('Паром Wellington — Picton','Ориентир 3 ч 30 мин на воде. Отдельно проверить тариф автомобиля, расписание и правила возврата у перевозчика.'));
+routeLayers.push(ferry);totalMin+=210;
+await road(picton,ds[i+1],'Picton → '+ds[i+1].name);
+}else{await road(ds[i],ds[i+1],ds[i].name+' → '+ds[i+1].name)}
+}catch(e){console.warn('Routing failed',i,e)}
+}
+let planned=totalMin*1.2;
+$('kmTotal').textContent=fmt(totalKm);$('driveTotal').textContent=Math.round(planned/60)+' ч';$('mapStatus').textContent=ok+' дорожных участков · OSRM';
+}
 function showLeg(title,body){let el=$('routeInfo');el.classList.add('show');el.innerHTML='<b>'+title+'</b><br>'+body}
 function loadInfra(){if(infraLoaded){infraMarkers.forEach(m=>map.addLayer(m));return}let b=BASES.find(x=>x.id===activeId),q='[out:json][timeout:20];(node["shop"~"supermarket|convenience"](around:4500,'+b.lat+','+b.lon+');node["amenity"~"fuel|pharmacy|hospital|clinic|laundry|cafe"](around:4500,'+b.lat+','+b.lon+'););out center 80;';fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{infraMarkers.forEach(m=>map.removeLayer(m));infraMarkers=[];(j.elements||[]).forEach(x=>{let lat=x.lat||x.center?.lat,lon=x.lon||x.center?.lon;if(!lat)return;let tags=x.tags||{},name=tags.name||tags.amenity||tags.shop||'POI';let type=tags.amenity||tags.shop||'place';let m=L.circleMarker([lat,lon],{radius:4,color:'#fff',weight:1,fillColor:'#6f9bd4',fillOpacity:.9}).bindTooltip(name+' · '+type);infraMarkers.push(m);if($('infraLayer').checked)m.addTo(map)});infraLoaded=true}).catch(()=>{$('mapStatus').textContent='Overpass недоступен — повторите позже'})}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));['route','detail','events','budget'].forEach(x=>$(x+'Tab').classList.toggle('hide',x!==t.dataset.tab))});
