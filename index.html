@@ -36,7 +36,7 @@
 .event{background:#1b3a31;border-left-color:#d7b56e}
 .chip.poi{background:#5b3e2a;color:#ffe1bd}
 .chip.poi:hover{background:#86562e;color:#fff0d9}
-.leaflet-popup-content a{color:#8ce5c5;text-decoration:none;font-weight:700}
+.leaflet-popup-content a{color:#8ce5c5;text-decoration:none;font-weight:700}.leaflet-control-zoom{margin-top:76px!important}
 .leaflet-popup-content a:hover{text-decoration:underline}
 .route-summary{margin:0 14px 12px;padding:11px 12px;background:linear-gradient(135deg,#17392f,#102923 75%);border:1px solid #315e4e;border-radius:12px;box-shadow:inset 0 1px #ffffff0b}
 .route-summary-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
@@ -64,7 +64,7 @@
 .route-summary-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.route-summary-head b{font-size:11px;letter-spacing:.1em;color:#a6e8cd}
 .route-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.route-summary-item{min-width:0}.route-summary-item small{display:block;color:#9bb9ad;font-size:10px}.route-summary-item strong{display:block;font-size:15px;color:#effaf4;font-variant-numeric:tabular-nums}
 .route-summary-foot{margin-top:8px;padding-top:7px;border-top:1px solid #315347;display:flex;justify-content:space-between;gap:8px;color:#a5c1b4;font-size:10px}
-.base-label{background:#102d26eF;color:#eafff3;border:1px solid #6ab99a;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:800;letter-spacing:.02em;box-shadow:0 5px 18px #092a2240}.base-label:before{display:none}.base-label span{color:#8ce5c5;margin-left:6px;font-size:10px}
+.base-label{background:#17122eeF;color:#f5efff;border:1px solid #9273c9;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:800;letter-spacing:.02em;box-shadow:0 5px 18px #1c123c55}.base-label:before{display:none}.base-label span{color:#d2baff;margin-left:6px;font-size:10px}
 .hover-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}.hover-card{min-width:0;overflow:hidden;border:1px solid #376456;background:#17382f;border-radius:9px;animation:cardIn .32s ease both}.hover-card img{display:block;width:100%;height:64px;object-fit:cover;background:#254b40}.hover-card b{display:block;padding:6px 7px 1px;font-size:10px;line-height:1.2}.hover-card small{display:block;padding:0 7px 7px;color:#a8c6b8;font-size:9px}
 @keyframes cardIn{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 .leaflet-top.leaflet-left{top:68px;left:10px}.leaflet-top.leaflet-right{top:14px;right:14px}.leaflet-control-zoom{border:0!important;box-shadow:0 5px 18px #092a2240!important}.leaflet-control-zoom a{border-radius:8px!important;margin-bottom:5px!important;width:34px!important;height:34px!important;line-height:32px!important}
@@ -113,7 +113,7 @@ const EVENTS=[
 ['Easter','26–29 марта','New Zealand','neutral','После окончания поездки; учитывать при бронировании возвратных услуг']
 ];
 const PLANS={short:{title:'Компактный маршрут',nights:[3,3,2,2,2,5,2,1,4,2,1,3]},medium:{title:'Большое путешествие по NZ',nights:[4,4,3,2,2,7,2,2,5,2,2,5]},max:{title:'Расширенное исследование NZ',nights:[4,5,3,2,2,8,2,2,6,3,3,5]}};
-let currentPlan='medium', nights=PLANS.medium.nights.slice(), activeId='auckland', selectedPoi=null, routeLayers=[], branchLayers=[], poiMarkers=[], infraMarkers=[], eventMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], infraLoaded=false, routeStopCache={}, hoverToken=0;
+let currentPlan='medium', nights=PLANS.medium.nights.slice(), activeId='auckland', selectedPoi=null, routeLayers=[], branchLayers=[], poiMarkers=[], infraMarkers=[], eventMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], infraLoaded=false, routeStopCache={}, hoverToken=0, baseHoverTimer=null, roadHoverTimer=null, activeRoadLabel=null;
 const map=L.map('map',{scrollWheelZoom:true,zoomControl:false}).setView([-41.2,172.8],5);L.control.zoom({position:'topright'}).addTo(map);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
 const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('ru-RU'), money=n=>'NZ$'+fmt(n);
@@ -137,20 +137,25 @@ m.on('mouseout',()=>{placeholder.setStyle({fillOpacity:.025,color:'#218c70',weig
 baseMarkers[b.id]=group;
 });
 }
+function cityLabelContent(base){
+let index=BASES.findIndex(x=>x.id===base.id),num=String(index+1).padStart(2,'0');
+let badge=index===0?' ✈ ARRIVAL':index===BASES.length-1?' ✈ DEPARTURE':'';
+return num+' · '+base.name+' <span>'+nights[index]+' NIGHTS'+badge+'</span>';
+}
 function addCityGeometry(base,geometry){
 if(!geometry||!['Polygon','MultiPolygon'].includes(geometry.type))return false;
 if(baseMarkers[base.id]){map.removeLayer(baseMarkers[base.id]);delete baseMarkers[base.id]}
-let layer=L.geoJSON(geometry,{style:{color:'#218c70',weight:2.5,opacity:.9,fillColor:'#51c69c',fillOpacity:.07}});
+let layer=L.geoJSON(geometry,{style:{color:'#493078',weight:3,opacity:.96,fillColor:'#9575cd',fillOpacity:.075}});
 layer.eachLayer(part=>{
-part.on('mouseover',()=>{part.setStyle({color:'#d9b96d',weight:4,fillOpacity:.16});previewBase(base)});
-part.on('mouseout',()=>{part.setStyle({color:'#218c70',weight:2.5,fillOpacity:.07});clearBasePreview()});
+part.on('mouseover',()=>{clearTimeout(baseHoverTimer);part.setStyle({color:'#7652b8',weight:4,fillOpacity:.14});previewBase(base)});
+part.on('mouseout',()=>{part.setStyle({color:'#493078',weight:3,fillOpacity:.075});clearTimeout(baseHoverTimer);baseHoverTimer=setTimeout(()=>clearBasePreview(),180)});
 part.on('click',()=>selectBase(base.id));
 });
 layer.addTo(map);
-let label=L.tooltip({permanent:true,direction:'center',className:'base-label',opacity:1}).setLatLng([base.lat,base.lon]).setContent(base.name+' <span>'+nights[BASES.indexOf(base)]+' NIGHTS</span>').addTo(map);
+let label=L.tooltip({permanent:true,direction:'center',className:'base-label',opacity:1}).setLatLng([base.lat,base.lon]).setContent(cityLabelContent(base)).addTo(map);
 cityBoundaryLayers.push({id:base.id,layer,label});return true;
 }
-function refreshCityLabels(){cityBoundaryLayers.forEach(x=>{let b=BASES.find(v=>v.id===x.id);if(b)x.label.setContent(b.name+' <span>'+nights[BASES.indexOf(b)]+' NIGHTS</span>')})}
+function refreshCityLabels(){cityBoundaryLayers.forEach(x=>{let b=BASES.find(v=>v.id===x.id);if(b)x.label.setContent(cityLabelContent(b))})}
 async function loadCityContours(){
 const names='Auckland|Rotorua|Gisborne|Napier|Wellington|Nelson|Richmond|Hokitika|Franz Josef|Cromwell|Te Anau|Twizel|Christchurch';
 const q='[out:json][timeout:25];(relation["boundary"="administrative"]["name"~"^('+names+')$"];way["place"~"city|town"]["name"~"^('+names+')$"];);out geom;';
@@ -180,9 +185,9 @@ await new Promise(resolve=>setTimeout(resolve,1100));
 }
 }
 function selectBase(id){activeId=id;selectedPoi=null;clearBranch();hideRouteStops();clearBasePreview();renderAll();map.panTo([BASES.find(b=>b.id===id).lat,BASES.find(b=>b.id===id).lon])}
-function clearBasePreview(){hoverToken++;clearLayers(branchLayers);$('routeInfo').classList.remove('show')}
+function clearBasePreview(){clearTimeout(baseHoverTimer);baseHoverTimer=setTimeout(()=>{hoverToken++;clearLayers(branchLayers);$('routeInfo').classList.remove('show')},180)}
 function previewBase(b){
-const token=++hoverToken;clearLayers(branchLayers);
+clearTimeout(baseHoverTimer);const token=++hoverToken;clearLayers(branchLayers);
 let info=$('routeInfo');info.classList.add('show');
 let picks=b.poi.map(p=>({p,km:Math.hypot((p[1]-b.lat)*111,(p[2]-b.lon)*Math.cos(b.lat*Math.PI/180)*111)})).sort((a,b)=>a.km-b.km).slice(0,3);
 info.innerHTML='<b>'+b.name+' · '+b.n+' ночей</b><div class="status">Ближайшие места · маршруты от базы</div><div class="hover-cards">'+picks.map((x,i)=>'<div class="hover-card" style="animation-delay:'+i*70+'ms"><img id="hover-img-'+i+'" alt="" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=320&h=150&fit=crop"><b>'+x.p[0]+'</b><small>Загрузка маршрута…</small></div>').join('')+'</div>';
@@ -196,7 +201,7 @@ fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearc
 ]);
 if(token!==hoverToken)return;
 if(route.routes?.[0]){
-let rt=route.routes[0],layer=L.geoJSON(rt.geometry,{style:{color:['#5bc6b1','#d5b66e','#78b8d7'][i],weight:4,dashArray:'6 6',opacity:.95}}).addTo(map);
+let rt=route.routes[0],layer=L.geoJSON(rt.geometry,{style:{color:['#8565bd','#a58ad2','#6e55a8'][i],weight:4,dashArray:'6 6',opacity:.95}}).addTo(map);
 branchLayers.push(layer);
 let km=rt.distance/1000,min=rt.duration/60,mid=rt.geometry.coordinates[Math.floor(rt.geometry.coordinates.length/2)];
 L.tooltip({permanent:true,direction:'top',className:'route-label'}).setLatLng([mid[1],mid[0]]).setContent(x.p[0]+' · '+fmt(km)+' км · '+formatDuration(min)).addTo(layer);
@@ -222,10 +227,10 @@ function renderPoi(){
 clearLayers(poiMarkers);if(!$('poiLayer').checked)return;
 let b=BASES.find(x=>x.id===activeId);
 b.poi.forEach((p,i)=>{
-let m=L.circleMarker([p[1],p[2]],{radius:7,weight:2,color:'#fff8e9',fillColor:'#ed8e45',fillOpacity:.98}).addTo(map);
+let m=L.circleMarker([p[1],p[2]],{radius:7,weight:2,color:'#f7f0ff',fillColor:'#7452b7',fillOpacity:1}).addTo(map);
 m.bindTooltip(p[0],{direction:'top'});
-m.on('mouseover',()=>{m.setStyle({radius:10,fillColor:'#ffb45e'});hoverPoi(b,p)});
-m.on('mouseout',()=>{m.setStyle({radius:7,fillColor:'#ed8e45'});clearBranch()});
+m.on('mouseover',()=>{m.setStyle({radius:8,weight:3,fillColor:'#a68ae0'});hoverPoi(b,p)});
+m.on('mouseout',()=>{m.setStyle({radius:7,weight:2,fillColor:'#7452b7'});clearBranch()});
 m.on('click',()=>{showPoi(b,p);});
 poiMarkers.push(m);
 });
@@ -237,7 +242,7 @@ map.flyTo([p[1],p[2]],Math.max(map.getZoom(),8));
 hoverPoi(b,p);
 L.popup().setLatLng([p[1],p[2]]).setContent('<div class="popup"><h3>'+p[0]+'</h3><p>'+p[3]+'</p><p>Маршрут от базы '+b.name+'</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p[0]+' New Zealand')+'">Отзывы, фото и актуальная информация ↗</a></p></div>').openOn(map);
 }
-function clearBranch(){clearLayers(branchLayers);$('routeInfo').classList.remove('show')}
+function clearBranch(){clearTimeout(baseHoverTimer);clearLayers(branchLayers);$('routeInfo').classList.remove('show')}
 function hoverPoi(b,p){
 clearLayers(branchLayers);
 let info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+p[0]+'</b><br>'+p[3]+'<div class="status">Маршрут от '+b.name+'…</div>';
@@ -247,7 +252,7 @@ async function routeBranch(b,p,info){
 try{
 let r=await fetch('https://router.project-osrm.org/route/v1/driving/'+b.lon+','+b.lat+';'+p[2]+','+p[1]+'?overview=full&geometries=geojson');
 let j=await r.json();if(!j.routes||!j.routes.length)throw Error('no route');
-let rt=j.routes[0],layer=L.geoJSON(rt.geometry,{style:{color:'#138fbb',weight:5,dashArray:'8 7',opacity:.95}}).addTo(map);
+let rt=j.routes[0],layer=L.geoJSON(rt.geometry,{style:{color:'#8565bd',weight:4,dashArray:'7 7',opacity:.9}}).addTo(map);
 branchLayers.push(layer);
 let km=rt.distance/1000,min=rt.duration/60;
 info.innerHTML='<b>'+p[0]+'</b><br>'+p[3]+'<div style="margin-top:7px">'+fmt(km)+' км · '+formatDuration(min)+' в одну сторону</div><div class="status">OSRM · дорожная оценка без длительных остановок</div>';
@@ -263,19 +268,19 @@ async function road(from,to,label){
 let url='https://router.project-osrm.org/route/v1/driving/'+from.lon+','+from.lat+';'+to.lon+','+to.lat+'?overview=full&geometries=geojson';
 let res=await fetch(url),j=await res.json();if(!j.routes||!j.routes.length)throw Error('route');
 let r=j.routes[0],km=r.distance/1000,min=r.duration/60;totalKm+=km;totalMin+=min;
-let l=L.geoJSON(r.geometry,{style:{color:'#188d70',weight:5,opacity:.92,lineCap:'round',lineJoin:'round'}}).addTo(map);
+let l=L.geoJSON(r.geometry,{style:{color:'#247d63',weight:5,opacity:.92,lineCap:'round',lineJoin:'round'}}).addTo(map);
 let coords=r.geometry.coordinates,mid=coords[Math.floor(coords.length/2)];
-l.bindTooltip(fmt(km)+' км · '+formatDuration(min),{permanent:true,direction:'center',className:'route-label',opacity:1});
-l.on('mouseover',()=>{l.setStyle({color:'#e0a84e',weight:8,opacity:1});showRouteStops(r.geometry,label)});
-l.on('mouseout',()=>{l.setStyle({color:'#188d70',weight:5,opacity:.92})});
+let routeTip=L.tooltip({permanent:true,direction:'center',className:'route-label',opacity:1}).setLatLng([mid[1],mid[0]]).setContent(fmt(km)+' км · '+formatDuration(min)).addTo(map);
+l.on('mouseover',()=>{l.setStyle({color:'#1a9872',weight:7,opacity:1});routeTip.getElement()?.classList.add('route-hover');routeTip.setContent(fmt(km)+' км · '+formatDuration(min));showRouteStops(r.geometry,label)});
+l.on('mouseout',()=>{l.setStyle({color:'#247d63',weight:5,opacity:.92});routeTip.getElement()?.classList.remove('route-hover')});
 l.on('click',()=>showLeg(label,fmt(km)+' км · '+formatDuration(min)+' по OSRM. Планировать около '+formatDuration(min*1.2)+' (+20%), не считая остановок.'));
-routeLayers.push(l);ok++;
+routeLayers.push(l);routeLayers.push(routeTip);ok++;
 }
 for(let i=0;i<ds.length-1;i++){
 try{
 if(i===4){
 let picton={name:'Picton ferry terminal',lat:-41.2906,lon:174.0010};
-let ferry=L.polyline([[ds[i].lat,ds[i].lon],[picton.lat,picton.lon]],{color:'#4c9fa0',weight:4,dashArray:'4 9',opacity:.95}).addTo(map);
+let ferry=L.polyline([[ds[i].lat,ds[i].lon],[picton.lat,picton.lon]],{color:'#5c4a91',weight:4,dashArray:'4 9',opacity:.95}).addTo(map);
 ferry.bindTooltip('Паром · около 3 ч 30 мин',{permanent:true,direction:'center',className:'route-label'});
 ferry.on('click',()=>showLeg('Паром Wellington — Picton','Ориентир 3 ч 30 мин на воде. Отдельно проверить тариф автомобиля, расписание и правила возврата у перевозчика.'));
 routeLayers.push(ferry);
@@ -289,19 +294,22 @@ $('kmTotal').textContent=fmt(totalKm);$('driveTotal').textContent=Math.round(pla
 function hideRouteStops(){clearLayers(transitMarkers);$('routeInfo').classList.remove('show')}
 async function fetchOverpass(q){
 const endpoints=['https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter'];let lastError;
-for(const endpoint of endpoints){try{const r=await fetch(endpoint+'?data='+encodeURIComponent(q));if(!r.ok)throw Error('Overpass '+r.status);return await r.json()}catch(e){lastError=e}}
+for(const endpoint of endpoints){
+try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q)});if(!r.ok)throw Error('Overpass '+r.status);return await r.json()}
+catch(e){lastError=e}
+}
 throw lastError||Error('Overpass unavailable');
 }
 async function showRouteStops(geometry,label){
 clearLayers(transitMarkers);
-let coords=geometry.coordinates||[],samples=[],count=Math.min(12,coords.length);
+let coords=geometry.coordinates||[],samples=[],count=Math.min(5,coords.length);
 for(let i=0;i<count;i++){let p=coords[Math.round(i*(coords.length-1)/Math.max(1,count-1))];samples.push([p[1],p[0]])}
 let key=label+'|'+samples.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(';');
 let info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+label+'</b><br>Ищу остановки вдоль дороги…';
 try{
 let elements=routeStopCache[key];
 if(!elements){
-let around=samples.map(([lat,lon])=>'nwr(around:3800,'+lat+','+lon+')["amenity"~"fuel|cafe|restaurant|fast_food|toilets"];nwr(around:2200,'+lat+','+lon+')["tourism"~"viewpoint|attraction"];nwr(around:3000,'+lat+','+lon+')["shop"="supermarket"];').join('');
+let around=samples.map(([lat,lon])=>'nwr(around:2500,'+lat+','+lon+')["amenity"~"fuel|cafe|restaurant|fast_food|toilets"];nwr(around:2500,'+lat+','+lon+')["tourism"~"viewpoint|attraction"];nwr(around:2000,'+lat+','+lon+')["shop"="supermarket"];').join('');
 let data=await fetchOverpass('[out:json][timeout:25];('+around+');out center tags;');elements=data.elements||[];routeStopCache[key]=elements;
 }
 let seen=new Set(),shown=0;
@@ -310,14 +318,16 @@ let lat=x.lat||x.center?.lat,lon=x.lon||x.center?.lon,t=x.tags||{},id=x.type+'/'
 if(!Number.isFinite(lat)||!Number.isFinite(lon)||seen.has(id))return;seen.add(id);
 let name=t.name||t.amenity||t.tourism||t.shop||'Место остановки';
 let category=t.amenity==='fuel'?'Заправка':t.amenity==='cafe'?'Кафе':t.amenity==='restaurant'?'Ресторан':t.amenity==='fast_food'?'Быстрая еда':t.amenity==='toilets'?'Туалет':t.shop==='supermarket'?'Супермаркет':t.tourism==='viewpoint'?'Смотровая площадка':t.tourism==='attraction'?'Достопримечательность':'Остановка';
-let rating=t.stars?' · '+t.stars+'★ (OSM)':'',color=t.amenity==='fuel'?'#477bd1':t.tourism==='viewpoint'?'#d18b36':t.shop==='supermarket'?'#36a88a':'#9a63bf';
-let m=L.circleMarker([lat,lon],{radius:7,color:'#fff',weight:2,fillColor:color,fillOpacity:1}).addTo(map);m.bindTooltip(name+' · '+category+rating);
-m.on('click',()=>L.popup().setLatLng([lat,lon]).setContent('<div class="popup"><h3>'+name+'</h3><p>'+category+rating+'</p><p>'+[t.cuisine,t.opening_hours,t.brand].filter(Boolean).join(' · ')+'</p><p>Источник: OpenStreetMap. Пользовательские рейтинги здесь не доступны.</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name+' New Zealand')+'">Проверить отзывы и фото в Google Maps ↗</a></p></div>').openOn(map));
+let color=t.amenity==='fuel'?'#477bd1':t.tourism==='viewpoint'?'#b18adf':t.shop==='supermarket'?'#36a88a':'#8565bd';
+let m=L.circleMarker([lat,lon],{radius:7,color:'#f7f0ff',weight:2,fillColor:color,fillOpacity:1}).addTo(map);m.bindTooltip(name+' · '+category);
+m.on('mouseover',()=>m.setStyle({radius:8,weight:3,fillColor:color}));
+m.on('mouseout',()=>m.setStyle({radius:7,weight:2,fillColor:color}));
+m.on('click',()=>L.popup().setLatLng([lat,lon]).setContent('<div class="popup"><h3>'+name+'</h3><p>'+category+'</p><p>'+[t.cuisine,t.opening_hours,t.brand].filter(Boolean).join(' · ')+'</p><p>Источник: OpenStreetMap. Пользовательские рейтинги здесь не доступны.</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name+' New Zealand')+'">Проверить отзывы и фото в Google Maps ↗</a></p></div>').openOn(map));
 transitMarkers.push(m);shown++;
 });
-info.innerHTML='<b>'+label+'</b><br>'+shown+' точек остановки вдоль участка<div class="status">Заправки · кафе · рестораны · супермаркеты · смотровые. Данные OSM; отзывы проверяются отдельно.</div>';
-if(!shown)info.innerHTML+='<div class="status">В выбранном коридоре OSM не вернул объектов. Это не означает, что остановок нет.</div>';
-}catch(e){info.innerHTML='<b>'+label+'</b><br>Сервис POI временно не ответил. Используется резервный Overpass; попробуйте ещё раз.';console.warn('Roadside POI query failed',e)}
+info.innerHTML='<b>'+label+'</b><br>'+shown+' точек остановки вдоль участка<div class="status">Заправки · кафе · рестораны · супермаркеты · смотровые · OSM</div>';
+if(!shown)info.innerHTML+='<div class="status">В этом коридоре OSM не вернул объектов.</div>';
+}catch(e){info.innerHTML='<b>'+label+'</b><br>Сервис POI не ответил. Попробуйте навести ещё раз.';console.warn('Roadside POI query failed',e)}
 }
 function showLeg(title,body){let el=$('routeInfo');el.classList.add('show');el.innerHTML='<b>'+title+'</b><br>'+body}
 function loadInfra(){infraMarkers.forEach(m=>map.removeLayer(m));infraMarkers=[];let b=BASES.find(x=>x.id===activeId),q='[out:json][timeout:20];(node["shop"~"supermarket|convenience"](around:4500,'+b.lat+','+b.lon+');node["amenity"~"fuel|pharmacy|hospital|clinic|laundry|cafe"](around:4500,'+b.lat+','+b.lon+'););out center 80;';fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{infraMarkers.forEach(m=>map.removeLayer(m));infraMarkers=[];(j.elements||[]).forEach(x=>{let lat=x.lat||x.center?.lat,lon=x.lon||x.center?.lon;if(!lat)return;let tags=x.tags||{},name=tags.name||tags.amenity||tags.shop||'POI';let type=tags.amenity||tags.shop||'place';let m=L.circleMarker([lat,lon],{radius:4,color:'#fff',weight:1,fillColor:'#6f9bd4',fillOpacity:.9}).bindTooltip(name+' · '+type);infraMarkers.push(m);if($('infraLayer').checked)m.addTo(map)});infraLoaded=true}).catch(()=>{$('mapStatus').textContent='Overpass недоступен — повторите позже'})}
