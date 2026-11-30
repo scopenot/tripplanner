@@ -78,7 +78,6 @@
 <aside class="sidebar"><div class="sidehead"><div class="eyebrow">Путешествие · 2 взрослых</div><h1 id="planTitle">Большое путешествие по NZ</h1><p id="planDates">13 февраля — 25 марта 2027 · 40 ночей</p></div>
 <div class="summary"><div class="metric"><b id="nightsTotal">40</b><small>ночей</small></div><div class="metric"><b id="daysTotal">41</b><small>дней</small></div><div class="metric"><b id="basesTotal">12</b><small>баз</small></div></div>
 <div class="route-summary"><div class="route-summary-head"><b>TRIP OVERVIEW</b><span class="sub">NZ · 2027</span></div><div class="route-summary-grid"><div class="route-summary-item"><small>ДОРОГА · С ЗАПАСОМ</small><strong><span id="kmTotal">—</span> км</strong><small id="driveTotal">—</small></div><div class="route-summary-item"><small>ПРОЖИВАНИЕ · ОЦЕНКА</small><strong id="housingTotal">—</strong><small>NZD · за весь маршрут</small></div></div><div class="route-summary-foot"><span>Авто Apex · NZ$3,968</span><span>Топливо · 1,170–1,420</span></div></div>
-<div class="route-summary"><div class="route-summary-head"><b>TRIP OVERVIEW</b><span class="sub">NZ · 2027</span></div><div class="route-summary-grid"><div class="route-summary-item"><small>ДОРОГА · С ЗАПАСОМ</small><strong><span id="kmTotal">—</span> км</strong><small id="driveTotal">—</small></div><div class="route-summary-item"><small>ПРОЖИВАНИЕ · ОЦЕНКА</small><strong id="housingTotal">—</strong><small>NZD · за весь маршрут</small></div></div><div class="route-summary-foot"><span>Авто Apex · NZ$3,968</span><span>Топливо · 1,170–1,420</span></div></div>
 <div class="tabs"><button class="tab active" data-tab="route">Маршрут</button><button class="tab" data-tab="detail">Место</button><button class="tab" data-tab="events">События</button><button class="tab" data-tab="budget">Бюджет</button></div>
 <div class="scroll" id="routeTab"></div><div class="scroll hide" id="detailTab"></div><div class="scroll hide" id="eventsTab"></div><div class="scroll hide" id="budgetTab"></div>
 </aside>
@@ -115,7 +114,7 @@ const EVENTS=[
 ];
 const PLANS={short:{title:'Компактный маршрут',nights:[3,3,2,2,2,5,2,1,4,2,1,3]},medium:{title:'Большое путешествие по NZ',nights:[4,4,3,2,2,7,2,2,5,2,2,5]},max:{title:'Расширенное исследование NZ',nights:[4,5,3,2,2,8,2,2,6,3,3,5]}};
 let currentPlan='medium', nights=PLANS.medium.nights.slice(), activeId='auckland', selectedPoi=null, routeLayers=[], branchLayers=[], poiMarkers=[], infraMarkers=[], eventMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], infraLoaded=false, routeStopCache={}, hoverToken=0;
-const map=L.map('map',{scrollWheelZoom:true,zoomControl:false}).setView([-41.2,172.8],5);L.control.zoom({position:'bottomright'}).addTo(map);
+const map=L.map('map',{scrollWheelZoom:true,zoomControl:false}).setView([-41.2,172.8],5);L.control.zoom({position:'topright'}).addTo(map);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
 const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('ru-RU'), money=n=>'NZ$'+fmt(n);
 function dateAdd(start,days){let d=new Date(start+'T12:00:00');d.setDate(d.getDate()+days);return d}
@@ -139,15 +138,18 @@ baseMarkers[b.id]=group;
 }
 function addCityGeometry(base,geometry){
 if(!geometry||!['Polygon','MultiPolygon'].includes(geometry.type))return false;
+if(baseMarkers[base.id]){map.removeLayer(baseMarkers[base.id]);delete baseMarkers[base.id]}
 let layer=L.geoJSON(geometry,{style:{color:'#218c70',weight:2.5,opacity:.9,fillColor:'#51c69c',fillOpacity:.07}});
 layer.eachLayer(part=>{
-part.bindTooltip(base.name+' <span>'+nights[BASES.indexOf(base)]+' NIGHTS</span>',{permanent:true,direction:'center',className:'base-label'});
 part.on('mouseover',()=>{part.setStyle({color:'#d9b96d',weight:4,fillOpacity:.16});previewBase(base)});
 part.on('mouseout',()=>{part.setStyle({color:'#218c70',weight:2.5,fillOpacity:.07});clearBasePreview()});
 part.on('click',()=>selectBase(base.id));
 });
-layer.addTo(map);cityBoundaryLayers.push({id:base.id,layer});return true;
+layer.addTo(map);
+let label=L.tooltip({permanent:true,direction:'center',className:'base-label',opacity:1}).setLatLng([base.lat,base.lon]).setContent(base.name+' <span>'+nights[BASES.indexOf(base)]+' NIGHTS</span>').addTo(map);
+cityBoundaryLayers.push({id:base.id,layer,label});return true;
 }
+function refreshCityLabels(){cityBoundaryLayers.forEach(x=>{let b=BASES.find(v=>v.id===x.id);if(b)x.label.setContent(b.name+' <span>'+nights[BASES.indexOf(b)]+' NIGHTS</span>')})}
 async function loadCityContours(){
 const names='Auckland|Rotorua|Gisborne|Napier|Wellington|Nelson|Richmond|Hokitika|Franz Josef|Cromwell|Te Anau|Twizel|Christchurch';
 const q='[out:json][timeout:25];(relation["boundary"="administrative"]["name"~"^('+names+')$"];way["place"~"city|town"]["name"~"^('+names+')$"];);out geom;';
@@ -213,7 +215,7 @@ $('detailTab').querySelectorAll('[data-openpoi]').forEach(el=>el.onclick=()=>sho
 }
 function renderEvents(){$('eventsTab').innerHTML='<div class="eyebrow">КАЛЕНДАРЬ</div><h3>События в период поездки</h3>'+EVENTS.map(e=>'<div class="event"><b>'+e[0]+'</b><small>'+e[1]+' · '+e[2]+' · '+e[3]+'</small>'+e[4]+'</div>').join('')+'<div class="notice">События перенесены из исходного плана и пока не прошли независимую проверку. Перед бронированием дат сверить официальные страницы организаторов. Слой событий показывает города/регионы, а не точные площадки.</div>'}
 function calc(){let ds=dates(),total=nights.reduce((a,b)=>a+b,0),housingMin=ds.reduce((a,b)=>a+b.n*b.budget[0],0),housingMax=ds.reduce((a,b)=>a+b.n*b.budget[1],0);$('nightsTotal').textContent=total;$('daysTotal').textContent=total+1;$('basesTotal').textContent=BASES.length;$('planTitle').textContent=PLANS[currentPlan].title;$('planDates').textContent='13 февраля — '+fmtDate(dateAdd('2027-02-13',total))+' 2027 · '+total+' ночей';$('housingTotal').textContent=fmt(housingMin)+'–'+fmt(housingMax);$('budgetTab').innerHTML='<div class="eyebrow">ПЛАНИРОВОЧНАЯ СМЕТА</div><h3>Жильё по базам</h3>'+ds.map(b=>'<div class="costline"><span>'+b.name+' · '+b.n+' × '+b.budget[0]+'–'+b.budget[1]+'</span><b>'+fmt(b.n*b.budget[0])+'–'+fmt(b.n*b.budget[1])+'</b></div>').join('')+'<hr style="border-color:var(--line)"><div class="costline"><b>Всего жильё</b><b>'+money(housingMin)+'–'+fmt(housingMax)+'</b></div><h3 style="margin-top:18px">Остальные статьи</h3>'+[['Автомобиль Apex · 35 дней','3,967.60'],['Паром · пассажиры','178'],['Бензин','1,170–1,420'],['Питание','3,200–4,800'],['Экскурсии','800–1,600'],['Парковки и дороги','100–250']].map(x=>'<div class="costline"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('')+'<div class="notice">Итоговая сумма будет уточняться после маршрутизации по дорогам. В исходной смете стоимость парома NZ$178 указана для пассажиров; автомобильный тариф и бронирование парома нужно добавить отдельно. Аренда Apex рассчитана на 35 дней: 17 февраля — 24 марта.</div>'}
-function renderAll(){let ds=dates();renderRouteList(ds);renderDetail();renderEvents();calc();addBaseMarkers(ds);renderPoi();renderEventLayer();if($('infraLayer').checked)loadInfra();routeMain();$('mapStatus').textContent=ds.length+' баз · '+nights.reduce((a,b)=>a+b,0)+' ночей';}
+function renderAll(){let ds=dates();renderRouteList(ds);renderDetail();renderEvents();calc();addBaseMarkers(ds);refreshCityLabels();renderPoi();renderEventLayer();if($('infraLayer').checked)loadInfra();routeMain();$('mapStatus').textContent=ds.length+' баз · '+nights.reduce((a,b)=>a+b,0)+' ночей';}
 function renderPoi(){
 clearLayers(poiMarkers);if(!$('poiLayer').checked)return;
 let b=BASES.find(x=>x.id===activeId);
