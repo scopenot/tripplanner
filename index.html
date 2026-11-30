@@ -362,9 +362,11 @@ return 'nztrip:road-pois:v4:'+hashText(signature);
 async function prefetchRoadPOIs(version=routeVersion){
 if(!routeData.length)return;
 const storageKey=routePoiStorageKey();
+$('mapStatus').textContent=routeData.length+' дорожных участков · POI загружаются';
 const cached=cacheRead(storageKey,30*CACHE_DAY);
 if(cached&&routeData.every(r=>Array.isArray(cached[r.label]))){
 routePoiCache=cached;
+$('mapStatus').textContent=routeData.length+' дорожных участков · POI из кэша';
 if(activeRoadLabel)renderRoadsidePois(activeRoadLabel);
 return;
 }
@@ -402,10 +404,12 @@ if(version!==routeVersion)return;
 if(totalFound===0)throw Error('Overpass returned no route-side POIs; empty response was not cached');
 routePoiCache=result;
 if(allRegionsOk)cacheWrite(storageKey,result);
+$('mapStatus').textContent=routeData.length+' дорожных участков · POI '+(allRegionsOk?'сохранены':'частично загружены');
 if(activeRoadLabel&&Array.isArray(routePoiCache[activeRoadLabel]))renderRoadsidePois(activeRoadLabel);
 else if(activeRoadLabel){const info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+activeRoadLabel+'</b><br>Эта часть маршрута пока не загрузилась. Наведи ещё раз, чтобы повторить поиск.'}
 })().catch(e=>{
 console.warn('Roadside POI prefetch failed',e);
+if(version===routeVersion)$('mapStatus').textContent=routeData.length+' дорожных участков · POI временно недоступны';
 if(version===routeVersion&&activeRoadLabel){const info=$('routeInfo');info.classList.add('show');info.innerHTML='<b>'+activeRoadLabel+'</b><br>Не удалось загрузить остановки. Попробуем при следующем наведении.'}
 }).finally(()=>{if(version===routeVersion)roadPoiLoadPromise=null});
 return roadPoiLoadPromise;
