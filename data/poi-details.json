@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01.1",
+  "version": "2026-12-01.2",
   "description": "Compact object-specific trip-card metadata. Descriptions and activity tags are planning notes, not live conditions or guaranteed activities. Photo queries target the named place; Google Maps links are generated from each object's map query.",
   "local": {
     "auckland|Viaduct Harbour": {
@@ -858,6 +858,148 @@
       ],
       "photoQuery": "Rangiora Christchurch New Zealand",
       "mapsQuery": "Rangiora Christchurch New Zealand"
+    },
+    "cromwell|Highlands Motorsport Park": {
+      "name": "Highlands Motorsport Park",
+      "description": "Автодром, музей автоспорта и картинг на окраине Cromwell.",
+      "tags": [
+        "Автоспорт",
+        "Музей",
+        "Картинг"
+      ],
+      "conditions": "Проверить программу, стоимость и наличие мест на выбранную дату.",
+      "photoQuery": "Highlands Motorsport Park Cromwell New Zealand",
+      "mapsQuery": "Highlands Motorsport Park Cromwell New Zealand",
+      "source": "https://www.highlands.co.nz/highlands-museum"
+    },
+    "queenstown|Queenstown Gardens": {
+      "name": "Queenstown Gardens",
+      "description": "Ботанический сад на полуострове у Lake Wakatipu: прогулки, виды на воду, диск-гольф.",
+      "tags": [
+        "Парк",
+        "Прогулка",
+        "Озеро"
+      ],
+      "conditions": "",
+      "photoQuery": "Queenstown Gardens New Zealand",
+      "mapsQuery": "Queenstown Gardens Queenstown New Zealand",
+      "source": "https://en.wikipedia.org/wiki/Queenstown_Gardens"
+    },
+    "queenstown|Skyline Queenstown": {
+      "name": "Skyline Queenstown",
+      "description": "Канатная дорога и обзорная площадка над городом, виды на озеро и Remarkables.",
+      "tags": [
+        "Панорама",
+        "Канатная дорога",
+        "Активности"
+      ],
+      "conditions": "Проверить видимость и часы работы.",
+      "photoQuery": "Skyline Queenstown Bob's Peak New Zealand",
+      "mapsQuery": "Skyline Queenstown Queenstown New Zealand",
+      "source": "https://queenstown.skyline.co.nz/"
+    },
+    "queenstown|Frankton": {
+      "name": "Frankton",
+      "description": "Практичный район возле аэропорта, магазинов и береговых прогулочных маршрутов.",
+      "tags": [
+        "Жилой район",
+        "Продукты",
+        "АЗС",
+        "Набережная"
+      ],
+      "conditions": "",
+      "photoQuery": "Frankton Queenstown New Zealand",
+      "mapsQuery": "Frankton Queenstown New Zealand",
+      "source": "https://mapcarta.com/16727540"
+    },
+    "queenstown|Remarkables Market": {
+      "name": "Remarkables Market",
+      "description": "Сезонный субботний рынок во Frankton с местными продуктами, едой и ремесленными товарами.",
+      "tags": [
+        "Рынок",
+        "Кафе",
+        "Продукты"
+      ],
+      "conditions": "В сезон 2026–2027 — по субботам с 9:00 до 14:00; 13 марта попадает в V2.",
+      "photoQuery": "Remarkables Market Queenstown New Zealand",
+      "mapsQuery": "Remarkables Market Queenstown New Zealand",
+      "source": "https://remarkablesmarket.com/"
+    },
+    "queenstown|Lake Hayes": {
+      "name": "Lake Hayes",
+      "description": "Озеро между Queenstown и Arrowtown; прогулки и пейзажи.",
+      "tags": [
+        "Озеро",
+        "Прогулка",
+        "Фото"
+      ],
+      "conditions": "",
+      "photoQuery": "Lake Hayes New Zealand",
+      "mapsQuery": "Lake Hayes Queenstown New Zealand"
+    },
+    "queenstown|Queenstown waterfront": {
+      "name": "Queenstown waterfront",
+      "description": "Набережная центра Queenstown, причалы, рестораны и прогулки у Lake Wakatipu.",
+      "tags": [
+        "Набережная",
+        "Кафе",
+        "Прогулка"
+      ],
+      "conditions": "",
+      "photoQuery": "Queenstown waterfront New Zealand",
+      "mapsQuery": "Queenstown waterfront Queenstown New Zealand"
+    },
+    "queenstown|Kawarau Bridge": {
+      "name": "Kawarau Bridge",
+      "description": "Исторический мост в ущелье Kawarau; место для короткой остановки и банджи.",
+      "tags": [
+        "Мост",
+        "Ущелье",
+        "Банджи"
+      ],
+      "conditions": "",
+      "photoQuery": "Kawarau Gorge Suspension Bridge New Zealand",
+      "mapsQuery": "Kawarau Bridge Queenstown New Zealand",
+      "source": "https://www.bungy.co.nz/queenstown/kawarau-bridge/"
+    },
+    "queenstown|Arrowtown": {
+      "name": "Arrowtown",
+      "region": "Queenstown",
+      "description": "Хорошо сохранившийся исторический городок времён золотой лихорадки с кафе и прогулочными улицами.",
+      "tags": [
+        "Исторический городок",
+        "Золотая лихорадка",
+        "Прогулка"
+      ],
+      "photoQuery": "Arrowtown New Zealand",
+      "mapsQuery": "Arrowtown New Zealand"
+    },
+    "queenstown|Glenorchy": {
+      "name": "Glenorchy",
+      "region": "Queenstown",
+      "description": "Посёлок в конце живописной дороги вдоль Lake Wakatipu, окружённый горами и маршрутами для прогулок.",
+      "tags": [
+        "Живописная дорога",
+        "Озеро",
+        "Треккинг",
+        "Пейзажи"
+      ],
+      "conditions": "Дорога длинная и извилистая; закладывать время на остановки и проверять погоду.",
+      "photoQuery": "Glenorchy New Zealand",
+      "mapsQuery": "Glenorchy New Zealand"
+    },
+    "cromwell|Wānaka": {
+      "name": "Wānaka",
+      "region": "Cromwell",
+      "description": "Город у озера Wānaka с набережной, горными видами и большим выбором прогулок.",
+      "tags": [
+        "Озеро",
+        "Город",
+        "Горные виды",
+        "Прогулка"
+      ],
+      "photoQuery": "Wānaka New Zealand",
+      "mapsQuery": "Wānaka New Zealand"
     }
   },
   "roadside": {
@@ -1601,6 +1743,95 @@
         "lon": 171.75
       },
       "serviceSearch": true
+    },
+    "roaring-meg": {
+      "name": "Roaring Meg",
+      "region": "Cromwell → Queenstown",
+      "description": "Участок Kawarau Gorge; останавливаться только на разрешённой площадке.",
+      "tags": [
+        "Ущелье",
+        "Виды",
+        "Фото"
+      ],
+      "photoQuery": "Roaring Meg New Zealand",
+      "mapsQuery": "Roaring Meg New Zealand",
+      "coordinates": {
+        "lat": -45.001028,
+        "lon": 169.071278
+      },
+      "serviceSearch": false,
+      "source": "https://www.otagocdem.govt.nz/media/1127/qldc-community-response-plan-gibbston-valley-victoria-flat-kawarau-gorge.pdf"
+    },
+    "kawarau-bridge": {
+      "name": "Kawarau Bridge",
+      "region": "Cromwell → Queenstown",
+      "description": "Исторический подвесной мост над Kawarau River и площадка для банджи. Адрес и условия посещения проверять у оператора.",
+      "tags": [
+        "Исторический мост",
+        "Банджи",
+        "Ущелье"
+      ],
+      "photoQuery": "Kawarau Bridge New Zealand",
+      "mapsQuery": "Kawarau Bridge New Zealand",
+      "coordinates": {
+        "lat": -45.009,
+        "lon": 168.899
+      },
+      "serviceSearch": false,
+      "source": "https://www.bungy.co.nz/queenstown/kawarau-bridge/"
+    },
+    "frankton-stop": {
+      "name": "Frankton",
+      "region": "Cromwell → Queenstown",
+      "description": "Район Queenstown у аэропорта: удобный ориентир для покупок и заправки.",
+      "tags": [
+        "АЗС",
+        "Продукты",
+        "Кафе"
+      ],
+      "photoQuery": "Frankton New Zealand",
+      "mapsQuery": "Frankton New Zealand",
+      "coordinates": {
+        "lat": -45.02079,
+        "lon": 168.7311
+      },
+      "serviceSearch": true,
+      "source": "https://mapcarta.com/16727540"
+    },
+    "garston": {
+      "name": "Garston",
+      "region": "Queenstown → Te Anau",
+      "description": "Небольшой посёлок на SH6 южнее Lake Wakatipu.",
+      "tags": [
+        "Посёлок",
+        "Отдых",
+        "Пейзажи"
+      ],
+      "photoQuery": "Garston New Zealand",
+      "mapsQuery": "Garston New Zealand",
+      "coordinates": {
+        "lat": -45.46719,
+        "lon": 168.68428
+      },
+      "serviceSearch": false,
+      "source": "https://mapcarta.com/16727356"
+    },
+    "athol": {
+      "name": "Athol",
+      "region": "Queenstown → Te Anau",
+      "description": "Короткая остановка на SH6 перед продолжением пути в Southland.",
+      "tags": [
+        "Посёлок",
+        "Отдых"
+      ],
+      "photoQuery": "Athol New Zealand",
+      "mapsQuery": "Athol New Zealand",
+      "coordinates": {
+        "lat": -45.50951,
+        "lon": 168.57433
+      },
+      "serviceSearch": false,
+      "source": "https://mapcarta.com/16733168"
     }
   }
 }
