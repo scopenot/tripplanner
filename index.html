@@ -384,6 +384,43 @@ pointer-events:none;filter:drop-shadow(0 0 .7px #a48bcf);z-index:2;
 @keyframes cloudReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.cloud-body-slot{animation:none}}
 
+
+/* Expanded card keeps its original DOM node in a screen-space map overlay.
+   Leaflet no longer re-creates card contents during map movement or layout. */
+.trip-cloud-overlay{position:absolute;inset:0;pointer-events:none;z-index:690;overflow:visible}
+.trip-cloud-connector{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;display:none}
+.trip-cloud-connector line{stroke:#9275c6;stroke-width:1.6;stroke-linecap:round;opacity:.92}
+.trip-cloud-overlay>.trip-cloud-open{
+position:absolute!important;left:var(--cloud-left,14px)!important;top:var(--cloud-top,14px)!important;right:auto!important;bottom:auto!important;
+margin:0!important;transform:none!important;min-width:0!important;max-width:none!important;width:var(--cloud-width,420px)!important;
+height:auto!important;max-height:var(--cloud-max-height,65vh)!important;padding:0!important;
+opacity:1!important;visibility:visible!important;pointer-events:auto!important;white-space:normal!important;text-align:left!important;
+background:#241a3b!important;border:1px solid #a48bcf!important;border-radius:20px!important;
+color:#f5edff!important;box-shadow:0 18px 55px #130a25a0!important;cursor:default!important;overflow:visible!important;
+z-index:2!important;transition:none!important;
+}
+.trip-cloud-open>.city-cloud-content,.trip-cloud-open>.poi-bubble-inner{
+display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-height:0;overflow:hidden;border-radius:19px;
+}
+.trip-cloud-open .cloud-title-row{flex:0 0 auto;align-items:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.trip-cloud-open .cloud-title-row:before{content:"";width:13px;height:13px;flex-shrink:0;opacity:.65;background:radial-gradient(circle,#ccb9f2 1px,transparent 1.8px) 0 0/5px 5px}
+.trip-cloud-open .cloud-title-row>:first-child{flex:1}
+.trip-cloud-open .cloud-body-slot{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;border-radius:0 0 19px 19px;scrollbar-color:#8265a9 transparent;animation:none}
+.trip-cloud-open .cloud-header-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.trip-cloud-open .cloud-reattach{display:none;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid #8166ac;background:#44315f;border-radius:8px;color:#f7ecff;font-size:17px;cursor:pointer}
+.trip-cloud-open.cloud-detached .cloud-reattach{display:inline-flex}
+.trip-cloud-open.cloud-dragging .cloud-title-row{cursor:grabbing}
+.trip-cloud-open .cloud-close{display:grid;place-items:center;pointer-events:auto!important;cursor:pointer;position:relative;z-index:3}
+.trip-cloud-open:before,.trip-cloud-open:after{display:none!important}
+.trip-cloud-open[data-cloud-side]:not(.cloud-detached):after{content:"";display:block!important;position:absolute;width:12px;height:16px;background:#241a3b;transform:none;pointer-events:none;z-index:2}
+.trip-cloud-open[data-cloud-side="right"]:after{left:-10px!important;right:auto!important;top:calc(var(--cloud-arrow,30px) - 8px);bottom:auto;clip-path:polygon(100% 0,0 50%,100% 100%)}
+.trip-cloud-open[data-cloud-side="left"]:after{right:-10px!important;left:auto!important;top:calc(var(--cloud-arrow,30px) - 8px);bottom:auto;clip-path:polygon(0 0,100% 50%,0 100%)}
+.trip-cloud-open[data-cloud-side="bottom"]:after{top:-10px;bottom:auto;left:calc(var(--cloud-arrow,30px) - 8px)!important;right:auto!important;width:16px;height:12px;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.trip-cloud-open[data-cloud-side="top"]:after{bottom:-10px;top:auto;left:calc(var(--cloud-arrow,30px) - 8px)!important;right:auto!important;width:16px;height:12px;clip-path:polygon(0 0,50% 100%,100% 0)}
+.trip-cloud-open[data-cloud-side="none"]:after,.trip-cloud-open.cloud-detached:after{display:none!important}
+.cloud-photo-retry{padding:5px 8px;border:1px solid #72568f;background:#3c2b56;color:#efdefe;border-radius:7px;font:600 10px/1.3 system-ui,sans-serif}
+.cloud-photo-retry[hidden]{display:none}
+
 </style>
 </head>
 <body>
@@ -430,8 +467,8 @@ const EVENTS=[
 ];
 const PLANS={short:{title:'Компактный маршрут',nights:[3,3,2,2,2,5,2,1,4,2,1,3]},medium:{title:'Большое путешествие по NZ',nights:[4,4,3,2,2,7,2,2,5,2,2,5]},max:{title:'Расширенное исследование NZ',nights:[4,5,3,2,2,8,2,2,6,3,3,5]}};
 let currentPlan='medium', nights=PLANS.medium.nights.slice(), activeId='auckland', selectedPoi=null, routeLayers=[], routeLabelRecords=[], branchLayers=[], poiMarkers=[], infraMarkers=[], eventMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], roadsidePoiData=null, roadsidePoiPromise=null, infraLoaded=false, hoverToken=0, baseHoverTimer=null, roadHoverTimer=null, activeRoadLabel=null, activeBaseHoverId=null, routeVersion=0, routeRoutesReady=false;
-let lockedContext=null,currentContext=null,queuedContext=null,contextTimer=null,roadVisuals=[],routesStarted=false,branchToken=0,branchKey='',routeLabelSerial=0,selectedRoadsidePoiKey=null,poiDetailsData=null,poiDetailsPromise=null,selectedPoiCardToken=0,expandedCityId=null,expandedCloud=null,overviewPoiMarkers=[],cloudLayoutFrame=0;
-const photoCache=new Map(),objectPhotoCache=new Map(),branchCache=new Map();
+let lockedContext=null,currentContext=null,queuedContext=null,contextTimer=null,roadVisuals=[],routesStarted=false,branchToken=0,branchKey='',routeLabelSerial=0,selectedRoadsidePoiKey=null,poiDetailsData=null,poiDetailsPromise=null,selectedPoiCardToken=0,expandedCityId=null,expandedCloud=null,overviewPoiMarkers=[],cloudLayoutFrame=0,cloudOverlay=null,cloudConnector=null;
+const photoCache=new Map(),objectPhotoCache=new Map(),branchCache=new Map(),cityImageCache=new Map();
 const CITY_WIKI={auckland:'Auckland',rotorua:'Rotorua',gisborne:'Gisborne, New Zealand',napier:'Napier, New Zealand',wellington:'Wellington',nelson:'Richmond, Tasman',hokitika:'Hokitika',franz:'Franz Josef, New Zealand',cromwell:'Cromwell, New Zealand',teanau:'Te Anau',twizel:'Twizel',christchurch:'Christchurch'};
 const CITY_PHOTOS={
   "auckland": {
@@ -618,7 +655,7 @@ const ctx=lockedContext||currentContext,city=ctx?.kind==='city'?ctx.id:null,road
 cityRecords().forEach(rec=>{
 const active=rec.id===city,pinned=active&&!!lockedContext;
 rec.layer.setStyle(active?{...rec.style,color:pinned?'#7137c4':'#8462c3',weight:pinned?5:4,fillColor:'#a788e8',fillOpacity:pinned?.24:.14}:rec.style);
-rec.leader.setStyle({color:active?(pinned?'#9665e8':'#b9a2ed'):'#8068b5',weight:pinned?2.8:active?2:1.5,opacity:active?1:.92});
+rec.leader.setStyle({color:active?(pinned?'#9665e8':'#b9a2ed'):'#8068b5',weight:pinned?2.8:active?2:1.5,opacity:expandedCloud?.kind==='base'&&expandedCloud.record===rec?0:active?1:.92});
 const el=rec.label.getElement();if(el){el.classList.toggle('is-hover',active&&!pinned);el.classList.toggle('is-selected',pinned);el.setAttribute('aria-pressed',String(pinned))}
 });
 roadVisuals.forEach(rec=>{
@@ -645,17 +682,62 @@ wellington:[-135,-25],nelson:[-135,25],hokitika:[-135,25],franz:[135,-75],
 cromwell:[135,-75],teanau:[135,50],twizel:[-135,50],christchurch:[135,50]
 };
 function cityCalloutOffset(base){const v=CITY_CALLOUT_OFFSETS[base.id]||[110,-30];return L.point(v[0],v[1])}
+function clampNumber(n,a,b){return Math.max(a,Math.min(Math.max(a,b),n))}
+function nearestSegmentPoint(p,a,b){
+const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy,t=len?clampNumber(((p.x-a.x)*dx+(p.y-a.y)*dy)/len,0,1):0;
+return {x:a.x+t*dx,y:a.y+t*dy};
+}
+function projectedCityRings(rec,base){
+const g=rec?.geometry;
+if(g&&['Polygon','MultiPolygon'].includes(g.type)){
+const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+return polys.map(poly=>(poly[0]||[]).map(p=>map.latLngToContainerPoint([p[1],p[0]]))).filter(r=>r.length>2);
+}
+const bounds=rec?.layer?.getBounds?.();
+if(!bounds)return [];
+const nw=map.latLngToContainerPoint(bounds.getNorthWest()),se=map.latLngToContainerPoint(bounds.getSouthEast());
+const cx=(nw.x+se.x)/2,cy=(nw.y+se.y)/2,rx=Math.abs(se.x-nw.x)/2,ry=Math.abs(se.y-nw.y)/2;
+return [Array.from({length:65},(_,i)=>({x:cx+rx*Math.cos(i*Math.PI/32),y:cy+ry*Math.sin(i*Math.PI/32)}))];
+}
+function ringExtent(rings,center,radius=0){
+let l=center.x-radius,r=center.x+radius,t=center.y-radius,b=center.y+radius;
+if(rings.length){l=Infinity;r=-Infinity;t=Infinity;b=-Infinity;for(const ring of rings)for(const p of ring){l=Math.min(l,p.x);r=Math.max(r,p.x);t=Math.min(t,p.y);b=Math.max(b,p.y)}}
+return {left:l,right:r,top:t,bottom:b};
+}
+function closestRingPoint(rings,p,center,radius=0){
+let best=null,dist=Infinity;
+for(const ring of rings)for(let i=0;i<ring.length;i++){const q=nearestSegmentPoint(p,ring[i],ring[(i+1)%ring.length]),d=(q.x-p.x)**2+(q.y-p.y)**2;if(d<dist){dist=d;best=q}}
+if(best)return best;
+const dx=p.x-center.x,dy=p.y-center.y,len=Math.hypot(dx,dy)||1;
+return {x:center.x+radius*dx/len,y:center.y+radius*dy/len};
+}
+function rectEdgeTowards(rect,p){
+const x=clampNumber(p.x,rect.left,rect.right),y=clampNumber(p.y,rect.top,rect.bottom);
+if(p.x<rect.left||p.x>rect.right||p.y<rect.top||p.y>rect.bottom)return {x,y};
+const sides=[{d:p.x-rect.left,x:rect.left,y},{d:rect.right-p.x,x:rect.right,y},{d:p.y-rect.top,x,y:rect.top},{d:rect.bottom-p.y,x,y:rect.bottom}].sort((a,b)=>a.d-b.d);
+return {x:sides[0].x,y:sides[0].y};
+}
+function rectInMap(el){
+const r=el.getBoundingClientRect(),m=map.getContainer().getBoundingClientRect();
+return {left:r.left-m.left,right:r.right-m.left,top:r.top-m.top,bottom:r.bottom-m.top,width:r.width,height:r.height};
+}
 function cityCalloutEdge(base,label){
-const el=label.getElement(),container=map.getContainer();
-if(!el||!container)return L.latLng(base.lat,base.lon);
-const r=el.getBoundingClientRect(),m=container.getBoundingClientRect();
-const cx=(r.left+r.right)/2-m.left,cy=(r.top+r.bottom)/2-m.top,anchor=map.latLngToContainerPoint([base.lat,base.lon]);
-const dx=anchor.x-cx,dy=anchor.y-cy;
-const t=Math.min(Math.abs(dx)>.01?(r.width/2)/Math.abs(dx):Infinity,Math.abs(dy)>.01?(r.height/2)/Math.abs(dy):Infinity);
-return Number.isFinite(t)?map.containerPointToLatLng([cx+dx*t,cy+dy*t]):L.latLng(base.lat,base.lon);
+const el=label.getElement();if(!el)return L.latLng(base.lat,base.lon);
+const rect=rectInMap(el),center=map.latLngToContainerPoint([base.lat,base.lon]);
+const rings=projectedCityRings(cityRecords().find(x=>x.id===base.id),base);
+const from=closestRingPoint(rings,rectEdgeTowards(rect,center),center);
+const to=rectEdgeTowards(rect,from);
+return map.containerPointToLatLng([to.x,to.y]);
 }
 function updateCityCallouts(){
-cityRecords().forEach(rec=>{const base=BASES.find(b=>b.id===rec.id);if(base)rec.leader.setLatLngs([[base.lat,base.lon],cityCalloutEdge(base,rec.label)])});
+cityRecords().forEach(rec=>{
+const base=BASES.find(b=>b.id===rec.id),el=rec.label.getElement();if(!base||!el)return;
+if(expandedCloud?.kind==='base'&&expandedCloud.record===rec){rec.leader.setStyle({opacity:0});return}
+const center=map.latLngToContainerPoint([base.lat,base.lon]),rect=rectInMap(el),rings=projectedCityRings(rec,base);
+const a=closestRingPoint(rings,rectEdgeTowards(rect,center),center),b=rectEdgeTowards(rect,a);
+rec.leader.setLatLngs([map.containerPointToLatLng([a.x,a.y]),map.containerPointToLatLng([b.x,b.y])]);
+rec.leader.setStyle({opacity:(currentContext?.kind==='city'&&currentContext.id===rec.id)?1:.92});
+});
 }
 function refreshCityLabels(){
 cityRecords().forEach(rec=>{
@@ -673,12 +755,12 @@ requestAnimationFrame(()=>{updateCityCallouts();scheduleCloudLayout()});
 }
 function bindCityRecord(base,rec){
 const ctx=baseContext(base.id);
-rec.layer.on('mouseover',()=>queueContext(ctx));rec.layer.on('mouseout',()=>cancelQueuedContext(ctx));
+rec.layer.on('mouseover',()=>{prefetchCityPhoto(base);queueContext(ctx)});rec.layer.on('mouseout',()=>cancelQueuedContext(ctx));
 rec.layer.on('click',()=>selectBase(base.id,false,true));
 const el=rec.label.getElement();if(!el)return;
 el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',base.name+' — выбрать базу');
 L.DomEvent.disableClickPropagation(el);L.DomEvent.disableScrollPropagation(el);
-el.addEventListener('mouseenter',()=>queueContext(ctx));el.addEventListener('mouseleave',()=>cancelQueuedContext(ctx));
+el.addEventListener('mouseenter',()=>{prefetchCityPhoto(base);queueContext(ctx)});el.addEventListener('mouseleave',()=>cancelQueuedContext(ctx));
 el.addEventListener('click',e=>{
 e.stopPropagation();
 if(e.target.closest('a,button,[data-cloud-control]'))return;
@@ -827,96 +909,192 @@ baseInfo+
 '<div class="cloud-route-status">'+(kind==='roadside'?routeData.filter(r=>(currentContext?.labels||[]).includes(r.label)).map(r=>'<div>'+esc(r.label)+' · '+fmt(r.km)+' км · '+formatDuration(r.durationMin)+'</div>').join(''):'')+'</div>'+
 (p.conditions?'<div class="selected-poi-conditions"><b>Условия посещения</b><span>'+esc(p.conditions)+'</span></div>':'')+
 (links?'<div class="cloud-section"><b>Инфраструктура поблизости</b><div class="cloud-service-links">'+links+'</div></div>':'')+cityPlaces+
-'<div class="cloud-footer"><a href="'+maps+'" target="_blank" rel="noopener noreferrer">Открыть в Google Maps ↗</a></div><div class="cloud-photo-credit" hidden><a class="cloud-photo-source" target="_blank" rel="noopener noreferrer">Источник фото ↗</a><a class="cloud-photo-license" hidden target="_blank" rel="noopener noreferrer"></a></div>'+
+'<div class="cloud-footer"><a href="'+maps+'" target="_blank" rel="noopener noreferrer">Открыть в Google Maps ↗</a><button type="button" class="cloud-photo-retry" data-cloud-control hidden>Повторить загрузку фото</button></div><div class="cloud-photo-credit" hidden><a class="cloud-photo-source" target="_blank" rel="noopener noreferrer">Источник фото ↗</a><a class="cloud-photo-license" hidden target="_blank" rel="noopener noreferrer"></a></div>'+
 '</div></div>';
 }
-function fillCloudPhoto(root,p){
-const image=root.querySelector('.cloud-image');if(!image)return;
+function loadDecodedImage(url){
+if(cityImageCache.has(url))return cityImageCache.get(url);
+const task=new Promise((resolve,reject)=>{
+const img=new Image();let done=false;
+const finish=(error)=>{if(done)return;done=true;clearTimeout(timer);img.onload=null;img.onerror=null;error?reject(error):resolve(img)};
+const timer=setTimeout(()=>finish(Error('Image timeout')),12000);
+img.decoding='async';img.referrerPolicy='no-referrer';
+img.onload=()=>img.naturalWidth>0?finish():finish(Error('Empty image'));
+img.onerror=()=>finish(Error('Image unavailable'));
+img.src=url;
+if(img.complete&&img.naturalWidth>0)finish();
+}).catch(e=>{cityImageCache.delete(url);throw e});
+cityImageCache.set(url,task);return task;
+}
+function cityPhotoCandidates(photo){
+if(!photo)return [];
+const small=photo.src.replace(/\/960px-/,'/330px-');
+const original=photo.src.replace('thumb.wikimedia.org','upload.wikimedia.org').replace('/commons/thumb/','/commons/').replace(/\/960px-[^/]+$/,'');
+return [...new Set([photo.src,photo.alternate,small,original].filter(photoUrlAllowed))];
+}
+function prefetchCityPhoto(base){
+const photo=CITY_PHOTOS[base.id];if(photo?.src)loadDecodedImage(photo.src).catch(()=>{});
+}
+function prefetchCityPhotos(){
+const ids=BASES.slice();let next=0;
+async function worker(){while(next<ids.length){const b=ids[next++];const src=CITY_PHOTOS[b.id]?.src;if(src)try{await loadDecodedImage(src)}catch(e){}}}
+for(let i=0;i<3;i++)worker();
+}
+async function fillCloudPhoto(root,p){
+const image=root.querySelector('.cloud-image');if(!image)return false;
 const token=++selectedPoiCardToken,valid=()=>token===selectedPoiCardToken&&root.isConnected&&image.isConnected;
 const credit=root.querySelector('.cloud-photo-credit'),src=root.querySelector('.cloud-photo-source'),license=root.querySelector('.cloud-photo-license');
-const unavailable=()=>{if(!valid())return;image.innerHTML='<div class="cloud-image-placeholder">Фото объекта недоступно</div>';if(credit)credit.hidden=true;scheduleCloudLayout()};
-function display(photo,next){
+const mapUrl=poiMapsUrl(p);
+image.innerHTML='<div class="cloud-image-placeholder">Загрузка фото…</div>';
+if(credit)credit.hidden=true;
+const unavailable=()=>{
 if(!valid())return;
-if(!photo||!photoUrlAllowed(photo.src)){next();return}
-const img=document.createElement('img');img.alt=photo.title||p.name;img.decoding='async';img.loading='eager';
-img.onerror=()=>{if(valid())next()};
-img.onload=()=>{
-if(!valid())return;
-image.replaceChildren(img);
+image.innerHTML='<div class="cloud-image-placeholder">Фото пока недоступно</div>';
+const retry=root.querySelector('.cloud-photo-retry');
+if(retry)retry.hidden=false;
+if(credit&&src&&p.photo?.url){credit.hidden=false;src.href=p.photo.url;src.textContent='Фото в Wikimedia Commons ↗';if(license)license.hidden=true}
+scheduleCloudLayout();
+};
+const retry=root.querySelector('.cloud-photo-retry');if(retry){retry.hidden=true;retry.onclick=e=>{e.preventDefault();e.stopPropagation();fillCloudPhoto(root,p)}}
+async function display(photo,urls){
+for(const url of urls){
+if(!valid())return false;
+try{
+const img=await loadDecodedImage(url);
+if(!valid())return false;
+img.alt=photo.title||p.name;image.replaceChildren(img);
 if(credit)credit.hidden=false;
 if(src){src.href=photo.url;src.textContent=photo.author?'Фото: '+photo.author+' · Commons ↗':'Источник фото ↗'}
 if(license){license.hidden=!photo.licenseUrl;if(photo.licenseUrl){license.href=photo.licenseUrl;license.textContent=photo.license}}
-scheduleCloudLayout();
-};
-img.src=photo.src;
+scheduleCloudLayout();return true;
+}catch(e){}
 }
-function searchFallback(){if(valid())loadPoiCardPhoto(p).then(photo=>display(photo,unavailable))}
-if(p.photo){
-display(p.photo,()=>display({...p.photo,src:p.photo.alternate},searchFallback));
-}else searchFallback();
+return false;
 }
-
-function cloudPlacement(x,y,w,h,width,height){
-const gap=34,margin=14,clamp=(n,a,b)=>Math.max(a,Math.min(Math.max(a,b),n));
-x=clamp(x,0,w);y=clamp(y,0,h);
-const right=w-x-gap-margin,left=x-gap-margin;
-if(Math.max(right,left)>=Math.min(290,width)||w>=760){
-const side=right>=left?'right':'left',room=Math.max(right,left);
-const cw=Math.min(width,Math.max(180,room)),ch=Math.min(height,Math.max(120,h-2*margin));
-const top=clamp(y-ch*.42,margin,h-margin-ch);
-return {side,left:side==='right'?x+gap:x-gap-cw,top,width:cw,height:ch,arrow:clamp(y-top,16,ch-16)};
+if(p.photo&&await display(p.photo,cityPhotoCandidates(p.photo)))return true;
+if(!valid())return false;
+try{const photo=await loadPoiCardPhoto(p);if(photo&&await display(photo,[photo.src]))return true}catch(e){}
+unavailable();return false;
 }
-const below=h-y-gap-margin,above=y-gap-margin,side=below>=above?'bottom':'top';
-const cw=Math.min(width,w-2*margin),ch=Math.min(height,Math.max(120,Math.max(below,above)));
-const px=clamp(x-cw/2,margin,w-margin-cw);
-return {side,left:px,top:side==='bottom'?y+gap:y-gap-ch,width:cw,height:ch,arrow:clamp(x-px,16,cw-16)};
+function getCloudOverlay(){
+if(cloudOverlay?.isConnected)return cloudOverlay;
+cloudOverlay=document.createElement('div');cloudOverlay.className='trip-cloud-overlay';
+cloudConnector=document.createElementNS('http://www.w3.org/2000/svg','svg');
+cloudConnector.setAttribute('class','trip-cloud-connector');cloudConnector.setAttribute('aria-hidden','true');
+cloudConnector.innerHTML='<line x1="0" y1="0" x2="0" y2="0" vector-effect="non-scaling-stroke" />';
+cloudOverlay.appendChild(cloudConnector);map.getContainer().appendChild(cloudOverlay);return cloudOverlay;
+}
+function mountCloud(cloud){
+const root=cloud.root;cloud.originalParent=root.parentNode;cloud.originalNext=root.nextSibling;
+root.classList.add('trip-cloud-open');getCloudOverlay().appendChild(root);
+root.setAttribute('role','region');root.setAttribute('aria-label',cloud.detail.name);
+root.removeAttribute('tabindex');
+if(cloud.kind==='base')cloud.record.leader.setStyle({opacity:0});
+bindExpandedCard(root,cloud.base);scheduleCloudLayout();
+}
+function unmountCloud(cloud){
+if(cloud.stopDrag)cloud.stopDrag();
+if(cloud.cleanup)cloud.cleanup();
+const root=cloud.root,exists=cloud.kind==='base'?map.hasLayer(cloud.record.label):map.hasLayer(cloud.marker);
+if(exists&&cloud.originalParent?.isConnected){
+cloud.originalParent.insertBefore(root,cloud.originalNext?.parentNode===cloud.originalParent?cloud.originalNext:null);
+}else root.remove();
+root.classList.remove('trip-cloud-open','cloud-detached','cloud-dragging');
+delete root.dataset.cloudSide;
+for(const key of ['--cloud-width','--cloud-max-height','--cloud-arrow','--cloud-left','--cloud-top'])root.style.removeProperty(key);
+if(cloudConnector)cloudConnector.style.display='none';
+}
+function cloudPlacementForExtent(extent,center,w,h,width,height){
+const gap=26,margin=14,availableW=Math.max(1,w-2*margin),availableH=Math.max(1,h-2*margin);
+width=Math.min(width,availableW);height=Math.min(height,availableH);
+const x=clampNumber(center.x,margin,w-margin),y=clampNumber(center.y,margin,h-margin);
+const candidates=[];
+function add(side,roomW,roomH,left,top){
+if(roomW<Math.min(190,width)||roomH<Math.min(145,height))return;
+const cw=Math.min(width,roomW),ch=Math.min(height,roomH);
+const px=typeof left==='function'?left(cw):left,py=typeof top==='function'?top(ch):top;
+candidates.push({side,left:clampNumber(px,margin,w-margin-cw),top:clampNumber(py,margin,h-margin-ch),width:cw,height:ch,score:cw*ch});
+}
+const l=clampNumber(extent.left,0,w),r=clampNumber(extent.right,0,w),t=clampNumber(extent.top,0,h),b=clampNumber(extent.bottom,0,h);
+add('right',w-margin-r-gap,availableH,r+gap,ch=>y-ch*.42);
+add('left',l-gap-margin,availableH,cw=>l-gap-cw,ch=>y-ch*.42);
+add('bottom',availableW,h-margin-b-gap,cw=>x-cw/2,b+gap);
+add('top',availableW,t-gap-margin,cw=>x-cw/2,ch=>t-gap-ch);
+if(candidates.length)return candidates.sort((a,b)=>b.score-a.score)[0];
+// When a city fills the viewport, overlap is unavoidable. Keep the card accessible.
+const side=x<=w/2?'right':'left';
+const cw=Math.min(width,availableW),ch=Math.min(height,availableH);
+return {side,left:side==='right'?w-margin-cw:margin,top:clampNumber(y-ch*.42,margin,h-margin-ch),width:cw,height:ch,overlap:true};
 }
 function scheduleCloudLayout(){
 if(cloudLayoutFrame)return;
 cloudLayoutFrame=requestAnimationFrame(()=>{cloudLayoutFrame=0;layoutExpandedCloud()});
 }
+function positionCloud(root,pos){
+root.style.setProperty('--cloud-left',Math.round(pos.left)+'px');
+root.style.setProperty('--cloud-top',Math.round(pos.top)+'px');
+root.style.setProperty('--cloud-width',Math.round(pos.width)+'px');
+root.style.setProperty('--cloud-max-height',Math.max(1,Math.floor(pos.height))+'px');
+}
+function detachedCloudPlacement(position,w,h,width,height){
+return {left:clampNumber(position.left,12,w-12-width),top:clampNumber(position.top,12,h-12-height),width,height};
+}
+function drawCloudConnection(cloud,center,rings,radius){
+const root=cloud.root,rect=rectInMap(root),anchor=closestRingPoint(rings,rectEdgeTowards(rect,center),center,radius),edge=rectEdgeTowards(rect,anchor);
+const d=Math.hypot(edge.x-anchor.x,edge.y-anchor.y);
+const off=anchor.x<0||anchor.x>map.getSize().x||anchor.y<0||anchor.y>map.getSize().y;
+const inside=anchor.x>rect.left&&anchor.x<rect.right&&anchor.y>rect.top&&anchor.y<rect.bottom;
+if(cloud.detached||off||inside||d<5){root.dataset.cloudSide='none';if(cloudConnector)cloudConnector.style.display='none';return}
+const horizontal=Math.abs(edge.x-rect.left)<1||Math.abs(edge.x-rect.right)<1;
+const side=horizontal?(Math.abs(edge.x-rect.left)<1?'right':'left'):(Math.abs(edge.y-rect.top)<1?'bottom':'top');
+const arrow=horizontal?clampNumber(edge.y-rect.top,19,rect.height-19):clampNumber(edge.x-rect.left,19,rect.width-19);
+root.dataset.cloudSide=side;root.style.setProperty('--cloud-arrow',arrow+'px');
+const tip={x:horizontal?edge.x+(side==='right'?-10:10):rect.left+arrow,y:horizontal?rect.top+arrow:edge.y+(side==='bottom'?-10:10)};
+const line=cloudConnector?.querySelector('line');
+if(line){line.setAttribute('x1',anchor.x);line.setAttribute('y1',anchor.y);line.setAttribute('x2',tip.x);line.setAttribute('y2',tip.y);cloudConnector.style.display='block'}
+}
 function layoutExpandedCloud(){
-const cloud=expandedCloud;if(!cloud)return;
-const root=cloud.root;if(!root?.isConnected)return;
-const mapSize=map.getSize(),anchor=map.latLngToContainerPoint([cloud.detail.lat,cloud.detail.lon]);
-const w=mapSize.x,h=mapSize.y,desired=Math.min(560,Math.max(330,Math.round(w*.46)));
-const limit=Math.max(150,Math.floor(h*.72));
-root.style.setProperty('--cloud-width',Math.min(desired,w-28)+'px');
-root.style.setProperty('--cloud-max-height',limit+'px');
-let height=Math.min(root.scrollHeight||root.offsetHeight||400,limit);
-let pos=cloudPlacement(anchor.x,anchor.y,w,h,desired,height);
-root.style.setProperty('--cloud-width',pos.width+'px');root.style.setProperty('--cloud-max-height',Math.max(100,pos.height)+'px');
-height=Math.min(root.scrollHeight||root.offsetHeight||height,pos.height);
-pos=cloudPlacement(anchor.x,anchor.y,w,h,pos.width,height);
-root.dataset.cloudSide=pos.side;
-root.style.setProperty('--cloud-arrow',pos.arrow+'px');
-root.style.setProperty('--cloud-width',pos.width+'px');
-root.style.setProperty('--cloud-max-height',Math.max(100,pos.height)+'px');
-if(cloud.kind==='base'){
-const rec=cloud.record;
-rec.label.options.offset=L.point(pos.left+pos.width/2-anchor.x,pos.top+Math.min(root.offsetHeight||pos.height,pos.height)/2-anchor.y);
-rec.label.update();
-updateCityCallouts();
-}else{
-root.style.setProperty('--cloud-left',(pos.left-anchor.x)+'px');
-root.style.setProperty('--cloud-top',(pos.top-anchor.y)+'px');
+const cloud=expandedCloud;if(!cloud?.root?.isConnected)return;
+const root=cloud.root,{x:w,y:h}=map.getSize();
+if(w<40||h<40)return;
+const width=Math.min(w-28,560,Math.max(330,Math.round(w*.46))),limit=Math.min(h-28,Math.max(150,Math.floor(h*.72)));
+const center=map.latLngToContainerPoint([cloud.detail.lat,cloud.detail.lon]);
+const rings=cloud.kind==='base'?projectedCityRings(cloud.record,cloud.detail.base):[];
+const radius=cloud.kind==='base'?0:cloud.marker?.getElement()?.querySelector('.poi-dot')?.getBoundingClientRect().width/2||8;
+const extent=ringExtent(rings,center,radius);
+if(cloud.detached){
+const cw=Math.min(cloud.dragWidth||width,w-28),ch=Math.min(limit,cloud.dragHeight||limit);
+root.style.setProperty('--cloud-width',cw+'px');root.style.setProperty('--cloud-max-height',ch+'px');
+const measured=Math.min(ch,root.offsetHeight||ch),pos=detachedCloudPlacement(cloud.screenPosition,w,h,cw,measured);
+cloud.screenPosition={left:pos.left,top:pos.top};positionCloud(root,{...pos,height:ch});
+root.dataset.cloudSide='none';if(cloudConnector)cloudConnector.style.display='none';return;
 }
+root.style.setProperty('--cloud-width',width+'px');root.style.setProperty('--cloud-max-height',limit+'px');
+const firstHeight=Math.min(root.offsetHeight||limit,limit),pos=cloudPlacementForExtent(extent,center,w,h,width,firstHeight);
+positionCloud(root,pos);
+// Measure after width changes, without re-rendering Leaflet tooltip contents.
+const height=Math.min(root.offsetHeight||pos.height,pos.height);
+const final=cloudPlacementForExtent(extent,center,w,h,pos.width,height);
+positionCloud(root,final);drawCloudConnection(cloud,center,rings,radius);
 }
+
 function closeExpandedCloud(){
 const old=expandedCloud;expandedCloud=null;expandedCityId=null;selectedPoiCardToken++;
 if(!old)return;
+const root=old.root;unmountCloud(old);
 map.getPane('poiPane').style.zIndex=670;
-const root=old.root;
 if(old.kind==='base'){
 const rec=old.record,base=old.detail.base;
 root?.classList.remove('city-cloud-expanded');
-if(root){delete root.dataset.cloudSide;root.style.removeProperty('--cloud-width');root.style.removeProperty('--cloud-max-height');root.style.removeProperty('--cloud-arrow')}
-if(rec.label){rec.label.options.offset=cityCalloutOffset(base);rec.label.setContent(cityLabelContent(base));rec.label.update()}
+if(map.hasLayer(rec.label)){
+root.tabIndex=0;root.setAttribute('role','button');root.setAttribute('aria-label',base.name+' — выбрать базу');
+rec.label.options.offset=cityCalloutOffset(base);rec.label.setContent(cityLabelContent(base));rec.label.update();
+rec.leader.setStyle({opacity:.92});
+}
 }else{
 const anchor=old.marker?.getElement()?.querySelector('.poi-anchor');
 anchor?.classList.remove('is-expanded','is-card-selected','is-hover');
-if(root){delete root.dataset.cloudSide;root.style.removeProperty('--cloud-width');root.style.removeProperty('--cloud-max-height');root.style.removeProperty('--cloud-arrow');root.style.removeProperty('--cloud-left');root.style.removeProperty('--cloud-top')}
-const inner=anchor?.querySelector('.poi-bubble-inner');if(inner)inner.innerHTML=old.kind==='local'?cityPoiCalloutHtml(old.point,false):roadsideCalloutHtml(old.point,false);
+const inner=root?.querySelector('.poi-bubble-inner');if(inner)inner.innerHTML=old.kind==='local'?cityPoiCalloutHtml(old.point,false):roadsideCalloutHtml(old.point,false);
 if(old.marker)old.marker.setZIndexOffset(0);
 }
 selectedPoi=null;selectedRoadsidePoiKey=null;
@@ -929,10 +1107,57 @@ else if(ctx?.kind==='road')renderRoadsidePois(ctx.labels);
 applyMapStyles();
 }
 function bindExpandedCard(root,base){
-root.querySelector('[data-cloud-close]')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();closeCloudKeepContext()});
-root.querySelectorAll('[data-cloud-poi]').forEach(button=>button.addEventListener('click',e=>{
-e.stopPropagation();const p=base?.poi[Number(button.dataset.cloudPoi)];if(p)showPoi(base,p);
-}));
+const cloud=expandedCloud;if(!cloud)return;
+const header=root.querySelector('.cloud-title-row');
+const onClick=e=>{
+const target=e.target.closest('[data-cloud-close],[data-cloud-poi],[data-cloud-anchor]');
+if(!target||!root.contains(target))return;
+e.preventDefault();e.stopImmediatePropagation();
+if(target.hasAttribute('data-cloud-close')){closeCloudKeepContext();return}
+if(target.hasAttribute('data-cloud-anchor')){
+cloud.detached=false;cloud.screenPosition=null;root.classList.remove('cloud-detached');scheduleCloudLayout();return
+}
+const p=base?.poi[Number(target.dataset.cloudPoi)];if(p)showPoi(base,p);
+};
+root.addEventListener('click',onClick,true);
+L.DomEvent.disableClickPropagation(root);L.DomEvent.disableScrollPropagation(root);
+let drag=null;
+function endDrag(e){
+if(!drag||(e&&e.pointerId!==drag.id))return;
+const state=drag;drag=null;
+try{if(header.hasPointerCapture(state.id))header.releasePointerCapture(state.id)}catch(err){}
+if(state.mapWasEnabled)map.dragging.enable();
+root.classList.remove('cloud-dragging');
+}
+function onDown(e){
+if(e.button!==0||e.target.closest('button,a,[data-cloud-control]'))return;
+e.preventDefault();e.stopPropagation();clearQueuedContext();
+const rect=rectInMap(root),mapWasEnabled=map.dragging.enabled();
+drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:rect.left,top:rect.top,w:rect.width,h:rect.height,mapWasEnabled};
+if(mapWasEnabled)map.dragging.disable();
+header.setPointerCapture(e.pointerId);
+}
+function onMove(e){
+if(!drag||e.pointerId!==drag.id)return;
+const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+if(!cloud.detached&&Math.hypot(dx,dy)<4)return;
+e.preventDefault();e.stopPropagation();
+cloud.detached=true;cloud.dragWidth=drag.w;cloud.dragHeight=drag.h;
+cloud.screenPosition={left:drag.left+dx,top:drag.top+dy};
+root.classList.add('cloud-detached','cloud-dragging');layoutExpandedCloud();
+}
+if(header){
+header.addEventListener('pointerdown',onDown);
+header.addEventListener('pointermove',onMove);
+header.addEventListener('pointerup',endDrag);
+header.addEventListener('pointercancel',endDrag);
+header.addEventListener('lostpointercapture',endDrag);
+}
+cloud.stopDrag=()=>endDrag();
+cloud.cleanup=()=>{
+root.removeEventListener('click',onClick,true);
+if(header){header.removeEventListener('pointerdown',onDown);header.removeEventListener('pointermove',onMove);header.removeEventListener('pointerup',endDrag);header.removeEventListener('pointercancel',endDrag);header.removeEventListener('lostpointercapture',endDrag)}
+};
 }
 function refreshCloudContentWhenDataArrives(cloud){
 if(poiDetailsData||cloud.kind==='base')return;
@@ -951,11 +1176,12 @@ const rec=cityRecords().find(x=>x.id===base.id);if(!rec)return;
 if(expandedCloud?.kind==='base'&&expandedCloud.detail.base.id===base.id&&expandedCloud.record===rec){scheduleCloudLayout();return}
 closeExpandedCloud();clearBranch();expandedCityId=base.id;
 const detail=baseDetail(base);
-const html='<div class="cloud-title-row"><div class="city-cloud-heading">'+cityLabelContent(base)+'</div><button class="cloud-close" data-cloud-close data-cloud-control type="button" aria-label="Закрыть карточку">×</button></div><div class="cloud-body-slot">'+cloudDetailHtml(detail,'base',base)+'</div>';
-rec.label.setContent(html);
+const html='<div class="cloud-title-row"><div class="city-cloud-heading">'+cityLabelContent(base)+'</div><div class="cloud-header-actions"><button class="cloud-reattach" data-cloud-anchor data-cloud-control type="button" title="Вернуть карточку к объекту" aria-label="Вернуть к объекту">↩</button><button class="cloud-close" data-cloud-close data-cloud-control type="button" aria-label="Закрыть карточку">×</button></div></div><div class="cloud-body-slot">'+cloudDetailHtml(detail,'base',base)+'</div>';
+const content=document.createElement('div');content.className='city-cloud-content';content.innerHTML=html;
+rec.label.setContent(content);
 const root=rec.label.getElement();if(!root)return;
-root.classList.add('city-cloud-expanded');expandedCloud={kind:'base',root,record:rec,detail,base};map.getPane('poiPane').style.zIndex=640;
-$('routeInfo').classList.remove('show');bindExpandedCard(root,base);fillCloudPhoto(root,detail);scheduleCloudLayout();
+root.classList.add('city-cloud-expanded');expandedCloud={kind:'base',root,record:rec,detail,base};
+$('routeInfo').classList.remove('show');mountCloud(expandedCloud);fillCloudPhoto(root,detail);
 }
 function openPointCloud(kind,point,marker,base=null){
 if(!marker)return;
@@ -964,12 +1190,12 @@ const detail=kind==='local'?poiDetailForCity(base,point):poiDetailForRoad(point)
 const anchor=marker.getElement()?.querySelector('.poi-anchor'),root=anchor?.querySelector('.poi-bubble'),inner=root?.querySelector('.poi-bubble-inner');
 if(!root||!inner)return;
 const title=kind==='local'?cityPoiCalloutHtml(point,false):roadsideCalloutHtml(point,false);
-inner.innerHTML='<div class="cloud-title-row">'+title+'<button class="cloud-close" data-cloud-close data-cloud-control type="button" aria-label="Закрыть карточку">×</button></div><div class="cloud-body-slot">'+cloudDetailHtml(detail,kind,base)+'</div>';
+inner.innerHTML='<div class="cloud-title-row">'+title+'<div class="cloud-header-actions"><button class="cloud-reattach" data-cloud-anchor data-cloud-control type="button" title="Вернуть карточку к объекту" aria-label="Вернуть к объекту">↩</button><button class="cloud-close" data-cloud-close data-cloud-control type="button" aria-label="Закрыть карточку">×</button></div></div><div class="cloud-body-slot">'+cloudDetailHtml(detail,kind,base)+'</div>';
 if(kind==='local')selectedPoi=point;else selectedRoadsidePoiKey=roadsidePoiKey(point);
 anchor.classList.remove('is-card-selected');anchor.classList.add('is-expanded');marker.setZIndexOffset(2000);
-expandedCloud={kind,root,marker,point,detail,base};map.getPane('poiPane').style.zIndex=670;
+expandedCloud={kind,root,marker,point,detail,base};
 $('routeInfo').classList.remove('show');
-bindExpandedCard(root,base);fillCloudPhoto(root,detail);refreshCloudContentWhenDataArrives(expandedCloud);scheduleCloudLayout();
+mountCloud(expandedCloud);fillCloudPhoto(root,detail);refreshCloudContentWhenDataArrives(expandedCloud);
 }
 function renderCityContext(base){
 $('routeInfo').classList.remove('show');
@@ -1311,6 +1537,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(expandedCloud)cl
 map.on('dragstart',clearQueuedContext);
 map.on('moveend zoomend resize',()=>{renderOverviewPois();scheduleCloudLayout()});
 map.on('move zoom',scheduleCloudLayout);
-renderAll();loadCityContours();loadRoadsidePOIs();loadPoiDetails();map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35]});
+renderAll();loadCityContours();loadRoadsidePOIs();loadPoiDetails();prefetchCityPhotos();map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35]});
 </script>
 </body></html>
