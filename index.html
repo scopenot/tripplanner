@@ -445,11 +445,25 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 .route-label-visible .route-distance-text{pointer-events:visiblePainted!important;cursor:pointer}
 .route-label-visible .route-distance-text:hover{fill:#087d62;stroke:#fff;font-size:13px}
 
+
+/* Subtle direction chevrons. Opposite flows on a shared road sit on opposite sides. */
+.road-direction-icon{background:transparent!important;border:0!important;pointer-events:none!important;display:grid;place-items:center;overflow:visible!important}
+.road-direction-icon svg{overflow:visible;display:block;pointer-events:none}
+.direction-halo,.direction-stroke{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.direction-halo{stroke:#f3fff9;stroke-width:4.7;opacity:.92}
+.direction-stroke{stroke:#185b55;stroke-width:2.5}
+.road-direction-icon.is-ferry .direction-stroke{stroke:#674e9c}
+.road-direction-icon.is-active .direction-halo{stroke:#10514a;stroke-width:4.8}
+.road-direction-icon.is-active .direction-stroke{stroke:#d9fff3;stroke-width:2.7}
+.road-direction-icon.is-dim{opacity:.42}
+.direction-key{display:inline-flex;align-items:center;width:20px;height:14px;color:#8cdccc}
+.direction-key svg{width:20px;height:14px}
+
 </style>
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand">FIELDNOTE <span>／ NZ 2027</span></div><div class="sub">Aotearoa · road trip planner</div><div class="topright"><label class="sub" for="plan">Сценарий</label><select class="select" id="plan"><option value="short">Короткий · 30 ночей</option><option value="medium" selected>Средний · 40 ночей</option><option value="max">Максимальный · 45 ночей</option></select><button class="btn" id="reset">Сбросить план</button></div></header>
+<header class="top"><div class="brand">FIELDNOTE <span>／ NZ 2027</span></div><div class="sub">Aotearoa · road trip planner</div><div class="topright"><label class="sub" for="plan">Маршрут</label><select class="select" id="plan"><option value="v1" selected>V1 · 40 ночей</option></select><button class="btn" id="reset">Сбросить план</button></div></header>
 <main class="main">
 <aside class="sidebar"><div class="sidehead"><div class="eyebrow">Путешествие · 2 взрослых</div><h1 id="planTitle">Большое путешествие по NZ</h1><p id="planDates">13 февраля — 25 марта 2027 · 40 ночей</p></div>
 <div class="summary"><div class="metric"><b id="nightsTotal">40</b><small>ночей</small></div><div class="metric"><b id="daysTotal">41</b><small>дней</small></div><div class="metric"><b id="basesTotal">12</b><small>баз</small></div></div>
@@ -457,7 +471,7 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 <div class="tabs"><button class="tab active" data-tab="route">Маршрут</button><button class="tab" data-tab="detail">Место</button><button class="tab" data-tab="events">События</button><button class="tab" data-tab="budget">Бюджет</button></div>
 <div class="scroll" id="routeTab"></div><div class="scroll hide" id="detailTab"></div><div class="scroll hide" id="eventsTab"></div><div class="scroll hide" id="budgetTab"></div>
 </aside>
-<section class="mapwrap"><div id="map"></div><div class="mapbadge"><b>NZ ROAD TRIP</b><br><span id="mapStatus">Загрузка маршрута…</span><button id="clearMapSelection" class="map-clear hide" type="button" title="Сбросить выбор (Esc)">Сбросить выбор ×</button><div class="layerrow"><label><input type="checkbox" id="poiLayer" checked> Достопримечательности</label><label><input type="checkbox" id="infraLayer"> Инфраструктура</label><label><input type="checkbox" id="eventLayer" checked> События</label></div></div><div class="legend"><div><i class="dot big"></i> Контур города · число ночей</div><div><i class="dot small"></i> Достопримечательности</div><div><i class="stopkey cafe"></i> Остановки · АЗС, кафе, магазины</div><div><i class="stopkey view"></i> Природа и смотровые</div><div><i class="routekey"></i> Основной маршрут</div><div><i class="routekey shared"></i> Общая дорога · несколько переездов</div><div><i class="branchkey"></i> Ответвление к POI</div></div><div class="route-info" id="routeInfo"></div></section>
+<section class="mapwrap"><div id="map"></div><div class="mapbadge"><b>NZ ROAD TRIP</b><br><span id="mapStatus">Загрузка маршрута…</span><button id="clearMapSelection" class="map-clear hide" type="button" title="Сбросить выбор (Esc)">Сбросить выбор ×</button><div class="layerrow"><label><input type="checkbox" id="poiLayer" checked> Достопримечательности</label><label><input type="checkbox" id="infraLayer"> Инфраструктура</label><label><input type="checkbox" id="eventLayer" checked> События</label></div></div><div class="legend"><div><i class="dot big"></i> Контур города · число ночей</div><div><i class="dot small"></i> Достопримечательности</div><div><i class="stopkey cafe"></i> Остановки · АЗС, кафе, магазины</div><div><i class="stopkey view"></i> Природа и смотровые</div><div><i class="routekey"></i> Основной маршрут</div><div><i class="routekey shared"></i> Общая дорога · несколько переездов</div><div><i class="direction-key"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M5 3l5 4-5 4m5-8 5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i> Направление движения</div><div><i class="branchkey"></i> Ответвление к POI</div></div><div class="route-info" id="routeInfo"></div></section>
 </main>
 
 </div>
@@ -489,9 +503,9 @@ const EVENTS=[
 ['Hokitika Wildfoods Festival','13 марта','Hokitika','neutral','Проверить размещение: событие может повысить спрос'],
 ['Easter','26–29 марта','New Zealand','neutral','После окончания поездки; учитывать при бронировании возвратных услуг']
 ];
-const PLANS={short:{title:'Компактный маршрут',nights:[3,3,2,2,2,5,2,1,4,2,1,3]},medium:{title:'Большое путешествие по NZ',nights:[4,4,3,2,2,7,2,2,5,2,2,5]},max:{title:'Расширенное исследование NZ',nights:[4,5,3,2,2,8,2,2,6,3,3,5]}};
-let currentPlan='medium', nights=PLANS.medium.nights.slice(), activeId='auckland', selectedPoi=null, routeLayers=[], routeLabelRecords=[], branchLayers=[], poiMarkers=[], infraMarkers=[], eventMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], roadsidePoiData=null, roadsidePoiPromise=null, infraLoaded=false, hoverToken=0, baseHoverTimer=null, roadHoverTimer=null, activeRoadLabel=null, activeBaseHoverId=null, routeVersion=0, routeRoutesReady=false;
-let lockedContext=null,currentContext=null,queuedContext=null,contextTimer=null,roadVisuals=[],routesStarted=false,branchToken=0,branchKey='',routeLabelSerial=0,selectedRoadsidePoiKey=null,poiDetailsData=null,poiDetailsPromise=null,selectedPoiCardToken=0,expandedCityId=null,expandedCloud=null,overviewPoiMarkers=[],cloudLayoutFrame=0,cloudOverlay=null,cloudConnector=null,lastRoadClickKey='';
+const PLANS={v1:{title:'V1 · Два острова',nights:[4,4,3,2,2,7,2,2,5,2,2,5]}};
+let currentPlan='v1', nights=PLANS.v1.nights.slice(), activeId='auckland', selectedPoi=null, routeLayers=[], routeLabelRecords=[], branchLayers=[], poiMarkers=[], infraMarkers=[], eventMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], roadsidePoiData=null, roadsidePoiPromise=null, infraLoaded=false, hoverToken=0, baseHoverTimer=null, roadHoverTimer=null, activeRoadLabel=null, activeBaseHoverId=null, routeVersion=0, routeRoutesReady=false;
+let lockedContext=null,currentContext=null,queuedContext=null,contextTimer=null,roadVisuals=[],routesStarted=false,branchToken=0,branchKey='',routeLabelSerial=0,selectedRoadsidePoiKey=null,poiDetailsData=null,poiDetailsPromise=null,selectedPoiCardToken=0,expandedCityId=null,expandedCloud=null,overviewPoiMarkers=[],cloudLayoutFrame=0,cloudOverlay=null,cloudConnector=null,lastRoadClickKey='',directionPaths=[],directionFallbacks=[],directionMarkers=[],directionFrame=0;
 const photoCache=new Map(),objectPhotoCache=new Map(),branchCache=new Map(),cityImageCache=new Map();
 const CITY_WIKI={auckland:'Auckland',rotorua:'Rotorua',gisborne:'Gisborne, New Zealand',napier:'Napier, New Zealand',wellington:'Wellington',nelson:'Richmond, Tasman',hokitika:'Hokitika',franz:'Franz Josef, New Zealand',cromwell:'Cromwell, New Zealand',teanau:'Te Anau',twizel:'Twizel',christchurch:'Christchurch'};
 const CITY_PHOTOS={
@@ -612,7 +626,7 @@ function compactRing(ring,maxPoints=1000){if(!Array.isArray(ring)||ring.length<=
 function compactGeometry(geometry){if(!geometry)return geometry;if(geometry.type==='Polygon')return {...geometry,coordinates:geometry.coordinates.map(r=>compactRing(r))};if(geometry.type==='MultiPolygon')return {...geometry,coordinates:geometry.coordinates.map(poly=>poly.map(r=>compactRing(r)))};return geometry}
 async function loadStaticJson(path,key,maxAge,version=DATA_VERSION){const cached=cacheRead(key,maxAge);if(cached&&cached.version===version)return cached;const response=await fetch(path+'?v='+version,{cache:'force-cache'});if(!response.ok)throw Error('Static data '+path+' returned '+response.status);const data=await response.json();if(data.version!==version)throw Error('Data version mismatch: '+path);cacheWrite(key,data);return data}
 const map=L.map('map',{scrollWheelZoom:true,zoomControl:false}).setView([-41.2,172.8],5);L.control.zoom({position:'topright'}).addTo(map);map.on('moveend zoomend',updateCityCallouts);
-for(const [name,z] of [['cityPane',410],['roadPane',420],['branchPane',430],['poiPane',670],['leaderPane',460]]){map.createPane(name);map.getPane(name).style.zIndex=z}map.getPane('leaderPane').style.pointerEvents='none';
+for(const [name,z] of [['cityPane',410],['roadPane',420],['branchPane',430],['directionPane',440],['poiPane',670],['leaderPane',460]]){map.createPane(name);map.getPane(name).style.zIndex=z}map.getPane('leaderPane').style.pointerEvents='none';map.getPane('directionPane').style.pointerEvents='none';
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
 const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('ru-RU'), money=n=>'NZ$'+fmt(n);
 function dateAdd(start,days){let d=new Date(start+'T12:00:00');d.setDate(d.getDate()+days);return d}
@@ -778,7 +792,7 @@ const el=rec.line.getElement();if(el)el.style.filter=active?'drop-shadow(0 0 4px
 });
 roadVisuals.filter(rec=>rec.labels.some(x=>road.includes(x))).forEach(rec=>rec.line.bringToFront());
 routeLabelRecords.forEach(rec=>rec.tip.getElement()?.classList.toggle('route-active',rec.labels.some(x=>road.includes(x))));
-updateRouteLabels();
+updateRouteLabels();scheduleDirectionArrows();
 }
 function eventsForBase(base){
 return EVENTS.filter(e=>e[2]===base.name||(base.id==='cromwell'&&e[2]==='Wānaka'));
@@ -1496,6 +1510,111 @@ paths.push(path.map(p=>[p[1],p[0]]));
 }
 return paths;
 }
+// Screen-size direction chevrons follow the actual, unswapped OSRM coordinate order.
+// Shared road geometry contains the travel directions for each itinerary leg.
+function makeDirectionPath(coords,directions,ferry=false){
+if(coords.length<2)return null;
+const points=coords.map(p=>map.project([p[1],p[0]],10)),lengths=[0];
+for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]+Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y));
+const total=lengths[lengths.length-1];
+return total>.00001?{points,lengths,total,directions,ferry}:null;
+}
+function segmentTravelDirections(edge,from,to){
+if(!edge)return {forward:[],reverse:[]};
+const sign=routePointKey(from)<routePointKey(to)?1:-1,forward=[],reverse=[];
+for(const [label,dirs] of edge.directions){
+if(dirs.has(sign))forward.push(label);
+if(dirs.has(-sign))reverse.push(label);
+}
+return {forward,reverse};
+}
+function clippedSegment(a,b,box){
+let lo=0,hi=1;
+const dx=b.x-a.x,dy=b.y-a.y;
+for(const [p,q] of [[-dx,a.x-box.left],[dx,box.right-a.x],[-dy,a.y-box.top],[dy,box.bottom-a.y]]){
+if(Math.abs(p)<1e-12){if(q<0)return null;continue}
+const t=q/p;
+if(p<0)lo=Math.max(lo,t);else hi=Math.min(hi,t);
+if(lo>hi)return null;
+}
+return [lo,hi];
+}
+function directionPathIndex(lengths,d){
+let lo=0,hi=lengths.length-1;
+while(lo+1<hi){const m=(lo+hi)>>1;if(lengths[m]<=d)lo=m;else hi=m}
+return lo;
+}
+function directionSamples(path,box,scale,spacing,minimum=16){
+if(!path||path.total*scale<minimum)return [];
+const {points,lengths,total,directions}=path,count=Math.max(1,Math.ceil(total*scale/spacing)),step=total/count,first=step/2;
+const indexes=new Set(),out=[];
+for(let i=0;i<points.length-1;i++){
+const len=lengths[i+1]-lengths[i];if(len<=.00001)continue;
+const clip=clippedSegment(points[i],points[i+1],box);if(!clip)continue;
+const start=lengths[i]+len*clip[0],end=lengths[i]+len*clip[1];
+const k0=Math.max(0,Math.ceil((start-first)/step-1e-8)),k1=Math.min(count-1,Math.floor((end-first)/step+1e-8));
+for(let k=k0;k<=k1;k++)indexes.add(k);
+}
+for(const k of indexes){
+const d=first+k*step,i=directionPathIndex(lengths,d),segment=directions[i]||{forward:[],reverse:[]};
+const m=pathSample(points,lengths,d),window=Math.min(d,total-d,8/scale,step*.35);
+const a=pathSample(points,lengths,d-window),b=pathSample(points,lengths,d+window);
+let dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy);
+if(n<.00001){dx=points[i+1].x-points[i].x;dy=points[i+1].y-points[i].y;n=Math.hypot(dx,dy)}
+if(n<.00001)continue;
+const dual=segment.forward.length>0&&segment.reverse.length>0;
+for(const [sign,labels] of [[1,segment.forward],[-1,segment.reverse]]){
+if(!labels.length)continue;
+const ux=sign*dx/n,uy=sign*dy/n,offset=dual?5.5:0;
+out.push({x:m.x*scale-uy*offset,y:m.y*scale+ux*offset,ux,uy,labels,dual,ferry:path.ferry});
+}
+}
+return out;
+}
+function dedupDirectionSamples(samples,selected=[]){
+const ordered=samples.slice().sort((a,b)=>Number(b.labels.some(l=>selected.includes(l)))-Number(a.labels.some(l=>selected.includes(l)))||Number(b.dual)-Number(a.dual));
+const kept=[];
+for(const item of ordered){
+// Never suppress a reverse arrow merely because the same road is used twice.
+const duplicate=kept.some(q=>(q.x-item.x)**2+(q.y-item.y)**2<18**2&&q.ux*item.ux+q.uy*item.uy>.75);
+if(!duplicate)kept.push(item);
+}
+return kept;
+}
+function renderDirectionArrows(){
+clearLayers(directionMarkers);
+if(!directionPaths.length)return;
+const zoom=map.getZoom(),scale=map.getZoomScale(zoom,10),view=map.getPixelBounds(),pad=22;
+const box={left:(view.min.x-pad)/scale,right:(view.max.x+pad)/scale,top:(view.min.y-pad)/scale,bottom:(view.max.y+pad)/scale};
+const ctx=lockedContext||currentContext,selected=ctx?.kind==='road'?ctx.labels:[];
+const spacing=zoom<7?64:zoom<10?100:132;
+let samples=[];
+for(const path of directionPaths){
+const active=path.directions.some(d=>[...d.forward,...d.reverse].some(l=>selected.includes(l)));
+samples.push(...directionSamples(path,box,scale,active?Math.min(spacing,80):spacing));
+}
+const covered=new Set(samples.flatMap(s=>s.labels));
+for(const path of directionFallbacks){
+const label=path.directions[0]?.forward[0];if(covered.has(label))continue;
+samples.push(...directionSamples(path,box,scale,spacing,12));
+}
+const visible=samples.filter(p=>p.x>=view.min.x-10&&p.x<=view.max.x+10&&p.y>=view.min.y-10&&p.y<=view.max.y+10);
+for(const arrow of dedupDirectionSamples(visible,selected).slice(0,240)){
+const active=arrow.labels.some(l=>selected.includes(l)),dim=!!lockedContext&&selected.length&&!active;
+const angle=Math.atan2(arrow.uy,arrow.ux)*180/Math.PI;
+const html='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g transform="rotate('+angle.toFixed(2)+' 10 10)"><path class="direction-halo" d="M7 5 L13 10 L7 15"/><path class="direction-stroke" d="M7 5 L13 10 L7 15"/></g></svg>';
+const classes='road-direction-icon'+(active?' is-active':'')+(dim?' is-dim':'')+(arrow.ferry?' is-ferry':'');
+const icon=L.divIcon({className:classes,html,iconSize:[20,20],iconAnchor:[10,10]});
+const marker=L.marker(map.unproject([arrow.x,arrow.y],zoom),{pane:'directionPane',icon,interactive:false,keyboard:false,bubblingMouseEvents:false}).addTo(map);
+directionMarkers.push(marker);
+}
+}
+function scheduleDirectionArrows(){
+if(directionFrame)return;
+directionFrame=requestAnimationFrame(()=>{directionFrame=0;renderDirectionArrows()});
+}
+map.on('zoomend moveend resize',scheduleDirectionArrows);
+
 function registerRoad(line,labels,style,ferry=false){
 const rec={line,labels:labels.slice(),style,ferry};roadVisuals.push(rec);
 let lastPreview=null,lastPoint=null,lastAt=0;
@@ -1520,12 +1639,14 @@ const coords=route.geometry?.coordinates||[];
 for(let i=0;i<coords.length-1;i++){
 const a=coords[i],b=coords[i+1],ka=routePointKey(a),kb=routePointKey(b);if(ka===kb)continue;
 const key=ka<kb?ka+'|'+kb:kb+'|'+ka;
-let edge=edgeMap.get(key);if(!edge){edge={a:ka<kb?a:b,b:ka<kb?b:a,labels:new Set()};edgeMap.set(key,edge)}edge.labels.add(route.label);
+let edge=edgeMap.get(key);if(!edge){edge={a:ka<kb?a:b,b:ka<kb?b:a,labels:new Set(),directions:new Map()};edgeMap.set(key,edge)}edge.labels.add(route.label);
+if(!edge.directions.has(route.label))edge.directions.set(route.label,new Set());edge.directions.get(route.label).add(ka<kb?1:-1);
 }});
 const groups=new Map();
 edgeMap.forEach(edge=>{const labels=[...edge.labels].sort((a,b)=>(routeOrder.get(a)??999)-(routeOrder.get(b)??999)),key=labels.join('||');if(!groups.has(key))groups.set(key,{labels,edges:[]});groups.get(key).edges.push(edge)});
 groups.forEach(group=>{
 const paths=mergeRouteEdges(group.edges);if(!paths.length)return;
+for(const path of paths){const coords=path.map(p=>[p[1],p[0]]),directions=[];for(let i=0;i<coords.length-1;i++){const a=coords[i],b=coords[i+1],ka=routePointKey(a),kb=routePointKey(b),key=ka<kb?ka+'|'+kb:kb+'|'+ka;directions.push(segmentTravelDirections(edgeMap.get(key),a,b))}const projected=makeDirectionPath(coords,directions);if(projected)directionPaths.push(projected)}
 const style={color:group.labels.length>1?'#236f80':'#247d79',weight:group.labels.length>1?6:5,opacity:.94,lineCap:'round',lineJoin:'round',className:'route-main-line'};
 const line=L.polyline(paths,{pane:'roadPane',bubblingMouseEvents:false,...style}).addTo(map);registerRoad(line,group.labels,style);
 });
@@ -1545,6 +1666,7 @@ routeLabelRecords.push(rec);routeLayers.push(tip);seen.set(signature,rec);
 async function routeMain(){
 const thisVersion=++routeVersion;
 clearLayers(routeLayers);clearLayers(transitMarkers);
+clearLayers(directionMarkers);directionPaths=[];directionFallbacks=[];routeRoutesReady=false;
 routeLabelRecords=[];routeData=[];roadVisuals=[];activeRoadLabel=null;
 let ds=dates(),totalKm=0,totalMin=0,ok=0;
 $('mapStatus').textContent='Прокладываем дороги…';
@@ -1564,6 +1686,7 @@ let picton={name:'Picton ferry terminal',lat:-41.2906,lon:174.0010};
 const ferryStyle={color:'#7660ad',weight:4,dashArray:'4 9',opacity:.95};
 let ferry=L.polyline([[ds[i].lat,ds[i].lon],[picton.lat,picton.lon]],{pane:'roadPane',bubblingMouseEvents:false,...ferryStyle}).addTo(map);
 const ferryCoords=[[ds[i].lon,ds[i].lat],[picton.lon,picton.lat]];
+const ferryDirection=makeDirectionPath(ferryCoords,[{forward:['Wellington → Picton'],reverse:[]}],true);if(ferryDirection)directionPaths.push(ferryDirection);
 let ferryTip=L.tooltip({permanent:true,direction:'center',className:'route-label',opacity:0})
  .setLatLng([(ds[i].lat+picton.lat)/2,(ds[i].lon+picton.lon)/2]).setContent(' ').addTo(map);
 routeLabelRecords.push({tip:ferryTip,geometry:{coordinates:ferryCoords},text:'05→P · Паром · 3 ч 30 мин',labels:['Wellington → Picton']});
@@ -1574,6 +1697,7 @@ await road(picton,ds[i+1],'Picton → '+ds[i+1].name,'south');
 }
 if(thisVersion!==routeVersion)return;
 drawUniqueRoadNetwork();
+directionFallbacks=routeData.map(r=>makeDirectionPath(r.geometry.coordinates,r.geometry.coordinates.slice(1).map(()=>({forward:[r.label],reverse:[]})))).filter(Boolean);
 buildRouteDistanceLabels();
 routeRoutesReady=true;refreshRoadPicker();applyMapStyles();
 let planned=totalMin*1.2;
@@ -1644,7 +1768,7 @@ function showLeg(title,body){renderInfo(title,'<p>'+esc(body)+'</p>')}
 function loadInfra(){infraMarkers.forEach(m=>map.removeLayer(m));infraMarkers=[];let b=BASES.find(x=>x.id===activeId),q='[out:json][timeout:20];(node["shop"~"supermarket|convenience"](around:4500,'+b.lat+','+b.lon+');node["amenity"~"fuel|pharmacy|hospital|clinic|laundry|cafe"](around:4500,'+b.lat+','+b.lon+'););out center 80;';fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{infraMarkers.forEach(m=>map.removeLayer(m));infraMarkers=[];(j.elements||[]).forEach(x=>{let lat=x.lat||x.center?.lat,lon=x.lon||x.center?.lon;if(!lat)return;let tags=x.tags||{},name=tags.name||tags.amenity||tags.shop||'POI';let type=tags.amenity||tags.shop||'place';let m=L.circleMarker([lat,lon],{radius:4,color:'#fff',weight:1,fillColor:'#6f9bd4',fillOpacity:.9}).bindTooltip(name+' · '+type);infraMarkers.push(m);if($('infraLayer').checked)m.addTo(map)});infraLoaded=true}).catch(()=>{$('mapStatus').textContent='Overpass недоступен — повторите позже'})}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));['route','detail','events','budget'].forEach(x=>$(x+'Tab').classList.toggle('hide',x!==t.dataset.tab))});
 $('plan').onchange=e=>{resetMapSelection();currentPlan=e.target.value;nights=PLANS[currentPlan].nights.slice();activeId='auckland';renderAll()};
-$('reset').onclick=()=>{resetMapSelection();$('plan').value='medium';currentPlan='medium';nights=PLANS.medium.nights.slice();activeId='auckland';renderAll()};
+$('reset').onclick=()=>{resetMapSelection();$('plan').value='v1';currentPlan='v1';nights=PLANS.v1.nights.slice();activeId='auckland';renderAll()};
 $('poiLayer').onchange=()=>{if(expandedCloud?.kind==='local')closeExpandedCloud();renderPoi();renderOverviewPois();if(!$('poiLayer').checked)clearBranch()};$('eventLayer').onchange=renderEventLayer;$('infraLayer').onchange=e=>{if(e.target.checked){loadInfra()}else infraMarkers.forEach(m=>map.removeLayer(m))};
 $('clearMapSelection').onclick=resetMapSelection;
 $('routeInfo').addEventListener('pointerenter',clearQueuedContext);
