@@ -7,12 +7,12 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--bg:#0b1716;--panel:#102320;--panel2:#19342f;--line:#31534b;--muted:#a0bdb3;--text:#effaf4;--accent:#73e0bd;--gold:#e6c27a;--blue:#78c9d0;--danger:#ef927f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,select,input{font:inherit}button{cursor:pointer;color:inherit}.app{height:100vh;min-height:650px;display:grid;grid-template-rows:66px minmax(0,1fr);overflow:hidden}.top{display:flex;align-items:center;gap:22px;padding:0 22px;border-bottom:1px solid var(--line);background:#10211e;z-index:500}.brand{font-weight:750;letter-spacing:.02em;font-size:16px;white-space:nowrap}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:12px}.topright{margin-left:auto;display:flex;align-items:center;gap:10px}.select,.btn{background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 12px}.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);color:#08221d;border-color:var(--accent);font-weight:700}.main{display:grid;grid-template-columns:390px minmax(0,1fr);min-height:0}.sidebar{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;z-index:400}.sidehead{padding:17px 18px 12px;border-bottom:1px solid var(--line)}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--accent);font-weight:750}.sidehead h1{font-size:20px;margin:5px 0 2px}.sidehead p{color:var(--muted);font-size:12px;margin:0}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:12px 14px 9px;border-bottom:0}.metric{background:linear-gradient(145deg,#21483c,#18372f);border:1px solid #315d4d;padding:9px 10px;border-radius:10px}.metric b{display:block;font-size:17px}.metric small{font-size:10px;color:var(--muted)}.tabs{display:flex;gap:4px;padding:9px 12px;border-bottom:1px solid var(--line)}.tab{border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:7px;font-size:12px}.tab.active{background:#263b47;color:var(--accent)}.scroll{overflow:auto;padding:10px 12px 24px;min-height:0}.stop{border:1px solid var(--line);background:#151f2b;border-radius:10px;margin-bottom:8px;overflow:hidden}.stop.active{border-color:var(--accent);box-shadow:0 0 0 1px #69d5bd20}.stophead{display:grid;grid-template-columns:34px 1fr;gap:9px;align-items:center;padding:10px;cursor:pointer}.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#28423f;color:var(--accent);font-weight:750;font-size:12px}.stopname{font-weight:700}.stopmeta{font-size:11px;color:var(--muted)}.stopbody{padding:0 11px 11px 53px;color:#b8c5d2;font-size:12px}.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.chip{font-size:10px;padding:4px 7px;background:#223342;border-radius:5px;color:#c4d5e1}.chip.poi{cursor:pointer}.chip.poi:hover{background:#31534f;color:#b7f4e4}.detail h3{margin:2px 0 8px;font-size:16px}.detail p{color:#bdc9d5;font-size:12px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.detailbox{background:#1b2937;padding:9px;border-radius:8px}.detailbox small{display:block;color:var(--muted);font-size:10px}.detailbox b{font-size:12px}.mapwrap{position:relative;min-width:0;min-height:0;background:#dcece3}#map{height:100%;width:100%;background:#dce4e5}.mapbadge{position:absolute;top:14px;left:14px;z-index:500;background:#101a25eF;border:1px solid #40505e;border-radius:9px;padding:9px 12px;font-size:11px;box-shadow:0 5px 20px #0002}.mapbadge b{color:var(--accent)}.legend{position:absolute;right:14px;bottom:48px;top:auto;z-index:500;background:#101a25ed;border:1px solid #40505e;border-radius:9px;padding:10px 12px;font-size:11px;color:#c2ced8}.legend div{display:flex;align-items:center;gap:7px;margin:4px 0}.dot{display:inline-block;border-radius:50%;background:#ed8e45;border:2px solid white}.dot.big{width:16px;height:16px;background:transparent;border:2px solid #43c5a0;opacity:.95}.dot.small{width:9px;height:9px}.stopkey{width:9px;height:9px;border-radius:50%;display:inline-block;border:2px solid #fff}.stopkey.fuel{background:#477bd1}.stopkey.cafe{background:#9a63bf}.stopkey.view{background:#d18b36}.routekey{width:20px;border-top:3px solid #e6a84d}.branchkey{width:20px;border-top:2px dashed #47a8c8}.bottom{border-top:1px solid var(--line);background:#101720;display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:20px;padding:14px 20px;align-items:center}.bottom h4{margin:0 0 7px;font-size:11px;color:var(--muted);font-weight:600}.bigval{font-size:19px;font-weight:750}.smallline{color:var(--muted);font-size:11px}.costline{display:flex;justify-content:space-between;font-size:11px;margin:3px 0;color:#c3ced8}.costline b{color:var(--text)}.event{border-left:3px solid var(--gold);padding:7px 9px;background:#202b36;border-radius:0 7px 7px 0;margin:6px 0;font-size:11px}.event small{display:block;color:var(--muted)}.layerrow{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:9px}.layerrow label{display:flex;align-items:center;gap:4px;cursor:pointer}.leaflet-popup-content-wrapper{background:rgba(25,19,45,.97);color:#f3f1fa;border:1px solid #8064ad;border-radius:15px;box-shadow:0 14px 36px #08061166;backdrop-filter:blur(12px)}.leaflet-popup-tip{background:#19162a;border:1px solid #8064ad;box-shadow:none}.leaflet-popup-content{margin:13px 15px;min-width:170px}.leaflet-popup-close-button{color:#cbb9ee!important;font-size:18px!important}.leaflet-interactive:focus{outline:none!important}.leaflet-popup-tip-container{filter:drop-shadow(0 3px 4px #08061155)}.popup h3{margin:0 0 5px;font-size:14px}.popup p{margin:4px 0;color:#b8c7d4;font-size:11px}.popup button{background:#284a48;border:1px solid #3c7268;border-radius:6px;padding:5px 8px;margin-top:5px;font-size:11px}.leaflet-tooltip{background:#102720;color:#f2fff8;border:1px solid #47776a;box-shadow:0 3px 10px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,select,input{font:inherit}button{cursor:pointer;color:inherit}.app{height:100vh;min-height:650px;display:grid;grid-template-rows:66px minmax(0,1fr);overflow:hidden}.top{display:flex;align-items:center;gap:22px;padding:0 22px;border-bottom:1px solid var(--line);background:#10211e;z-index:500}.brand{font-weight:750;letter-spacing:.02em;font-size:16px;white-space:nowrap}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:12px}.topright{margin-left:auto;display:flex;align-items:center;gap:10px}.select,.btn{background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 12px}.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);color:#08221d;border-color:var(--accent);font-weight:700}.main{display:grid;grid-template-columns:390px minmax(0,1fr);min-height:0}.sidebar{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;z-index:400}.sidehead{padding:17px 18px 12px;border-bottom:1px solid var(--line)}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--accent);font-weight:750}.sidehead h1{font-size:20px;margin:5px 0 2px}.sidehead p{color:var(--muted);font-size:12px;margin:0}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:12px 14px 9px;border-bottom:0}.metric{background:linear-gradient(145deg,#21483c,#18372f);border:1px solid #315d4d;padding:9px 10px;border-radius:10px}.metric b{display:block;font-size:17px}.metric small{font-size:10px;color:var(--muted)}.tabs{display:flex;gap:4px;padding:9px 12px;border-bottom:1px solid var(--line)}.tab{border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:7px;font-size:12px}.tab.active{background:#263b47;color:var(--accent)}.scroll{overflow:auto;padding:10px 12px 24px;min-height:0}.stop{border:1px solid var(--line);background:#151f2b;border-radius:10px;margin-bottom:8px;overflow:hidden}.stop.active{border-color:var(--accent);box-shadow:0 0 0 1px #69d5bd20}.stophead{display:grid;grid-template-columns:34px 1fr;gap:9px;align-items:center;padding:10px;cursor:pointer}.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#28423f;color:var(--accent);font-weight:750;font-size:12px}.stopname{font-weight:700}.stopmeta{font-size:11px;color:var(--muted)}.stopbody{padding:0 11px 11px 53px;color:#b8c5d2;font-size:12px}.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.chip{font-size:10px;padding:4px 7px;background:#223342;border-radius:5px;color:#c4d5e1}.chip.poi{cursor:pointer}.chip.poi:hover{background:#31534f;color:#b7f4e4}.detail h3{margin:2px 0 8px;font-size:16px}.detail p{color:#bdc9d5;font-size:12px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.detailbox{background:#1b2937;padding:9px;border-radius:8px}.detailbox small{display:block;color:var(--muted);font-size:10px}.detailbox b{font-size:12px}.mapwrap{position:relative;min-width:0;min-height:0;background:#dcece3}#map{height:100%;width:100%;background:#dce4e5}.legend{position:absolute;right:14px;bottom:48px;top:auto;z-index:500;background:#101a25ed;border:1px solid #40505e;border-radius:9px;padding:10px 12px;font-size:11px;color:#c2ced8}.legend div{display:flex;align-items:center;gap:7px;margin:4px 0}.dot{display:inline-block;border-radius:50%;background:#ed8e45;border:2px solid white}.dot.big{width:16px;height:16px;background:transparent;border:2px solid #43c5a0;opacity:.95}.dot.small{width:9px;height:9px}.stopkey{width:9px;height:9px;border-radius:50%;display:inline-block;border:2px solid #fff}.stopkey.fuel{background:#477bd1}.stopkey.cafe{background:#9a63bf}.stopkey.view{background:#d18b36}.routekey{width:20px;border-top:3px solid #e6a84d}.branchkey{width:20px;border-top:2px dashed #47a8c8}.bottom{border-top:1px solid var(--line);background:#101720;display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:20px;padding:14px 20px;align-items:center}.bottom h4{margin:0 0 7px;font-size:11px;color:var(--muted);font-weight:600}.bigval{font-size:19px;font-weight:750}.smallline{color:var(--muted);font-size:11px}.costline{display:flex;justify-content:space-between;font-size:11px;margin:3px 0;color:#c3ced8}.costline b{color:var(--text)}.event{border-left:3px solid var(--gold);padding:7px 9px;background:#202b36;border-radius:0 7px 7px 0;margin:6px 0;font-size:11px}.event small{display:block;color:var(--muted)}.layerrow{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:9px}.layerrow label{display:flex;align-items:center;gap:4px;cursor:pointer}.leaflet-popup-content-wrapper{background:rgba(25,19,45,.97);color:#f3f1fa;border:1px solid #8064ad;border-radius:15px;box-shadow:0 14px 36px #08061166;backdrop-filter:blur(12px)}.leaflet-popup-tip{background:#19162a;border:1px solid #8064ad;box-shadow:none}.leaflet-popup-content{margin:13px 15px;min-width:170px}.leaflet-popup-close-button{color:#cbb9ee!important;font-size:18px!important}.leaflet-interactive:focus{outline:none!important}.leaflet-popup-tip-container{filter:drop-shadow(0 3px 4px #08061155)}.popup h3{margin:0 0 5px;font-size:14px}.popup p{margin:4px 0;color:#b8c7d4;font-size:11px}.popup button{background:#284a48;border:1px solid #3c7268;border-radius:6px;padding:5px 8px;margin-top:5px;font-size:11px}.leaflet-tooltip{background:#102720;color:#f2fff8;border:1px solid #47776a;box-shadow:0 3px 10px #0003}
 .leaflet-tooltip:before{border-top-color:#47776a}
 .leaflet-tooltip.route-label{background:transparent;color:#174b3c;border:0;border-radius:0;padding:0;font-size:11px;font-weight:850;letter-spacing:.01em;text-shadow:-1px -1px 0 #f4fff8,1px -1px 0 #f4fff8,-1px 1px 0 #f4fff8,1px 1px 0 #f4fff8,0 1px 5px #fff;box-shadow:none;white-space:nowrap;pointer-events:none}.route-label-text{display:inline-block;transform-origin:center;white-space:nowrap}
 .leaflet-tooltip.route-label:before{display:none}.leaflet-tooltip.route-label.route-hover{font-size:13px;color:#0b7056}
 .route-stops-label{background:#173d35;color:#eafff3;border:1px solid #4f927d;border-radius:8px;padding:5px 8px;font-size:11px}
-.mapbadge{background:#102a24ed;border-color:#487467}
+
 .legend{background:#102a24ed;border-color:#487467}
 .route-info{background:#102a24ed;border-color:#487467}
 .stop{background:#142c27}.stop.active{border-color:var(--accent)}
@@ -31,12 +31,12 @@
 .stop.active{background:linear-gradient(145deg,#1b4035,#16352e)}
 .num{background:#235b49;color:#a8f3d0}
 .mapwrap{background:#d6e8df}
-.mapbadge,.legend,.route-info{backdrop-filter:blur(8px);box-shadow:0 8px 26px #0b302b25}
+.legend,.route-info{backdrop-filter:blur(8px);box-shadow:0 8px 26px #0b302b25}
 .route-info b{color:#8ce5c5}
 .event{background:#1b3a31;border-left-color:#d7b56e}
 .chip.poi{background:#5b3e2a;color:#ffe1bd}
 .chip.poi:hover{background:#86562e;color:#fff0d9}
-.leaflet-popup-content a{color:#8ce5c5;text-decoration:none;font-weight:700}.leaflet-control-zoom{margin-top:76px!important}
+.leaflet-popup-content a{color:#8ce5c5;text-decoration:none;font-weight:700}.leaflet-control-zoom{margin-top:0!important}
 .leaflet-popup-content a:hover{text-decoration:underline}
 .route-summary{margin:0 14px 12px;padding:11px 12px;background:linear-gradient(135deg,#17392f,#102923 75%);border:1px solid #315e4e;border-radius:12px;box-shadow:inset 0 1px #ffffff0b}
 .route-summary-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
@@ -96,8 +96,8 @@ body{background:var(--bg);color:var(--text)}
 .chip.poi:hover{background:#654984;color:#fff}
 .detailbox{background:#25203b}
 .event{background:#28213a;border-left-color:#d9b67d}
-.mapbadge,.legend,.route-info{background:rgba(24,19,43,.96);border:1px solid #6b588f;color:#eee8fb;box-shadow:0 10px 28px #130d2b55;backdrop-filter:blur(12px)}
-.mapbadge b,.route-info b{color:#d8c5ff}
+.legend,.route-info{background:rgba(24,19,43,.96);border:1px solid #6b588f;color:#eee8fb;box-shadow:0 10px 28px #130d2b55;backdrop-filter:blur(12px)}
+.route-info b{color:#d8c5ff}
 .legend{color:#d9d0eb}
 .dot.big{border-color:#7659ad;background:transparent}
 .dot.small{background:#a98bd9;border:2px solid #f4efff}
@@ -153,10 +153,8 @@ body{background:var(--bg);color:var(--text)}
 /* Persistent selection and smoothed route typography */
 .base-label{cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s;color:#f5f0ff}
 .base-label.is-selected{background:#e2d2ff!important;border-color:#fff!important;color:#22143e;box-shadow:0 0 0 3px #8f61d8aa,0 6px 22px #24103977}
-.base-label.is-selected .base-order,.base-label.is-selected .stay-count,.base-label.is-selected .event-count{color:#513080}
+.base-label.is-selected .base-order,.base-label.is-selected .stay-count{color:#513080}
 .base-label:focus-visible{outline:2px solid #d5c1ff;outline-offset:3px}
-.base-label .event-count{display:inline-flex;align-items:center;gap:2px;color:#cbb6fa;font-size:10px;margin-left:5px;vertical-align:middle}
-.base-label .event-count svg{flex-shrink:0}
 .route-main-line{transition:stroke .18s,stroke-width .18s,opacity .18s}
 .leaflet-tooltip.route-label{padding:0!important;margin:0!important;line-height:0;background:transparent!important;box-shadow:none!important;border:0!important;text-shadow:none!important;pointer-events:none}
 .route-label-svg{overflow:visible;display:block;pointer-events:none}
@@ -330,7 +328,7 @@ box-shadow:0 18px 55px #130a25a0!important;pointer-events:auto!important;z-index
 max-height:var(--cloud-max-height,65vh);overflow:visible;
 }
 .city-cloud-expanded .city-cloud-heading{color:#f5edff!important}
-.city-cloud-expanded .city-cloud-heading .base-order,.city-cloud-expanded .city-cloud-heading .stay-count,.city-cloud-expanded .city-cloud-heading .event-count{color:#d0b9f4!important}
+.city-cloud-expanded .city-cloud-heading .base-order,.city-cloud-expanded .city-cloud-heading .stay-count{color:#d0b9f4!important}
 .city-cloud-expanded .cloud-body-slot{max-height:calc(var(--cloud-max-height,65vh) - 48px);overflow:auto;border-radius:0 0 19px 19px;scrollbar-color:#8265a9 transparent}
 .poi-anchor.is-expanded .poi-bubble:before,.base-label.city-cloud-expanded:after{
 content:"";position:absolute;display:block!important;width:12px;height:16px;background:#241a3b;transform:none;
@@ -469,19 +467,49 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 .budget-total small,.budget-total span{font-size:10px;color:#c8b7df}
 .budget-total strong{font-size:20px;color:#f5ebff;font-weight:750}
 
+
+.top .layerrow{margin:0 0 0 auto;align-items:center;gap:12px}
+.top .layerrow label{min-height:32px;cursor:pointer}
+.layerrow input{margin:0;accent-color:#b9a2ed}
+#infraStatus{color:#ffd39b}
+#infraStatus:empty{display:none}
+.topright{margin-left:0}
+.route-status{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;color:var(--muted);font-size:10px}
+.route-status .map-clear{margin:0}
+.base-label:has(.map-event){width:max-content;max-width:230px;z-index:2}
+.base-label .map-event{display:block;width:fit-content;margin:3px 0 0;padding:2px 6px;border-radius:4px;background:#ffe0a6;color:#38250b;font-size:11px;line-height:1.35;white-space:normal}
+.sheet-handle{display:none}
+.sheet-body{display:contents}
+@media(max-width:1100px){.top>.sub{display:none}}
+@media(max-width:850px){
+.app{height:100vh;height:100dvh;min-height:0;overflow:hidden;grid-template-rows:auto minmax(0,1fr)}
+.top{justify-content:space-between;padding:6px 12px;gap:2px 8px}
+.top .layerrow{order:3;flex:0 0 100%;margin:0;gap:4px 14px}
+.top .select{max-width:48vw;padding:5px 8px}
+.topright>label{display:none}
+.main{--handle-size:calc(44px + env(safe-area-inset-bottom,0px));--sheet-open:72%;grid-template-rows:minmax(0,1fr) clamp(var(--handle-size),var(--sheet-height,var(--handle-size)),var(--sheet-open))}
+.main.sheet-open{--sheet-height:var(--sheet-open)}
+.sidebar{overflow:hidden;border-top:1px solid var(--line)}
+.sheet-handle{position:relative;display:grid;place-content:center;justify-items:center;gap:3px;width:100%;height:var(--handle-size);flex:none;padding:3px 0 env(safe-area-inset-bottom,0px);background:var(--panel);color:var(--text);border:0;touch-action:none;user-select:none;font-size:12px;font-weight:650;cursor:ns-resize}
+.sheet-handle:before{content:'';width:38px;height:4px;border-radius:4px;background:#ad9dc7}
+.sheet-handle:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.sheet-body{display:none}
+.main:is(.sheet-open,.sheet-dragging) .sheet-body{display:block;min-height:0;overflow:auto;overscroll-behavior:contain}
+.sheet-body .scroll{overflow:visible;max-height:none}
+}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand">FIELDNOTE <span>／ NZ 2027</span></div><div class="sub">Aotearoa · road trip planner</div><div class="topright"><label class="sub" for="plan">Маршрут</label><select class="select" id="plan"><option value="v2" selected>V2 · Queenstown</option><option value="v1">V1 · Два острова</option></select></div></header>
+<header class="top"><div class="brand">FIELDNOTE <span>／ NZ 2027</span></div><div class="sub">Aotearoa · road trip planner</div><div class="layerrow" role="group" aria-label="Слои карты"><label title="Достопримечательности"><input type="checkbox" id="poiLayer" checked> Места</label><label><input type="checkbox" id="infraLayer"> Инфраструктура <small id="infraStatus" role="status"></small></label><label title="События в дни проживания"><input type="checkbox" id="eventLayer" checked> События</label></div><div class="topright"><label class="sub" for="plan">Маршрут</label><select class="select" id="plan"><option value="v2" selected>V2 · Queenstown</option><option value="v1">V1 · Два острова</option></select></div></header>
 <main class="main">
-<aside class="sidebar"><div class="sidehead"><div class="eyebrow">Путешествие · 2 взрослых</div><h1 id="planTitle">V2 · Queenstown</h1><p id="planDates">13 февраля — 25 марта 2027 · 40 ночей</p></div>
+<aside class="sidebar"><button class="sheet-handle" id="sheetHandle" type="button" aria-controls="sheetBody" aria-expanded="false" aria-label="Развернуть маршрут">Маршрут</button><div class="sheet-body" id="sheetBody"><div class="sidehead"><div class="eyebrow">Путешествие · 2 взрослых</div><h1 id="planTitle">V2 · Queenstown</h1><p id="planDates">13 февраля — 25 марта 2027 · 40 ночей</p></div>
 <div class="summary"><div class="metric"><b id="nightsTotal">40</b><small>ночей</small></div><div class="metric"><b id="daysTotal">41</b><small>дней</small></div><div class="metric"><b id="basesTotal">13</b><small>баз</small></div></div>
-<div class="route-summary"><div class="route-summary-head"><b>TRIP OVERVIEW</b><span class="sub">NZ · 2027</span></div><div class="route-summary-grid"><div class="route-summary-item"><small>ДОРОГА · С ЗАПАСОМ</small><strong><span id="kmTotal">—</span> км</strong><small id="driveTotal">—</small></div><div class="route-summary-item"><small>ПРОЖИВАНИЕ · ОЦЕНКА</small><strong id="housingTotal">—</strong><small>NZD · за весь маршрут</small></div></div><div class="route-summary-foot"><span>Авто Apex · NZ$3,968</span><span id="fuelSummary">Топливо · —</span></div></div>
+<div class="route-summary"><div class="route-summary-head"><b>TRIP OVERVIEW</b><span class="sub">NZ · 2027</span></div><div class="route-summary-grid"><div class="route-summary-item"><small>ДОРОГА · С ЗАПАСОМ</small><strong><span id="kmTotal">—</span> км</strong><small id="driveTotal">—</small></div><div class="route-summary-item"><small>ПРОЖИВАНИЕ · ОЦЕНКА</small><strong id="housingTotal">—</strong><small>NZD · за весь маршрут</small></div></div><div class="route-summary-foot"><span>Авто Apex · NZ$3,968</span><span id="fuelSummary">Топливо · —</span></div><div class="route-status"><span id="mapStatus" role="status">Загрузка маршрута…</span><button id="clearMapSelection" class="map-clear hide" type="button" title="Сбросить выбор (Esc)">Сбросить выбор ×</button></div></div>
 <div class="tabs"><button class="tab active" data-tab="route">Маршрут</button><button class="tab" data-tab="detail">Место</button><button class="tab" data-tab="events">События</button><button class="tab" data-tab="budget">Бюджет</button></div>
 <div class="scroll" id="routeTab"></div><div class="scroll hide" id="detailTab"></div><div class="scroll hide" id="eventsTab"></div><div class="scroll hide" id="budgetTab"></div>
-</aside>
-<section class="mapwrap"><div id="map"></div><div class="mapbadge"><b>NZ ROAD TRIP</b><br><span id="mapStatus">Загрузка маршрута…</span><button id="clearMapSelection" class="map-clear hide" type="button" title="Сбросить выбор (Esc)">Сбросить выбор ×</button><div class="layerrow"><label><input type="checkbox" id="poiLayer" checked> Достопримечательности</label><label><input type="checkbox" id="infraLayer"> Инфраструктура</label><label><input type="checkbox" id="eventLayer" checked> События</label></div></div><div class="legend"><div><i class="dot big"></i> Контур города · число ночей</div><div><i class="dot small"></i> Достопримечательности</div><div><i class="stopkey cafe"></i> Остановки · АЗС, кафе, магазины</div><div><i class="stopkey view"></i> Природа и смотровые</div><div><i class="routekey"></i> Основной маршрут</div><div><i class="routekey shared"></i> Общая дорога · несколько переездов</div><div><i class="direction-key"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M5 3l5 4-5 4m5-8 5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i> Направление движения</div><div><i class="branchkey"></i> Ответвление к POI</div></div><div class="route-info" id="routeInfo"></div></section>
+</div></aside>
+<section class="mapwrap"><div id="map"></div><div class="legend"><div><i class="dot big"></i> Контур города · число ночей</div><div><i class="dot small"></i> Достопримечательности</div><div><i class="stopkey cafe"></i> Остановки · АЗС, кафе, магазины</div><div><i class="stopkey view"></i> Природа и смотровые</div><div><i class="routekey"></i> Основной маршрут</div><div><i class="routekey shared"></i> Общая дорога · несколько переездов</div><div><i class="direction-key"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M5 3l5 4-5 4m5-8 5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i> Направление движения</div><div><i class="branchkey"></i> Ответвление к POI</div></div><div class="route-info" id="routeInfo"></div></section>
 </main>
 
 </div>
@@ -539,7 +567,7 @@ BASES_V2.forEach((b,i)=>b.n=V2_NIGHTS[i]);
 const PLANS={v1:{title:'V1 · Два острова',bases:BASES_V1},v2:{title:'V2 · Queenstown',bases:BASES_V2}};
 const DEFAULT_PLAN='v2';
 let BASES=PLANS[DEFAULT_PLAN].bases;
-let currentPlan=DEFAULT_PLAN, activeId='auckland', selectedPoi=null, routeLayers=[], routeLabelRecords=[], branchLayers=[], poiMarkers=[], infraMarkers=[], eventMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], roadsidePoiData=null, roadsidePoiPromise=null, infraLoaded=false, hoverToken=0, baseHoverTimer=null, roadHoverTimer=null, activeRoadLabel=null, activeBaseHoverId=null, routeVersion=0, routeRoutesReady=false;
+let currentPlan=DEFAULT_PLAN, activeId='auckland', selectedPoi=null, routeLayers=[], routeLabelRecords=[], branchLayers=[], poiMarkers=[], infraMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], roadsidePoiData=null, roadsidePoiPromise=null, infraLoaded=false, hoverToken=0, baseHoverTimer=null, roadHoverTimer=null, activeRoadLabel=null, activeBaseHoverId=null, routeVersion=0, routeRoutesReady=false;
 let lockedContext=null,currentContext=null,queuedContext=null,contextTimer=null,roadVisuals=[],routesStarted=false,branchToken=0,branchKey='',routeLabelSerial=0,selectedRoadsidePoiKey=null,poiDetailsData=null,poiDetailsPromise=null,selectedPoiCardToken=0,expandedCityId=null,expandedCloud=null,overviewPoiMarkers=[],cloudLayoutFrame=0,cloudOverlay=null,cloudConnector=null,lastRoadClickKey='',directionPaths=[],directionFallbacks=[],directionMarkers=[],directionFrame=0,cityBoundaryData=null,cityBoundaryPromise=null,queenstownBoundaryPromise=null,queenstownOfficial=null,infraRequestVersion=0,tripDriveKm=0;
 const photoCache=new Map(),objectPhotoCache=new Map(),branchCache=new Map(),cityImageCache=new Map(),routeGeometryCache=new Map();
 const CITY_WIKI={auckland:'Auckland',rotorua:'Rotorua',gisborne:'Gisborne, New Zealand',napier:'Napier, New Zealand',wellington:'Wellington',nelson:'Richmond, Tasman',hokitika:'Hokitika',franz:'Franz Josef, New Zealand',cromwell:'Cromwell, New Zealand',teanau:'Te Anau',twizel:'Twizel',christchurch:'Christchurch',queenstown:'Queenstown, New Zealand'};
@@ -896,14 +924,19 @@ if(all.every(b=>end<calendarDay(b.a)))return {matches:[],status:'До заезд
 if(all.every(b=>begin>=calendarDay(b.z)))return {matches:[],status:'После выезда · '+all.map(b=>b.name).join(' / '),tone:'out'};
 return {matches:[],status:'Не совпадает с ночёвками',tone:'out'};
 }
-function eventsForBase(base){
-return activeEvents().filter(e=>eventTiming(e).matches.some(m=>m.base.id===base.id));
+function eventLabelsForBase(base){
+if(!$('eventLayer').checked)return '';
+return activeEvents().map(event=>{
+const match=eventTiming(event).matches.find(m=>m.base.id===base.id);
+if(!match)return '';
+const days=match.from===match.to?dayText(match.from):dayText(match.from)+' — '+dayText(match.to);
+return '<span class="map-event">'+esc(event[0])+' · '+esc(days)+'</span>';
+}).join('');
 }
 function cityLabelContent(base){
 const index=BASES.findIndex(x=>x.id===base.id),num=String(index+1).padStart(2,'0');
 const airport=index===0?'<span class="airport-icon" title="Прилёт">🛬</span>':index===BASES.length-1?'<span class="airport-icon" title="Вылет">🛫</span>':'';
-const count=$('eventLayer')?.checked?eventsForBase(base).length:0;
-const event=count?'<span class="event-count" title="События в городе или рядом"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M5 2v3M11 2v3M2.5 7h11"/></svg>'+count+'</span>':'';
+const event=eventLabelsForBase(base);
 return '<span class="base-order">'+num+'</span>'+esc(base.name)+' <span class="stay-count">🛏 ×'+base.n+'</span>'+airport+event;
 }
 const CITY_CALLOUT_OFFSETS={
@@ -963,7 +996,14 @@ function updateCityCallouts(){
 cityRecords().forEach(rec=>{
 const base=BASES.find(b=>b.id===rec.id),el=rec.label.getElement();if(!base||!el)return;
 if(expandedCloud?.kind==='base'&&expandedCloud.record===rec){rec.leader.setStyle({opacity:0});return}
-const center=map.latLngToContainerPoint([base.lat,base.lon]),rect=rectInMap(el),rings=projectedCityRings(rec,base);
+const center=map.latLngToContainerPoint([base.lat,base.lon]),size=map.getSize();
+const offset=cityCalloutOffset(base);
+if(el.querySelector('.map-event')&&center.x>=0&&center.x<=size.x&&center.y>=0&&center.y<=size.y){
+const half=el.offsetWidth/2+6;
+offset.x=clampNumber(center.x+offset.x,half,size.x-half)-center.x;
+}
+if(!rec.label.options.offset.equals(offset)){rec.label.options.offset=offset;rec.label.update()}
+const rect=rectInMap(el),rings=projectedCityRings(rec,base);
 const a=closestRingPoint(rings,rectEdgeTowards(rect,center),center),b=rectEdgeTowards(rect,a);
 rec.leader.setLatLngs([map.containerPointToLatLng([a.x,a.y]),map.containerPointToLatLng([b.x,b.y])]);
 rec.leader.setStyle({opacity:(currentContext?.kind==='city'&&currentContext.id===rec.id)?1:.92});
@@ -1520,7 +1560,7 @@ ds.map(b=>'<div class="costline"><span>'+esc(b.name)+' · '+b.n+' × '+b.budget[
 '<div class="notice">Топливо — резерв из исходной сметы с поправкой на длину основного маршрута V2; локальные выезды не рассчитаны полностью. Аренда Apex неизменна: 17 февраля, 10:00 Auckland City — 24 марта, 10:00 Christchurch City (35 дней). Паром NZ$178 — пассажиры, автомобиль отдельно. Перелёт: 13 февраля — 25 марта.'+(rentalConflict?' <b>Даты переездов выходят за период аренды автомобиля.</b>':'')+(total!==40?' <b>Внимание: изменённое число ночёвок не совпадает с исходными датами перелёта.</b>':'')+'</div>';
 }
 function renderAll(){
-const ds=dates();renderRouteList(ds);renderDetail();renderEvents();calc();addBaseMarkers(ds);refreshCityLabels();renderEventLayer();if($('infraLayer').checked)loadInfra();
+const ds=dates();renderRouteList(ds);renderDetail();renderEvents();calc();addBaseMarkers(ds);refreshCityLabels();if($('infraLayer').checked)loadInfra();
 if(currentContext?.kind==='city'){
 const b=BASES.find(x=>x.id===currentContext.id);if(b){
 const old=expandedCloud;
@@ -1567,7 +1607,7 @@ if(b.id===active)return;
 b.poi.forEach((p,i)=>{if((insideCity(b,p)||poiDistance(b,p)<18)&&bounds.contains([p[1],p[2]]))overviewPoiMarkers.push(makeLocalMarker(b,p,i,true))});
 });
 }
-function renderEventLayer(){clearLayers(eventMarkers);refreshCityLabels()}
+
 function showPoi(b,p,marker){
 const poiLayer=$('poiLayer');
 if(!poiLayer.checked){poiLayer.checked=true;poiLayer.onchange()}
@@ -1956,7 +1996,7 @@ marker._roadsidePoi=p;const el=marker.getElement();if(el)L.DomEvent.disableScrol
 function showRouteStops(geometry,labelOrLabels){queueContext(roadContext(Array.isArray(labelOrLabels)?labelOrLabels:[labelOrLabels]))}
 function showLeg(title,body){renderInfo(title,'<p>'+esc(body)+'</p>')}
 
-function loadInfra(){const request=++infraRequestVersion;infraMarkers.forEach(m=>map.removeLayer(m));infraMarkers=[];let b=BASES.find(x=>x.id===activeId),q='[out:json][timeout:20];(node["shop"~"supermarket|convenience"](around:4500,'+b.lat+','+b.lon+');node["amenity"~"fuel|pharmacy|hospital|clinic|laundry|cafe"](around:4500,'+b.lat+','+b.lon+'););out center 80;';fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{if(request!==infraRequestVersion||!$('infraLayer').checked)return;infraMarkers.forEach(m=>map.removeLayer(m));infraMarkers=[];(j.elements||[]).forEach(x=>{let lat=x.lat||x.center?.lat,lon=x.lon||x.center?.lon;if(!lat)return;let tags=x.tags||{},name=tags.name||tags.amenity||tags.shop||'POI';let type=tags.amenity||tags.shop||'place';const tooltip=document.createElement('span');tooltip.textContent=name+' · '+type;let m=L.circleMarker([lat,lon],{radius:4,color:'#fff',weight:1,fillColor:'#6f9bd4',fillOpacity:.9}).bindTooltip(tooltip);infraMarkers.push(m);if($('infraLayer').checked)m.addTo(map)});infraLoaded=true}).catch(()=>{$('mapStatus').textContent='Overpass недоступен — повторите позже'})}
+function loadInfra(){const request=++infraRequestVersion;$('infraStatus').textContent='';infraMarkers.forEach(m=>map.removeLayer(m));infraMarkers=[];let b=BASES.find(x=>x.id===activeId),q='[out:json][timeout:20];(node["shop"~"supermarket|convenience"](around:4500,'+b.lat+','+b.lon+');node["amenity"~"fuel|pharmacy|hospital|clinic|laundry|cafe"](around:4500,'+b.lat+','+b.lon+'););out center 80;';fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{if(request!==infraRequestVersion||!$('infraLayer').checked)return;infraMarkers.forEach(m=>map.removeLayer(m));infraMarkers=[];(j.elements||[]).forEach(x=>{let lat=x.lat||x.center?.lat,lon=x.lon||x.center?.lon;if(!lat)return;let tags=x.tags||{},name=tags.name||tags.amenity||tags.shop||'POI';let type=tags.amenity||tags.shop||'place';const tooltip=document.createElement('span');tooltip.textContent=name+' · '+type;let m=L.circleMarker([lat,lon],{radius:4,color:'#fff',weight:1,fillColor:'#6f9bd4',fillOpacity:.9}).bindTooltip(tooltip);infraMarkers.push(m);if($('infraLayer').checked)m.addTo(map)});infraLoaded=true}).catch(()=>{if(request===infraRequestVersion&&$('infraLayer').checked)$('infraStatus').textContent='недоступна'})}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));['route','detail','events','budget'].forEach(x=>$(x+'Tab').classList.toggle('hide',x!==t.dataset.tab))});
 function switchPlan(id){
 if(!PLANS[id])return;
@@ -1967,7 +2007,7 @@ renderAll();loadCityContours();updateDriveSummary();prefetchCityPhotos();
 map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35]});
 }
 $('plan').onchange=e=>switchPlan(e.target.value);
-$('poiLayer').onchange=()=>{if(expandedCloud?.kind==='local')closeExpandedCloud();renderPoi();renderOverviewPois();if(!$('poiLayer').checked)clearBranch()};$('eventLayer').onchange=renderEventLayer;$('infraLayer').onchange=e=>{if(e.target.checked){loadInfra()}else infraMarkers.forEach(m=>map.removeLayer(m))};
+$('poiLayer').onchange=()=>{if(expandedCloud?.kind==='local')closeExpandedCloud();renderPoi();renderOverviewPois();if(!$('poiLayer').checked)clearBranch()};$('eventLayer').onchange=refreshCityLabels;$('infraLayer').onchange=e=>{if(e.target.checked){loadInfra()}else {infraRequestVersion++;clearLayers(infraMarkers);$('infraStatus').textContent=''}};
 $('clearMapSelection').onclick=resetMapSelection;
 $('routeInfo').addEventListener('pointerenter',clearQueuedContext);
 $('routeInfo').addEventListener('click',e=>{
@@ -1985,6 +2025,39 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(expandedCloud)cl
 map.on('dragstart',clearQueuedContext);
 map.on('moveend zoomend resize',()=>{renderOverviewPois();scheduleCloudLayout()});
 map.on('move zoom',scheduleCloudLayout);
+const sheet=document.querySelector('.main'),handle=$('sheetHandle');
+let drag=null,suppressHandleClick=false;
+function setSheetOpen(open){
+sheet.classList.toggle('sheet-open',open);
+handle.setAttribute('aria-expanded',String(open));
+handle.setAttribute('aria-label',open?'Свернуть маршрут':'Развернуть маршрут');
+}
+handle.addEventListener('click',e=>{
+if(e.detail&&suppressHandleClick)return;
+setSheetOpen(!sheet.classList.contains('sheet-open'));
+});
+handle.addEventListener('pointerdown',e=>{
+if(!e.isPrimary||e.button!==0)return;
+suppressHandleClick=false;
+drag={id:e.pointerId,y:e.clientY,height:handle.parentElement.offsetHeight};
+handle.setPointerCapture(e.pointerId);
+});
+handle.addEventListener('pointermove',e=>{
+if(drag?.id!==e.pointerId)return;
+const dy=drag.y-e.clientY;
+if(Math.abs(dy)<6&&!suppressHandleClick)return;
+suppressHandleClick=true;
+sheet.classList.add('sheet-dragging');
+sheet.style.setProperty('--sheet-height',(drag.height+dy)+'px');
+});
+function finishSheetDrag(e){
+if(drag?.id!==e.pointerId)return;
+if(e.type==='pointerup'&&suppressHandleClick&&Math.abs(drag.y-e.clientY)>24)setSheetOpen(e.clientY<drag.y);
+drag=null;sheet.classList.remove('sheet-dragging');sheet.style.removeProperty('--sheet-height');
+}
+handle.addEventListener('pointerup',finishSheetDrag);
+handle.addEventListener('lostpointercapture',finishSheetDrag);
+new ResizeObserver(()=>map.invalidateSize({animate:false,debounceMoveend:true})).observe($('map'));
 $('plan').value=currentPlan;renderAll();loadCityContours();loadRoadsidePOIs();loadPoiDetails();prefetchCityPhotos();map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35]});
 </script>
 </body></html>
