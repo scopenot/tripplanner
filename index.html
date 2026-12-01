@@ -421,6 +421,30 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 .cloud-photo-retry{padding:5px 8px;border:1px solid #72568f;background:#3c2b56;color:#efdefe;border-radius:7px;font:600 10px/1.3 system-ui,sans-serif}
 .cloud-photo-retry[hidden]{display:none}
 
+
+/* One selected itinerary leg, even where the road is shared. */
+.road-picker{display:grid;gap:4px;padding:8px 9px;margin:0 0 10px;background:#211a34;border:1px solid #55416f;border-radius:9px}
+.road-picker label{font-size:10px;font-weight:650;color:#c7b5e5}
+.road-picker select{width:100%;min-width:0;background:#322447;color:#eee5fc;border:1px solid #71578e;border-radius:7px;padding:7px 8px;font-size:11px;cursor:pointer}
+.road-picker select:focus-visible{outline:2px solid #ab92e0;outline-offset:2px}
+.road-choice-title{display:grid;gap:3px;padding:10px 0 7px}
+.road-choice-title b{font-size:11px;color:#b8f1e4}
+.road-choice-title span{color:#bcafd2;font-size:10px;line-height:1.35}
+.road-choice-list{display:grid;gap:6px;margin-bottom:8px}
+.road-choice{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid #70568e;background:#2c2242;border-radius:9px;color:#f2e7ff;padding:8px;cursor:pointer;transition:background .15s,border-color .15s}
+.road-choice:hover{border-color:#b89ce8;background:#3c2c56}
+.road-choice.is-current{border-color:#48cbb1;background:#25403e;box-shadow:inset 3px 0 #28c6a9}
+.road-choice-code{flex:none;padding:4px 5px;border-radius:5px;font:700 10px system-ui,sans-serif;background:#42305f;color:#e0d1ff}
+.road-choice.is-current .road-choice-code{background:#315c56;color:#bcf9e9}
+.road-choice-details{display:grid;gap:3px;flex:1;min-width:0}
+.road-choice-details b{font-size:11px;line-height:1.3}
+.road-choice-details small{color:#c6badc;font-size:10px}
+.road-choice-indicator{font-size:13px;color:#8f79b5}
+.road-choice.is-current .road-choice-indicator{color:#56e4c4}
+.routekey.shared{border-top-color:#236f80;border-top-width:4px}
+.route-label-visible .route-distance-text{pointer-events:visiblePainted!important;cursor:pointer}
+.route-label-visible .route-distance-text:hover{fill:#087d62;stroke:#fff;font-size:13px}
+
 </style>
 </head>
 <body>
@@ -433,7 +457,7 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 <div class="tabs"><button class="tab active" data-tab="route">Маршрут</button><button class="tab" data-tab="detail">Место</button><button class="tab" data-tab="events">События</button><button class="tab" data-tab="budget">Бюджет</button></div>
 <div class="scroll" id="routeTab"></div><div class="scroll hide" id="detailTab"></div><div class="scroll hide" id="eventsTab"></div><div class="scroll hide" id="budgetTab"></div>
 </aside>
-<section class="mapwrap"><div id="map"></div><div class="mapbadge"><b>NZ ROAD TRIP</b><br><span id="mapStatus">Загрузка маршрута…</span><button id="clearMapSelection" class="map-clear hide" type="button" title="Сбросить выбор (Esc)">Сбросить выбор ×</button><div class="layerrow"><label><input type="checkbox" id="poiLayer" checked> Достопримечательности</label><label><input type="checkbox" id="infraLayer"> Инфраструктура</label><label><input type="checkbox" id="eventLayer" checked> События</label></div></div><div class="legend"><div><i class="dot big"></i> Контур города · число ночей</div><div><i class="dot small"></i> Достопримечательности</div><div><i class="stopkey cafe"></i> Остановки · АЗС, кафе, магазины</div><div><i class="stopkey view"></i> Природа и смотровые</div><div><i class="routekey"></i> Основной маршрут</div><div><i class="branchkey"></i> Ответвление к POI</div></div><div class="route-info" id="routeInfo"></div></section>
+<section class="mapwrap"><div id="map"></div><div class="mapbadge"><b>NZ ROAD TRIP</b><br><span id="mapStatus">Загрузка маршрута…</span><button id="clearMapSelection" class="map-clear hide" type="button" title="Сбросить выбор (Esc)">Сбросить выбор ×</button><div class="layerrow"><label><input type="checkbox" id="poiLayer" checked> Достопримечательности</label><label><input type="checkbox" id="infraLayer"> Инфраструктура</label><label><input type="checkbox" id="eventLayer" checked> События</label></div></div><div class="legend"><div><i class="dot big"></i> Контур города · число ночей</div><div><i class="dot small"></i> Достопримечательности</div><div><i class="stopkey cafe"></i> Остановки · АЗС, кафе, магазины</div><div><i class="stopkey view"></i> Природа и смотровые</div><div><i class="routekey"></i> Основной маршрут</div><div><i class="routekey shared"></i> Общая дорога · несколько переездов</div><div><i class="branchkey"></i> Ответвление к POI</div></div><div class="route-info" id="routeInfo"></div></section>
 </main>
 
 </div>
@@ -467,7 +491,7 @@ const EVENTS=[
 ];
 const PLANS={short:{title:'Компактный маршрут',nights:[3,3,2,2,2,5,2,1,4,2,1,3]},medium:{title:'Большое путешествие по NZ',nights:[4,4,3,2,2,7,2,2,5,2,2,5]},max:{title:'Расширенное исследование NZ',nights:[4,5,3,2,2,8,2,2,6,3,3,5]}};
 let currentPlan='medium', nights=PLANS.medium.nights.slice(), activeId='auckland', selectedPoi=null, routeLayers=[], routeLabelRecords=[], branchLayers=[], poiMarkers=[], infraMarkers=[], eventMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], roadsidePoiData=null, roadsidePoiPromise=null, infraLoaded=false, hoverToken=0, baseHoverTimer=null, roadHoverTimer=null, activeRoadLabel=null, activeBaseHoverId=null, routeVersion=0, routeRoutesReady=false;
-let lockedContext=null,currentContext=null,queuedContext=null,contextTimer=null,roadVisuals=[],routesStarted=false,branchToken=0,branchKey='',routeLabelSerial=0,selectedRoadsidePoiKey=null,poiDetailsData=null,poiDetailsPromise=null,selectedPoiCardToken=0,expandedCityId=null,expandedCloud=null,overviewPoiMarkers=[],cloudLayoutFrame=0,cloudOverlay=null,cloudConnector=null;
+let lockedContext=null,currentContext=null,queuedContext=null,contextTimer=null,roadVisuals=[],routesStarted=false,branchToken=0,branchKey='',routeLabelSerial=0,selectedRoadsidePoiKey=null,poiDetailsData=null,poiDetailsPromise=null,selectedPoiCardToken=0,expandedCityId=null,expandedCloud=null,overviewPoiMarkers=[],cloudLayoutFrame=0,cloudOverlay=null,cloudConnector=null,lastRoadClickKey='';
 const photoCache=new Map(),objectPhotoCache=new Map(),branchCache=new Map(),cityImageCache=new Map();
 const CITY_WIKI={auckland:'Auckland',rotorua:'Rotorua',gisborne:'Gisborne, New Zealand',napier:'Napier, New Zealand',wellington:'Wellington',nelson:'Richmond, Tasman',hokitika:'Hokitika',franz:'Franz Josef, New Zealand',cromwell:'Cromwell, New Zealand',teanau:'Te Anau',twizel:'Twizel',christchurch:'Christchurch'};
 const CITY_PHOTOS={
@@ -600,12 +624,100 @@ function esc(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;
 function contextKey(ctx){return !ctx?'':ctx.kind==='city'?'city:'+ctx.id:'road:'+ctx.labels.join('||')}
 function sameContext(a,b){return contextKey(a)===contextKey(b)}
 function baseContext(id){return {kind:'city',id}}
-function roadContext(labels){return {kind:'road',labels:labels.slice()}}
+function itineraryRoadLabels(){
+const labels=[];
+for(let i=0;i<BASES.length-1;i++){
+if(BASES[i].id==='wellington'){labels.push('Wellington → Picton','Picton → '+BASES[i+1].name)}
+else labels.push(BASES[i].name+' → '+BASES[i+1].name);
+}
+return labels;
+}
+function orderedRoadLabels(labels){
+const order=itineraryRoadLabels();
+return [...new Set(labels)].sort((a,b)=>(order.indexOf(a)<0?999:order.indexOf(a))-(order.indexOf(b)<0?999:order.indexOf(b)));
+}
+function roadStepCode(label){
+const names=label.split(' → '),number=name=>name==='Picton'?'P':String(BASES.findIndex(b=>b.name===name)+1).padStart(2,'0');
+return number(names[0])+'→'+number(names[1]);
+}
+function roadContext(labels,choices=labels){
+const options=orderedRoadLabels([...labels,...choices]);
+return {kind:'road',labels:labels.length?[labels[0]]:[],choices:options};
+}
+function roadChoicesKey(ctx){return ctx?.kind==='road'?(ctx.choices||ctx.labels).join('||'):''}
+function roadLegMetrics(label){
+const r=routeData.find(x=>x.label===label);
+return r?fmt(r.km)+' км · '+formatDuration(r.durationMin):label==='Wellington → Picton'?'Паром · 3 ч 30 мин':'Дорога';
+}
+function roadChoicesHtml(labels){
+const ctx=currentContext?.kind==='road'?currentContext:null;
+const options=orderedRoadLabels(ctx?.choices||labels);
+if(options.length<2)return '';
+return '<div class="road-choice-title"><b>Общая дорога · '+options.length+' переезда</b><span>Выбери один · повторный клик по линии переключает</span></div><div class="road-choice-list">'+options.map(label=>{
+const active=labels.includes(label);
+return '<button type="button" class="road-choice'+(active?' is-current':'')+'" data-action="road-choice" data-road-label="'+esc(label)+'" aria-pressed="'+active+'"><span class="road-choice-code">'+esc(roadStepCode(label))+'</span><span class="road-choice-details"><b>'+esc(label)+'</b><small>'+esc(roadLegMetrics(label))+'</small></span><span class="road-choice-indicator" aria-hidden="true">'+(active?'●':'○')+'</span></button>';
+}).join('')+'</div>';
+}
+function renderRoadChoiceControls(){
+const slot=$('roadChoiceSlot');
+if(slot&&currentContext?.kind==='road')slot.innerHTML=roadChoicesHtml(currentContext.labels);
+}
+function availableRoadLabels(){
+const available=new Set(routeData.map(r=>r.label));
+if(roadVisuals.some(r=>r.ferry))available.add('Wellington → Picton');
+return orderedRoadLabels([...available]);
+}
+function refreshRoadPicker(){
+const select=$('roadLegPicker');if(!select)return;
+const labels=availableRoadLabels();
+select.innerHTML='<option value="">Выбрать переезд…</option>'+labels.map(label=>'<option value="'+esc(label)+'">'+esc(roadStepCode(label)+' · '+label+' · '+roadLegMetrics(label))+'</option>').join('');
+select.disabled=!labels.length;
+select.value=currentContext?.kind==='road'?currentContext.labels[0]:'';
+}
+function syncRoadPicker(){
+const select=$('roadLegPicker');if(select)select.value=currentContext?.kind==='road'?currentContext.labels[0]:'';
+}
+function chooseRoadLabel(options,selected,pinned,previousKey){
+const key=options.join('||'),index=options.indexOf(selected);
+return {key,label:options.length>1&&pinned&&previousKey===key&&index>=0?options[(index+1)%options.length]:options[0]};
+}
+function selectRoadLeg(label,choices=[label]){
+if(!label)return;
+const options=orderedRoadLabels([...choices,label]);
+lastRoadClickKey=options.join('||');
+const same=currentContext?.kind==='road'&&currentContext.labels[0]===label;
+if(same&&expandedCloud){closeExpandedCloud();clearBranch();activateContext(roadContext([label],options),true);renderRoadsidePois([label]);return}
+activateContext(roadContext([label],options),true);
+}
+function roadChoicesAt(rec,e){
+const found=new Set(rec.labels);
+const point=e?.layerPoint||(e?.latlng?map.latLngToLayerPoint(e.latlng):null);
+if(point&&!rec.ferry){
+for(const other of roadVisuals){
+if(other===rec||other.ferry||!other.line.closestLayerPoint)continue;
+const nearest=other.line.closestLayerPoint(point);
+// Pixel-space hit testing also detects nearly coincident OSRM paths whose vertices differ.
+if(nearest&&nearest.distance<=8)other.labels.forEach(label=>found.add(label));
+}
+}
+return orderedRoadLabels([...found]);
+}
+function clickRoadChoices(choices){
+const options=orderedRoadLabels(choices);if(!options.length)return;
+const selected=lockedContext?.kind==='road'?lockedContext.labels[0]:null;
+const next=chooseRoadLabel(options,selected,!!lockedContext,lastRoadClickKey);
+selectRoadLeg(next.label,options);
+}
+
 function clearQueuedContext(){clearTimeout(contextTimer);contextTimer=null;queuedContext=null}
 function queueContext(ctx){
 if(lockedContext)return;
+if(sameContext(queuedContext,ctx)&&roadChoicesKey(queuedContext)===roadChoicesKey(ctx))return;
 clearQueuedContext();
-if(sameContext(currentContext,ctx))return;
+if(sameContext(currentContext,ctx)){
+if(ctx.kind==='road'&&roadChoicesKey(currentContext)!==roadChoicesKey(ctx)){currentContext=ctx;renderRoadChoiceControls()}
+return;
+}
 queuedContext=ctx;
 contextTimer=setTimeout(()=>{if(sameContext(queuedContext,ctx)&&!lockedContext)activateContext(ctx,false)},200);
 }
@@ -618,7 +730,7 @@ if(button){button.textContent=pinned?'Сбросить ×':'Закрепить';
 // The button may already have the clear action when the selection is refreshed.
 const clear=info.querySelector('[data-selection-toggle]');
 if(clear){clear.textContent=pinned?'Сбросить ×':'Закрепить';clear.dataset.action=pinned?'clear':'pin'}
-$('clearMapSelection').classList.toggle('hide',!currentContext);
+$('clearMapSelection').classList.toggle('hide',!currentContext);syncRoadPicker();
 }
 function renderInfo(title,body){
 const info=$('routeInfo');
@@ -627,7 +739,7 @@ info.classList.add('show');syncSelectionControls();
 }
 function resetMapSelection(){
 closeExpandedCloud();clearQueuedContext();clearTimeout(baseHoverTimer);clearTimeout(roadHoverTimer);
-lockedContext=null;currentContext=null;activeRoadLabel=null;activeBaseHoverId=null;selectedPoi=null;selectedRoadsidePoiKey=null;
+lockedContext=null;currentContext=null;lastRoadClickKey='';activeRoadLabel=null;activeBaseHoverId=null;selectedPoi=null;selectedRoadsidePoiKey=null;
 hoverToken++;branchToken++;branchKey='';
 clearLayers(branchLayers);clearLayers(poiMarkers);clearLayers(transitMarkers);
 map.closePopup();$('routeInfo').classList.remove('show');$('routeInfo').innerHTML='';
@@ -636,8 +748,9 @@ syncSelectionControls();applyMapStyles();renderOverviewPois();
 function activateContext(ctx,pin=false){
 if(!ctx||(!pin&&lockedContext&&!sameContext(lockedContext,ctx)))return;
 clearQueuedContext();clearTimeout(baseHoverTimer);clearTimeout(roadHoverTimer);
+if(ctx.kind==='city')lastRoadClickKey='';
 if(pin)lockedContext=ctx;
-if(sameContext(currentContext,ctx)){syncSelectionControls();applyMapStyles();return}
+if(sameContext(currentContext,ctx)){currentContext=ctx;renderRoadChoiceControls();syncSelectionControls();applyMapStyles();return}
 closeExpandedCloud();hoverToken++;branchToken++;branchKey='';selectedPoi=null;selectedRoadsidePoiKey=null;
 clearLayers(branchLayers);clearLayers(poiMarkers);clearLayers(transitMarkers);
 map.closePopup();currentContext=ctx;
@@ -660,9 +773,10 @@ const el=rec.label.getElement();if(el){el.classList.toggle('is-hover',active&&!p
 });
 roadVisuals.forEach(rec=>{
 const active=rec.labels.some(x=>road.includes(x)),pinned=active&&!!lockedContext;
-rec.line.setStyle(active?{...rec.style,color:rec.ferry?'#bca1ff':pinned?'#08c7a6':'#12d9ae',weight:pinned?9:8,opacity:1}:rec.style);
+rec.line.setStyle(active?{...rec.style,color:rec.ferry?'#bca1ff':pinned?'#08c7a6':'#12d9ae',weight:pinned?9:8,opacity:1}:road.length&&lockedContext?{...rec.style,opacity:.46}:rec.style);
 const el=rec.line.getElement();if(el)el.style.filter=active?'drop-shadow(0 0 4px '+(rec.ferry?'#bca1ff88':'#13d5aa88')+')':'none';
 });
+roadVisuals.filter(rec=>rec.labels.some(x=>road.includes(x))).forEach(rec=>rec.line.bringToFront());
 routeLabelRecords.forEach(rec=>rec.tip.getElement()?.classList.toggle('route-active',rec.labels.some(x=>road.includes(x))));
 updateRouteLabels();
 }
@@ -1202,7 +1316,8 @@ renderPoi();
 if(expandedCityId===base.id)openBaseCloud(base);
 }
 
-function renderRouteList(ds){$('routeTab').innerHTML=ds.map((b,i)=>'<div class="stop '+(b.id===activeId?'active':'')+'"><div class="stophead" data-id="'+b.id+'"><div class="num">'+(i+1)+'</div><div><div class="stopname">'+b.name+'</div><div class="stopmeta">'+fmtDate(b.a)+' — '+fmtDate(b.z)+' · '+b.n+' ноч.</div></div><div class="nights"><button data-change="-1" data-index="'+i+'">−</button><strong>'+b.n+'</strong><button data-change="1" data-index="'+i+'">+</button></div></div>'+(b.id===activeId?'<div class="stopbody">'+b.desc+'<div class="chips">'+b.poi.slice(0,5).map((p,j)=>'<span class="chip poi" data-poi="'+j+'">'+p[0]+'</span>').join('')+'</div></div>':'')+'</div>').join('')+'<div class="notice">Нажмите на базу, чтобы раскрыть локальные POI. Изменение ночёвок автоматически сдвигает даты следующих остановок. Ночи после возврата машины также входят в план.</div>';
+function renderRouteList(ds){$('routeTab').innerHTML='<div class="road-picker"><label for="roadLegPicker">Выбор переезда</label><select id="roadLegPicker" aria-label="Выбрать отдельный переезд" disabled><option value="">Выбрать переезд…</option></select></div>'+ds.map((b,i)=>'<div class="stop '+(b.id===activeId?'active':'')+'"><div class="stophead" data-id="'+b.id+'"><div class="num">'+(i+1)+'</div><div><div class="stopname">'+b.name+'</div><div class="stopmeta">'+fmtDate(b.a)+' — '+fmtDate(b.z)+' · '+b.n+' ноч.</div></div><div class="nights"><button data-change="-1" data-index="'+i+'">−</button><strong>'+b.n+'</strong><button data-change="1" data-index="'+i+'">+</button></div></div>'+(b.id===activeId?'<div class="stopbody">'+b.desc+'<div class="chips">'+b.poi.slice(0,5).map((p,j)=>'<span class="chip poi" data-poi="'+j+'">'+p[0]+'</span>').join('')+'</div></div>':'')+'</div>').join('')+'<div class="notice">Нажмите на базу, чтобы раскрыть локальные POI. Изменение ночёвок автоматически сдвигает даты следующих остановок. Ночи после возврата машины также входят в план.</div>';
+refreshRoadPicker();$('roadLegPicker').onchange=e=>{if(e.target.value)selectRoadLeg(e.target.value,[e.target.value]);};
 $('routeTab').querySelectorAll('.stophead').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('.nights'))return;selectBase(el.dataset.id)}));
 $('routeTab').querySelectorAll('[data-change]').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();let i=+el.dataset.index,delta=+el.dataset.change;if(nights[i]+delta<1)return;nights[i]+=delta;renderAll()}));
 $('routeTab').querySelectorAll('[data-poi]').forEach(el=>el.addEventListener('click',()=>{let b=BASES.find(x=>x.id===activeId),p=b.poi[+el.dataset.poi];showPoi(b,p)}));
@@ -1325,20 +1440,20 @@ return '<svg class="route-label-svg" width="'+width+'" height="'+width+'" viewBo
 }
 function updateRouteLabels(){
 const visible=map.getZoom()>=7,occupied=[];
-if(!visible){routeLabelRecords.forEach(rec=>rec.tip.setOpacity(0));return}
+if(!visible){routeLabelRecords.forEach(rec=>{rec.tip.setOpacity(0);rec.tip.getElement()?.classList.remove('route-label-visible')});return}
 const ctx=lockedContext||currentContext,activeLabels=ctx?.kind==='road'?ctx.labels:[];
 const container=map.getContainer().getBoundingClientRect();
 cityRecords().forEach(rec=>{const el=rec.label.getElement();if(!el)return;const r=el.getBoundingClientRect();occupied.push({x1:r.left-container.left-5,y1:r.top-container.top-5,x2:r.right-container.left+5,y2:r.bottom-container.top+5})});
 const sorted=routeLabelRecords.slice().sort((a,b)=>Number(b.labels.some(x=>activeLabels.includes(x)))-Number(a.labels.some(x=>activeLabels.includes(x))));
 for(const rec of sorted){
-if(!rec.shape){rec.shape=smoothRouteLabel(rec.geometry?.coordinates||[],rec.fraction??.5);if(rec.shape){rec.uid=++routeLabelSerial;rec.tip.setLatLng(rec.shape.center).setContent(routeLabelSvg(rec))}}
+if(!rec.shape){rec.shape=smoothRouteLabel(rec.geometry?.coordinates||[],rec.fraction??.5);if(rec.shape){rec.uid=++routeLabelSerial;rec.tip.setLatLng(rec.shape.center).setContent(routeLabelSvg(rec));const el=rec.tip.getElement();if(el){L.DomEvent.disableClickPropagation(el);el.addEventListener('click',e=>{if(!el.classList.contains('route-label-visible'))return;e.preventDefault();e.stopPropagation();clickRoadChoices(rec.labels)})}}}
 if(!rec.shape){rec.tip.setOpacity(0);continue}
 const p=map.latLngToContainerPoint(rec.shape.center),w=rec.text.length*6.2+16,ux=Math.abs(rec.shape.ux),uy=Math.abs(rec.shape.uy);
 const dx=(w*ux+25*uy)/2,dy=(w*uy+25*ux)/2;
 const box={x1:p.x-dx,y1:p.y-dy,x2:p.x+dx,y2:p.y+dy};
 const active=rec.labels.some(x=>activeLabels.includes(x));
 const overlap=occupied.some(o=>box.x1<o.x2&&box.x2>o.x1&&box.y1<o.y2&&box.y2>o.y1);
-rec.tip.setOpacity(overlap&&!active?0:1);rec.tip.getElement()?.classList.toggle('route-active',active);
+rec.tip.setOpacity(overlap&&!active?0:1);rec.tip.getElement()?.classList.toggle('route-label-visible',!overlap||active);rec.tip.getElement()?.classList.toggle('route-active',active);
 if(!overlap||active)occupied.push(box);
 }
 }
@@ -1383,9 +1498,20 @@ return paths;
 }
 function registerRoad(line,labels,style,ferry=false){
 const rec={line,labels:labels.slice(),style,ferry};roadVisuals.push(rec);
-const ctx=roadContext(labels);
-line.on('mouseover',()=>queueContext(ctx));line.on('mouseout',()=>cancelQueuedContext(ctx));
-line.on('click',()=>activateContext(ctx,true));routeLayers.push(line);
+let lastPreview=null,lastPoint=null,lastAt=0;
+function preview(e,force=false){
+if(lockedContext)return;
+const p=e?.layerPoint,now=Date.now();
+if(!force&&now-lastAt<100&&p&&lastPoint&&Math.hypot(p.x-lastPoint.x,p.y-lastPoint.y)<10)return;
+lastAt=now;lastPoint=p;
+const choices=roadChoicesAt(rec,e);
+if(!choices.length)return;
+lastPreview=roadContext([choices[0]],choices);
+queueContext(lastPreview);
+}
+line.on('mouseover',e=>preview(e,true));line.on('mousemove',e=>preview(e));
+line.on('mouseout',()=>{if(lastPreview)cancelQueuedContext(lastPreview);lastPreview=null;lastPoint=null;lastAt=0});
+line.on('click',e=>clickRoadChoices(roadChoicesAt(rec,e)));routeLayers.push(line);
 }
 function drawUniqueRoadNetwork(){
 const edgeMap=new Map(),routeOrder=new Map(routeData.map((r,i)=>[r.label,i]));
@@ -1408,10 +1534,10 @@ function buildRouteDistanceLabels(){
 const seen=new Map();
 routeData.forEach((route,i)=>{
 const signature=routeGeometrySignature(route.geometry),existing=seen.get(signature);
-if(existing){existing.labels.push(route.label);existing.text=fmt(route.km)+' км · '+formatDuration(route.durationMin)+' · ×'+existing.labels.length;return}
+if(existing){existing.labels.push(route.label);existing.text=roadStepCode(existing.labels[0])+' · '+fmt(route.km)+' км · '+formatDuration(route.durationMin)+' · ×'+existing.labels.length;return}
 const coords=route.geometry.coordinates,mid=coords[Math.floor(coords.length*.5)];
 const tip=L.tooltip({permanent:true,direction:'center',className:'route-label',opacity:0}).setLatLng([mid[1],mid[0]]).setContent(' ').addTo(map);
-const rec={tip,geometry:route.geometry,text:fmt(route.km)+' км · '+formatDuration(route.durationMin),labels:[route.label],fraction:[.46,.52,.58][i%3]};
+const rec={tip,geometry:route.geometry,text:roadStepCode(route.label)+' · '+fmt(route.km)+' км · '+formatDuration(route.durationMin),labels:[route.label],fraction:[.46,.52,.58][i%3]};
 routeLabelRecords.push(rec);routeLayers.push(tip);seen.set(signature,rec);
 });
 }
@@ -1440,7 +1566,7 @@ let ferry=L.polyline([[ds[i].lat,ds[i].lon],[picton.lat,picton.lon]],{pane:'road
 const ferryCoords=[[ds[i].lon,ds[i].lat],[picton.lon,picton.lat]];
 let ferryTip=L.tooltip({permanent:true,direction:'center',className:'route-label',opacity:0})
  .setLatLng([(ds[i].lat+picton.lat)/2,(ds[i].lon+picton.lon)/2]).setContent(' ').addTo(map);
-routeLabelRecords.push({tip:ferryTip,geometry:{coordinates:ferryCoords},text:'Паром · 3 ч 30 мин',labels:['Wellington → Picton']});
+routeLabelRecords.push({tip:ferryTip,geometry:{coordinates:ferryCoords},text:'05→P · Паром · 3 ч 30 мин',labels:['Wellington → Picton']});
 registerRoad(ferry,['Wellington → Picton'],ferryStyle,true);routeLayers.push(ferryTip);
 await road(picton,ds[i+1],'Picton → '+ds[i+1].name,'south');
 }else{await road(ds[i],ds[i+1],ds[i].name+' → '+ds[i+1].name,i<4?'north':'south')}
@@ -1449,7 +1575,7 @@ await road(picton,ds[i+1],'Picton → '+ds[i+1].name,'south');
 if(thisVersion!==routeVersion)return;
 drawUniqueRoadNetwork();
 buildRouteDistanceLabels();
-routeRoutesReady=true;applyMapStyles();
+routeRoutesReady=true;refreshRoadPicker();applyMapStyles();
 let planned=totalMin*1.2;
 $('kmTotal').textContent=fmt(totalKm);$('driveTotal').textContent=Math.round(planned/60)+' ч';
 const poiCount=roadsidePoiData?.routes?Object.values(roadsidePoiData.routes).reduce((n,a)=>n+a.length,0):0;
@@ -1463,7 +1589,7 @@ roadsidePoiPromise=loadStaticJson('data/roadside-poi.json','nztrip:roadside-poi:
 roadsidePoiData=data;const count=Object.values(data.routes||{}).reduce((n,a)=>n+a.length,0);
 if(routeRoutesReady)$('mapStatus').textContent=routeData.length+' участков · '+count+' POI из GitHub';
 if(currentContext?.kind==='road'&&expandedCloud?.kind!=='roadside')renderRoadsidePois(currentContext.labels);return data;
-}).catch(e=>{console.warn('Static roadside POI data unavailable',e);$('mapStatus').textContent='Дорожные POI временно недоступны';if(currentContext?.kind==='road')renderInfo(currentContext.labels.join(' / '),'<div class="status">Данные остановок временно недоступны.</div><button data-action="retry" type="button">Повторить загрузку</button>');return null}).finally(()=>{roadsidePoiPromise=null});
+}).catch(e=>{console.warn('Static roadside POI data unavailable',e);$('mapStatus').textContent='Дорожные POI временно недоступны';if(currentContext?.kind==='road')renderInfo(currentContext.labels.join(' / '),'<div id="roadChoiceSlot">'+roadChoicesHtml(currentContext.labels)+'</div><div class="status">Данные остановок временно недоступны.</div><button data-action="retry" type="button">Повторить загрузку</button>');return null}).finally(()=>{roadsidePoiPromise=null});
 return roadsidePoiPromise;
 }
 function tagHtml(tags){return '<div class="poi-tags">'+(tags||[]).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'}
@@ -1493,7 +1619,7 @@ clearLayers(transitMarkers);const title=labels.join(' / ');
 if(labels.length===1&&labels[0]==='Wellington → Picton'){renderInfo('Паром Wellington → Picton','<p>Около 3 ч 30 мин на воде.</p><div class="status">Расписание и тариф автомобиля уточняются у перевозчика.</div>');return}
 const legs=routeData.filter(r=>labels.includes(r.label));
 const metrics=legs.map(r=>'<div class="road-leg"><span>'+esc(r.label)+'</span><b>'+fmt(r.km)+' км · '+formatDuration(r.durationMin)+'</b></div>').join('');
-const head=(labels.length>1?'<div class="shared-road">Общий участок · '+labels.length+' переезда</div>':'')+metrics;
+const head='<div id="roadChoiceSlot">'+roadChoicesHtml(labels)+'</div>'+metrics;
 if(!roadsidePoiData){renderInfo(title,head+'<div class="status">Загрузка списка остановок…</div>');loadRoadsidePOIs();return}
 const pois=roadsidePoints(labels);
 renderInfo(title,head+'<div class="status">'+pois.length+' мест для остановки · данные из GitHub</div><div class="roadside-list">'+pois.map((p,i)=>'<button class="roadside-row" type="button" data-action="road-poi" data-index="'+i+'"><b>'+esc(p.name)+'</b>'+tagHtml(p.tags)+'</button>').join('')+'</div>');
@@ -1527,6 +1653,7 @@ const button=e.target.closest('[data-action]');if(!button)return;const action=bu
 if(action==='pin'){pinCurrent();return}
 if(action==='clear'){resetMapSelection();return}
 if(action==='retry'){loadRoadsidePOIs();return}
+if(action==='road-choice'&&currentContext?.kind==='road'){selectRoadLeg(button.dataset.roadLabel,currentContext.choices||currentContext.labels);return}
 if(action==='road-poi'&&currentContext?.kind==='road'){
 const p=roadsidePoints(currentContext.labels)[index];if(p)showRoadsidePopup(p,transitMarkers.find(m=>m._roadsidePoi===p));return}
 if(action==='poi'&&currentContext?.kind==='city'){const b=BASES.find(x=>x.id===currentContext.id);if(b?.poi[index])showPoi(b,b.poi[index]);return}
