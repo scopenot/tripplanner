@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01.3",
+  "version": "2026-12-01.4",
   "source": "Settlement centroids from 2013 Statistics New Zealand urban-area polygons; curated planning stops. Coordinates are approximate. Service tags indicate search categories for the area, not verified individual businesses.; V2 adds sourced locality anchors and planning stops, plus Richmond route aliases. Original V1 leg records preserved.",
   "attribution": "Statistics New Zealand; nzherald/nz_urban_areas_geojson (CC BY 3.0 NZ). Verify businesses, opening hours, ratings and road access before travel.",
   "towns": {
@@ -1095,6 +1095,321 @@
           "По пути"
         ],
         "sourceUrl": "https://gazetteer.linz.govt.nz/place/4902"
+      }
+    ],
+    "Auckland → Hamilton": [
+      {
+        "id": "huntly",
+        "name": "Huntly",
+        "lat": -37.545635,
+        "lon": 175.183077,
+        "category": "Остановка в городе",
+        "note": "Удобное место для перерыва, заправки, кафе и покупок.",
+        "mapsQuery": "Huntly New Zealand",
+        "tags": [
+          "АЗС",
+          "Кафе",
+          "Продукты"
+        ],
+        "serviceSearch": true
+      }
+    ],
+    "Hamilton → Tauranga": [
+      {
+        "id": "cambridge",
+        "name": "Cambridge",
+        "lat": -37.886444,
+        "lon": 175.444972,
+        "tags": [
+          "По пути"
+        ],
+        "category": "Город",
+        "mapsQuery": "Cambridge New Zealand",
+        "note": "Вариант для остановки по пути. Маркер указывает населённый пункт.",
+        "sourceUrl": "https://gazetteer.linz.govt.nz/place/17764"
+      }
+    ],
+    "Tauranga → Gisborne": [
+      {
+        "id": "whakatane",
+        "name": "Whakatāne",
+        "lat": -37.958,
+        "lon": 176.985,
+        "category": "Остановка в городе",
+        "note": "Крупный сервисный город на восточном побережье",
+        "mapsQuery": "Whakatāne New Zealand",
+        "tags": [
+          "АЗС",
+          "Кафе",
+          "Продукты"
+        ],
+        "serviceSearch": true
+      },
+      {
+        "id": "opotiki",
+        "name": "Ōpōtiki",
+        "lat": -38.012218,
+        "lon": 177.280663,
+        "category": "Остановка в городе",
+        "note": "Удобное место для перерыва, заправки, кафе и покупок.",
+        "mapsQuery": "Ōpōtiki New Zealand",
+        "tags": [
+          "АЗС",
+          "Кафе",
+          "Продукты"
+        ],
+        "serviceSearch": true
+      }
+    ],
+    "Picton → Nelson": [
+      {
+        "id": "havelock",
+        "name": "Havelock",
+        "lat": -41.283,
+        "lon": 173.768,
+        "category": "Остановка в городе",
+        "note": "Удобная остановка на маршруте Queen Charlotte Drive / SH6",
+        "mapsQuery": "Havelock New Zealand",
+        "tags": [
+          "АЗС",
+          "Кафе",
+          "Продукты"
+        ],
+        "serviceSearch": true
+      },
+      {
+        "id": "pelorus",
+        "name": "Pelorus Bridge Scenic Reserve",
+        "lat": -41.284,
+        "lon": 173.577,
+        "category": "Природная остановка",
+        "note": "Река, короткие прогулки и места для отдыха",
+        "mapsQuery": "Pelorus Bridge Scenic Reserve New Zealand",
+        "tags": [
+          "Природа",
+          "Прогулка"
+        ],
+        "serviceSearch": false
+      }
+    ],
+    "Nelson → Christchurch": [
+      {
+        "id": "murchison",
+        "name": "Murchison",
+        "lat": -41.8,
+        "lon": 172.33,
+        "category": "Остановка в городе",
+        "note": "Заправки и кафе перед Buller Gorge",
+        "mapsQuery": "Murchison New Zealand",
+        "tags": [
+          "АЗС",
+          "Кафе"
+        ],
+        "serviceSearch": true
+      }
+    ],
+    "Christchurch → Queenstown": [
+      {
+        "id": "geraldine",
+        "name": "Geraldine",
+        "lat": -44.094111,
+        "lon": 171.243159,
+        "category": "Остановка в городе",
+        "note": "Удобное место для перерыва, заправки, кафе и покупок.",
+        "mapsQuery": "Geraldine New Zealand",
+        "tags": [
+          "АЗС",
+          "Кафе",
+          "Продукты"
+        ],
+        "serviceSearch": true
+      },
+      {
+        "id": "fairlie",
+        "name": "Fairlie",
+        "lat": -44.1,
+        "lon": 170.83,
+        "category": "Остановка в городе",
+        "note": "Кафе и топливо на SH8",
+        "mapsQuery": "Fairlie New Zealand",
+        "tags": [
+          "АЗС",
+          "Кафе"
+        ],
+        "serviceSearch": true
+      },
+      {
+        "id": "tekapo",
+        "name": "Lake Tekapo",
+        "lat": -44.004,
+        "lon": 170.477,
+        "category": "Сервисы и достопримечательности",
+        "note": "Кафе, заправка, озеро и Church of the Good Shepherd",
+        "mapsQuery": "Lake Tekapo New Zealand",
+        "tags": [
+          "АЗС",
+          "Кафе",
+          "Достопримечательность"
+        ],
+        "serviceSearch": true
+      },
+      {
+        "id": "pukaki",
+        "name": "Lake Pukaki viewpoint",
+        "lat": -44.16,
+        "lon": 170.14,
+        "category": "Смотровая площадка",
+        "note": "Одна из лучших обзорных точек на Aoraki / Mount Cook",
+        "mapsQuery": "Lake Pukaki viewpoint New Zealand",
+        "tags": [
+          "Смотровая"
+        ],
+        "serviceSearch": false
+      },
+      {
+        "id": "omarama",
+        "name": "Omarama",
+        "lat": -44.49,
+        "lon": 169.97,
+        "category": "Остановка в городе",
+        "note": "Заправка и кафе перед Mackenzie Basin",
+        "mapsQuery": "Omarama New Zealand",
+        "tags": [
+          "АЗС",
+          "Кафе"
+        ],
+        "serviceSearch": true
+      },
+      {
+        "id": "lindis",
+        "name": "Lindis Pass lookout",
+        "lat": -44.6,
+        "lon": 169.65,
+        "category": "Смотровая площадка",
+        "note": "Горный перевал и панорамная остановка",
+        "mapsQuery": "Lindis Pass lookout New Zealand",
+        "tags": [
+          "Смотровая"
+        ],
+        "serviceSearch": false
+      },
+      {
+        "id": "cromwell",
+        "name": "Cromwell",
+        "lat": -45.044109,
+        "lon": 169.197326,
+        "category": "Остановка в городе",
+        "note": "Удобное место для перерыва, заправки, кафе и покупок.",
+        "mapsQuery": "Cromwell New Zealand",
+        "tags": [
+          "АЗС",
+          "Кафе",
+          "Продукты"
+        ],
+        "serviceSearch": true
+      },
+      {
+        "id": "kawarau-bridge",
+        "name": "Kawarau Bridge",
+        "lat": -45.009,
+        "lon": 168.899,
+        "tags": [
+          "Исторический мост",
+          "Банджи",
+          "Ущелье"
+        ],
+        "note": "Исторический подвесной мост над Kawarau River и площадка для банджи. Адрес и условия посещения проверять у оператора.",
+        "category": "Природная остановка",
+        "serviceSearch": false,
+        "mapsQuery": "Kawarau Bridge New Zealand",
+        "source": "https://www.bungy.co.nz/queenstown/kawarau-bridge/"
+      }
+    ],
+    "Queenstown → Dunedin": [
+      {
+        "id": "roaring-meg",
+        "name": "Roaring Meg",
+        "lat": -45.001028,
+        "lon": 169.071278,
+        "tags": [
+          "Ущелье",
+          "Виды",
+          "Фото"
+        ],
+        "note": "Участок Kawarau Gorge; останавливаться только на разрешённой площадке.",
+        "category": "Природная остановка",
+        "serviceSearch": false,
+        "mapsQuery": "Roaring Meg New Zealand",
+        "source": "https://www.otagocdem.govt.nz/media/1127/qldc-community-response-plan-gibbston-valley-victoria-flat-kawarau-gorge.pdf"
+      },
+      {
+        "id": "cromwell",
+        "name": "Cromwell",
+        "lat": -45.044109,
+        "lon": 169.197326,
+        "category": "Остановка в городе",
+        "note": "Удобное место для перерыва, заправки, кафе и покупок.",
+        "mapsQuery": "Cromwell New Zealand",
+        "tags": [
+          "АЗС",
+          "Кафе",
+          "Продукты"
+        ],
+        "serviceSearch": true
+      },
+      {
+        "id": "alexandra",
+        "name": "Alexandra",
+        "lat": -45.256498,
+        "lon": 169.394146,
+        "tags": [
+          "По пути"
+        ],
+        "category": "Город",
+        "mapsQuery": "Alexandra New Zealand",
+        "note": "Вариант для остановки по пути. Маркер указывает населённый пункт.",
+        "sourceUrl": "https://gazetteer.linz.govt.nz/place/15290"
+      },
+      {
+        "id": "roxburgh",
+        "name": "Roxburgh",
+        "lat": -45.540378,
+        "lon": 169.314085,
+        "tags": [
+          "По пути"
+        ],
+        "category": "Город",
+        "mapsQuery": "Roxburgh New Zealand",
+        "note": "Вариант для остановки по пути. Маркер указывает населённый пункт.",
+        "sourceUrl": "https://gazetteer.linz.govt.nz/place/38975"
+      }
+    ],
+    "Dunedin → Christchurch": [
+      {
+        "id": "oamaru",
+        "name": "Oamaru",
+        "lat": -45.097315,
+        "lon": 170.972173,
+        "tags": [
+          "По пути"
+        ],
+        "category": "Город",
+        "mapsQuery": "Oamaru New Zealand",
+        "note": "Вариант для остановки по пути. Маркер указывает населённый пункт.",
+        "sourceUrl": "https://gazetteer.linz.govt.nz/place/32935"
+      },
+      {
+        "id": "timaru",
+        "name": "Timaru",
+        "lat": -44.398444,
+        "lon": 171.255194,
+        "tags": [
+          "По пути"
+        ],
+        "category": "Город",
+        "mapsQuery": "Timaru New Zealand",
+        "note": "Вариант для остановки по пути. Маркер указывает населённый пункт.",
+        "sourceUrl": "https://gazetteer.linz.govt.nz/place/44066"
       }
     ]
   }
