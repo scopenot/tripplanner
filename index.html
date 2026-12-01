@@ -244,6 +244,28 @@ body{background:var(--bg);color:var(--text)}
 .poi-callout-mainlink:hover{text-decoration:underline}
 .leaflet-tooltip.poi-callout-selected:after{filter:drop-shadow(0 0 1px #d0b7f4)}
 
+
+/* Roadside POI is a single DOM callout anchored to its marker (no Leaflet tooltip/popup). */
+.poi-marker-icon{background:transparent!important;border:0!important;overflow:visible!important}
+.poi-anchor{position:relative;width:1px;height:1px;overflow:visible;z-index:1}
+.poi-dot{position:absolute;left:-8px;top:-8px;width:16px;height:16px;padding:0;border:2px solid #f7f0ff;border-radius:50%;background:#9275cb;box-shadow:0 2px 9px #24143f88;cursor:pointer;transition:transform .18s,background .18s,border-color .18s,box-shadow .18s}
+.poi-anchor:hover .poi-dot,.poi-anchor.is-hover .poi-dot,.poi-anchor.is-expanded .poi-dot{transform:scale(1.24);background:#bca5ed;border-color:#fff;box-shadow:0 0 0 4px #bca5ed38,0 3px 12px #1a103a99}
+.poi-bubble{position:absolute;top:0;left:25px;z-index:2;min-width:120px;max-width:215px;width:max-content;transform:translateY(-50%) scale(.97);transform-origin:left center;opacity:0;visibility:hidden;pointer-events:none;overflow:visible;white-space:normal;background:rgba(37,27,61,.98);color:#f5f0ff;border:1px solid #a28bce;border-radius:14px;padding:7px 10px;box-shadow:0 8px 22px #1a103a88;backdrop-filter:blur(9px);transition:opacity .17s,transform .2s,background .22s,border-color .22s,box-shadow .22s,width .22s;line-height:1.3}
+.poi-anchor.left .poi-bubble{left:auto;right:25px;transform-origin:right center}
+.poi-anchor:hover .poi-bubble,.poi-anchor.is-hover .poi-bubble,.poi-anchor.is-expanded .poi-bubble{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(-50%) scale(1)}
+.poi-bubble:before{content:"";position:absolute;top:50%;left:-9px;width:10px;height:16px;transform:translateY(-50%);background:inherit;clip-path:polygon(100% 0,0 50%,100% 100%);filter:drop-shadow(0 0 1px #a28bce)}
+.poi-anchor.left .poi-bubble:before{left:auto;right:-9px;clip-path:polygon(0 0,100% 50%,0 100%)}
+.poi-bubble-inner{position:relative;z-index:1}
+.poi-bubble-inner .poi-callout-compact>b,.poi-bubble-inner .poi-callout-title{display:block;color:#fff;font-size:12px;font-weight:800;line-height:1.25}
+.poi-bubble-inner .poi-tags{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 0}
+.poi-bubble-inner .poi-tags span{background:#4a3568;border:1px solid #8066a8;color:#f0e2ff;border-radius:6px;padding:3px 6px;font-size:9px;line-height:1.2}
+.poi-anchor.is-expanded .poi-bubble{--expanded-bg:rgba(58,39,83,.99);background:var(--expanded-bg);border-color:#d0b7f4;min-width:205px;max-width:275px;width:max-content;padding:11px 14px;box-shadow:0 12px 30px #170c2cbb,0 0 0 2px #b99be633}
+.poi-anchor.is-expanded .poi-bubble:before{background:var(--expanded-bg);filter:drop-shadow(0 0 1px #d0b7f4)}
+.poi-callout-expanded p{margin:8px 0 6px;color:#e0d5ef;font-size:11px;line-height:1.4}
+.poi-callout-caption{margin-top:7px;color:#c7b2e8;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.poi-callout-mainlink{display:inline-block;margin-top:8px;color:#e1caff!important;font-size:11px;font-weight:800;text-decoration:none}
+.poi-callout-mainlink:hover{text-decoration:underline}
+
 </style>
 </head>
 <body>
@@ -750,27 +772,27 @@ const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(
 if(!expanded)return '<div class="poi-callout-compact"><b>'+esc(p.name)+'</b>'+tagHtml(p.tags)+'</div>';
 return '<div class="poi-callout-expanded"><b class="poi-callout-title">'+esc(p.name)+'</b>'+tagHtml(p.tags)+'<p>'+esc(p.note)+'</p>'+(links?'<div class="poi-callout-caption">Поиск рядом</div><div class="poi-tags">'+links+'</div>':'')+'<a class="poi-callout-mainlink" target="_blank" rel="noopener noreferrer" href="'+url+'">Фото, отзывы и место на карте ↗</a></div>';
 }
-function setRoadsideCallout(marker,p,expanded){
-const tooltip=marker.getTooltip();if(!tooltip)return;
-tooltip.setContent(roadsideCalloutHtml(p,expanded));
-marker.openTooltip();
-const el=tooltip.getElement();
-if(el){el.classList.toggle('poi-callout-selected',!!expanded);L.DomEvent.disableClickPropagation(el);L.DomEvent.disableScrollPropagation(el)}
-}
 function showRoadsidePopup(p,marker){
 pinCurrent();
 const key=roadsidePoiKey(p);
 transitMarkers.forEach(m=>{
+const anchor=m.getElement()?.querySelector('.poi-anchor');
 if(!m._roadsidePoi||roadsidePoiKey(m._roadsidePoi)===key)return;
-m.closeTooltip();m.getTooltip()?.getElement()?.classList.remove('poi-callout-selected');
-m.setRadius(7);m.setStyle({weight:2,color:'#f7f0ff',fillColor:roadsideColor(m._roadsidePoi)});
+anchor?.classList.remove('is-expanded','is-hover');
+const inner=anchor?.querySelector('.poi-bubble-inner');
+if(inner)inner.innerHTML=roadsideCalloutHtml(m._roadsidePoi,false);
+m.setZIndexOffset(0);
 });
 selectedRoadsidePoiKey=key;
 if(!marker)marker=transitMarkers.find(m=>m._roadsidePoi&&roadsidePoiKey(m._roadsidePoi)===key);
 if(!marker)return;
-marker.setRadius(11);marker.setStyle({weight:3,color:'#fff',fillColor:'#c4a6f2'});
-setRoadsideCallout(marker,p,true);
+const icon=marker.getElement(),anchor=icon?.querySelector('.poi-anchor'),inner=anchor?.querySelector('.poi-bubble-inner');
+if(!anchor||!inner)return;
+inner.innerHTML=roadsideCalloutHtml(p,true);
+anchor.classList.add('is-expanded');
+marker.setZIndexOffset(1000);
 }
+
 function renderRoadsidePois(labels){
 clearLayers(transitMarkers);const title=labels.join(' / ');
 if(labels.length===1&&labels[0]==='Wellington → Picton'){renderInfo('Паром Wellington → Picton','<p>Около 3 ч 30 мин на воде.</p><div class="status">Расписание и тариф автомобиля уточняются у перевозчика.</div>');return}
@@ -781,21 +803,17 @@ if(!roadsidePoiData){renderInfo(title,head+'<div class="status">Загрузка
 const pois=roadsidePoints(labels);
 renderInfo(title,head+'<div class="status">'+pois.length+' мест для остановки · данные из GitHub</div><div class="roadside-list">'+pois.map((p,i)=>'<button class="roadside-row" type="button" data-action="road-poi" data-index="'+i+'"><b>'+esc(p.name)+'</b>'+tagHtml(p.tags)+'</button>').join('')+'</div>');
 pois.forEach((p,i)=>{
-const color=roadsideColor(p),marker=L.circleMarker([p.lat,p.lon],{pane:'poiPane',radius:7,color:'#f7f0ff',weight:2,fillColor:color,fillOpacity:1,bubblingMouseEvents:false}).addTo(map);
-const dir=i%2?'left':'right',key=roadsidePoiKey(p);
-marker.bindTooltip(roadsideCalloutHtml(p,false),{direction:dir,offset:L.point(dir==='right'?27:-27,0),className:'poi-callout',opacity:1,interactive:true});
-marker.on('mouseover',()=>{
-clearQueuedContext();marker.setRadius(10);marker.setStyle({weight:3,fillColor:'#bca5ed',color:'#fff'});
+const key=roadsidePoiKey(p),dir=i%2?'left':'right';
+const html='<div class="poi-anchor '+dir+'"><button class="poi-dot" type="button" aria-label="'+esc(p.name)+'"></button><div class="poi-bubble"><div class="poi-bubble-inner">'+roadsideCalloutHtml(p,false)+'</div></div></div>';
+const icon=L.divIcon({className:'poi-marker-icon',html,iconSize:[1,1],iconAnchor:[0,0]});
+const marker=L.marker([p.lat,p.lon],{pane:'poiPane',icon,title:p.name,keyboard:true,riseOnHover:true,bubblingMouseEvents:false}).addTo(map);
+marker.on('mouseover',()=>{clearQueuedContext();marker.getElement()?.querySelector('.poi-anchor')?.classList.add('is-hover')});
+marker.on('mouseout',()=>{const anchor=marker.getElement()?.querySelector('.poi-anchor');if(selectedRoadsidePoiKey!==key)anchor?.classList.remove('is-hover')});
+marker.on('click',e=>{
+if(e.originalEvent?.target?.closest('a'))return;
+showRoadsidePopup(p,marker);
 });
-marker.on('mouseout',()=>{
-if(selectedRoadsidePoiKey===key){
-marker.setRadius(11);marker.setStyle({radius:11,weight:3,fillColor:'#c4a6f2',color:'#fff'});
-requestAnimationFrame(()=>{if(selectedRoadsidePoiKey===key)marker.openTooltip()});
-return;
-}
-marker.setRadius(7);marker.setStyle({weight:2,fillColor:color,color:'#f7f0ff'});
-});
-marker.on('click',()=>showRoadsidePopup(p,marker));marker._roadsidePoi=p;transitMarkers.push(marker);
+marker._roadsidePoi=p;transitMarkers.push(marker);
 });
 }
 function showRouteStops(geometry,labelOrLabels){queueContext(roadContext(Array.isArray(labelOrLabels)?labelOrLabels:[labelOrLabels]))}
