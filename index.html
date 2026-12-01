@@ -824,7 +824,7 @@ return '<div class="cloud-detail">'+
 '<p class="cloud-description">'+esc(p.description||'')+'</p>'+
 baseInfo+
 '<div class="cloud-facts"><span>'+formatCoord(p.lat,true)+' · '+formatCoord(p.lon,false)+'</span>'+(distance!==null?'<span>От '+esc(base.name)+' · '+fmt(distance)+' км по прямой</span>':'')+'</div>'+
-'<div class="cloud-route-status"></div>'+
+'<div class="cloud-route-status">'+(kind==='roadside'?routeData.filter(r=>(currentContext?.labels||[]).includes(r.label)).map(r=>'<div>'+esc(r.label)+' · '+fmt(r.km)+' км · '+formatDuration(r.durationMin)+'</div>').join(''):'')+'</div>'+
 (p.conditions?'<div class="selected-poi-conditions"><b>Условия посещения</b><span>'+esc(p.conditions)+'</span></div>':'')+
 (links?'<div class="cloud-section"><b>Инфраструктура поблизости</b><div class="cloud-service-links">'+links+'</div></div>':'')+cityPlaces+
 '<div class="cloud-footer"><a href="'+maps+'" target="_blank" rel="noopener noreferrer">Открыть в Google Maps ↗</a></div><div class="cloud-photo-credit" hidden><a class="cloud-photo-source" target="_blank" rel="noopener noreferrer">Источник фото ↗</a><a class="cloud-photo-license" hidden target="_blank" rel="noopener noreferrer"></a></div>'+
@@ -858,6 +858,7 @@ display(p.photo,()=>display({...p.photo,src:p.photo.alternate},searchFallback));
 
 function cloudPlacement(x,y,w,h,width,height){
 const gap=34,margin=14,clamp=(n,a,b)=>Math.max(a,Math.min(Math.max(a,b),n));
+x=clamp(x,0,w);y=clamp(y,0,h);
 const right=w-x-gap-margin,left=x-gap-margin;
 if(Math.max(right,left)>=Math.min(290,width)||w>=760){
 const side=right>=left?'right':'left',room=Math.max(right,left);
