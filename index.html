@@ -266,6 +266,9 @@ body{background:var(--bg);color:var(--text)}
 .poi-callout-mainlink{display:inline-block;margin-top:8px;color:#e1caff!important;font-size:11px;font-weight:800;text-decoration:none}
 .poi-callout-mainlink:hover{text-decoration:underline}
 
+
+.poi-bubble-inner .poi-callout-compact>b{display:block;color:#fff;font-size:12px;font-weight:800;line-height:1.25}
+.poi-bubble-inner .poi-callout-compact small{display:block;color:#cbb9ee;font-size:10px;font-weight:600;line-height:1.3;margin-top:3px;white-space:normal}
 </style>
 </head>
 <body>
@@ -538,30 +541,51 @@ if(currentContext?.kind==='city'){const b=BASES.find(x=>x.id===currentContext.id
 if(!routesStarted){routesStarted=true;routeMain()}
 }
 function stylePoi(marker,active){
-marker.setRadius(active?11:7);
-marker.setStyle({weight:active?3:2,color:active?'#fff':'#f7f0ff',fillColor:active?'#b29aef':'#7452b7',fillOpacity:1});
+const anchor=marker.getElement()?.querySelector('.poi-anchor');
+if(!anchor)return;
+anchor.classList.toggle('is-hover',active&&selectedPoi!==marker._poiData);
+anchor.classList.toggle('is-expanded',selectedPoi===marker._poiData);
+}
+function cityPoiCalloutHtml(p,expanded=false){
+const title=esc(p[0]),description=esc(p[3]);
+const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p[0]+' New Zealand');
+if(!expanded)return '<div class="poi-callout-compact"><b>'+title+'</b><small>'+description+'</small></div>';
+return '<div class="poi-callout-expanded"><b class="poi-callout-title">'+title+'</b><p>'+description+'</p><a class="poi-callout-mainlink" target="_blank" rel="noopener noreferrer" href="'+url+'">Фото, отзывы и место на карте ↗</a></div>';
 }
 function renderPoi(){
 clearLayers(poiMarkers);if(!$('poiLayer').checked||currentContext?.kind!=='city')return;
 const b=BASES.find(x=>x.id===currentContext.id);if(!b)return;
 b.poi.forEach((p,i)=>{
-const m=L.circleMarker([p[1],p[2]],{pane:'poiPane',radius:7,weight:2,color:'#f7f0ff',fillColor:'#7452b7',fillOpacity:1,bubblingMouseEvents:false}).addTo(map);
 const direction=i%2?'left':'right';
-m.bindTooltip('<span>'+esc(p[0])+'</span><small>'+esc(p[3])+'</small>',{direction,offset:L.point(direction==='right'?13:-13,-7),className:'poi-callout'});
-m._poiData=p;stylePoi(m,selectedPoi===p);
-m.on('mouseover',()=>{clearQueuedContext();stylePoi(m,true);hoverPoi(b,p)});
-m.on('mouseout',()=>stylePoi(m,selectedPoi===p));
-m.on('click',()=>showPoi(b,p));poiMarkers.push(m);
+const html='<div class="poi-anchor '+direction+'"><button class="poi-dot" type="button" aria-label="'+esc(p[0])+'"></button><div class="poi-bubble"><div class="poi-bubble-inner">'+cityPoiCalloutHtml(p,false)+'</div></div></div>';
+const icon=L.divIcon({className:'poi-marker-icon',html,iconSize:[1,1],iconAnchor:[0,0]});
+const marker=L.marker([p[1],p[2]],{pane:'poiPane',icon,title:p[0],keyboard:true,riseOnHover:true,bubblingMouseEvents:false}).addTo(map);
+marker._poiData=p;stylePoi(marker,selectedPoi===p);
+marker.on('mouseover',()=>{clearQueuedContext();stylePoi(marker,true);hoverPoi(b,p)});
+marker.on('mouseout',()=>stylePoi(marker,selectedPoi===p));
+marker.on('click',e=>{
+if(e.originalEvent?.target?.closest('a'))return;
+showPoi(b,p,marker);
+});
+poiMarkers.push(marker);
 });
 }
 function renderEventLayer(){clearLayers(eventMarkers);refreshCityLabels()}
-function showPoi(b,p){
+function showPoi(b,p,marker){
 selectBase(b.id,false);
-selectedPoi=p;poiMarkers.forEach(m=>stylePoi(m,m._poiData===p));
+selectedPoi=p;
+poiMarkers.forEach(m=>{
+const anchor=m.getElement()?.querySelector('.poi-anchor');
+const inner=anchor?.querySelector('.poi-bubble-inner');
+const selected=m._poiData===p;
+if(selected&&inner)inner.innerHTML=cityPoiCalloutHtml(p,true);
+if(!selected&&inner)inner.innerHTML=cityPoiCalloutHtml(m._poiData,false);
+stylePoi(m,selected);
+});
 hoverPoi(b,p);
 map.flyTo([p[1],p[2]],Math.max(map.getZoom(),8));
-L.popup({autoPan:true}).setLatLng([p[1],p[2]]).setContent('<div class="popup"><h3>'+esc(p[0])+'</h3><p>'+esc(p[3])+'</p><p><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p[0]+' New Zealand')+'">Фото, отзывы и место на карте ↗</a></p></div>').openOn(map);
 }
+
 function clearBranch(){branchToken++;branchKey='';clearLayers(branchLayers)}
 function hoverPoi(b,p){
 if(currentContext?.kind!=='city'||currentContext.id!==b.id)return;
