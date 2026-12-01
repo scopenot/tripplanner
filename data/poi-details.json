@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01.2",
+  "version": "2026-12-01.3",
   "description": "Compact object-specific trip-card metadata. Descriptions and activity tags are planning notes, not live conditions or guaranteed activities. Photo queries target the named place; Google Maps links are generated from each object's map query.",
   "local": {
     "auckland|Viaduct Harbour": {
@@ -1000,6 +1000,78 @@
       ],
       "photoQuery": "Wānaka New Zealand",
       "mapsQuery": "Wānaka New Zealand"
+    },
+    "wanaka|Roys Bay · Lakefront": {
+      "name": "Roys Bay · Lakefront",
+      "description": "Прогулка вдоль берега от городских причалов к пляжу.",
+      "tags": [
+        "Набережная",
+        "Прогулка"
+      ],
+      "region": "Wānaka",
+      "mapsQuery": "Wanaka lakefront Ardmore Street",
+      "photoQuery": "Wanaka lakefront Ardmore Street New Zealand",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_Lake_Wanaka_From_Roys_Bay_(4675185948).jpg"
+    },
+    "wanaka|That Wānaka Tree": {
+      "name": "That Wānaka Tree",
+      "description": "Место на берегу, откуда видно одинокую иву в воде. Маркер указывает точку съёмки.",
+      "tags": [
+        "Фотография",
+        "Озеро"
+      ],
+      "region": "Wānaka",
+      "mapsQuery": "That Wanaka Tree viewpoint",
+      "photoQuery": "That Wanaka Tree viewpoint New Zealand",
+      "source": "https://commons.wikimedia.org/wiki/File:Lonely_tree_of_Wanaka.jpg"
+    },
+    "wanaka|Mount Iron": {
+      "name": "Mount Iron",
+      "description": "От парковки у шоссе начинается подъём к панораме озера и города.",
+      "tags": [
+        "Пешая тропа",
+        "Панорама"
+      ],
+      "region": "Wānaka",
+      "mapsQuery": "Mount Iron Track car park",
+      "photoQuery": "Mount Iron Track car park New Zealand",
+      "source": "https://park4night.com/en/place/651056"
+    },
+    "wanaka|Glendhu Bay": {
+      "name": "Glendhu Bay",
+      "description": "Посёлок в бухте на прибрежной дороге к западу от Wānaka.",
+      "tags": [
+        "Озеро",
+        "Поездка"
+      ],
+      "region": "Wānaka",
+      "mapsQuery": "Glendhu Bay Wanaka",
+      "photoQuery": "Glendhu Bay Wanaka New Zealand",
+      "source": "https://gazetteer.linz.govt.nz/place/1706"
+    },
+    "wanaka|Lake Hāwea": {
+      "name": "Lake Hāwea",
+      "description": "Посёлок на южном берегу озера. Остановитесь здесь для прогулки у воды.",
+      "tags": [
+        "Озеро",
+        "Поездка"
+      ],
+      "region": "Wānaka",
+      "mapsQuery": "Lake Hawea township lakefront",
+      "photoQuery": "Lake Hawea township lakefront New Zealand",
+      "source": "https://gazetteer.linz.govt.nz/place/2672"
+    },
+    "wanaka|Cardrona": {
+      "name": "Cardrona",
+      "description": "Исторический посёлок на дороге через долину Cardrona. Для обеда проверьте часы кухни.",
+      "tags": [
+        "История",
+        "Поездка"
+      ],
+      "region": "Wānaka",
+      "mapsQuery": "Cardrona village Otago",
+      "photoQuery": "Cardrona village Otago New Zealand",
+      "source": "https://gazetteer.linz.govt.nz/place/18002"
     }
   },
   "roadside": {
@@ -1832,6 +1904,24 @@
       },
       "serviceSearch": false,
       "source": "https://mapcarta.com/16733168"
+    },
+    "luggate": {
+      "name": "Luggate",
+      "region": "Wānaka → Cromwell",
+      "description": "Посёлок на SH6 сразу после Wānaka. Удобен для короткой остановки.",
+      "tags": [
+        "По пути"
+      ],
+      "mapsQuery": "Luggate Otago New Zealand"
+    },
+    "queensberry": {
+      "name": "Queensberry",
+      "region": "Wānaka → Cromwell",
+      "description": "Сельская местность на SH6 между Luggate и Cromwell.",
+      "tags": [
+        "По пути"
+      ],
+      "mapsQuery": "Queensberry Otago New Zealand"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01.2",
+  "version": "2026-12-01.3",
   "source": "Settlement centroids from 2013 Statistics New Zealand urban-area polygons; curated planning stops. Coordinates are approximate. Service tags indicate search categories for the area, not verified individual businesses.; V2 adds sourced locality anchors and planning stops, plus Richmond route aliases. Original V1 leg records preserved.",
   "attribution": "Statistics New Zealand; nzherald/nz_urban_areas_geojson (CC BY 3.0 NZ). Verify businesses, opening hours, ratings and road access before travel.",
   "towns": {
@@ -1008,6 +1008,93 @@
           "Продукты"
         ],
         "serviceSearch": true
+      }
+    ],
+    "Franz Josef → Wānaka": [
+      {
+        "id": "fox",
+        "name": "Fox Glacier village",
+        "lat": -43.464,
+        "lon": 170.018,
+        "category": "Остановка в городе",
+        "note": "Кафе, заправка и доступ к Lake Matheson",
+        "mapsQuery": "Fox Glacier village New Zealand",
+        "tags": [
+          "АЗС",
+          "Кафе",
+          "Природа"
+        ],
+        "serviceSearch": true
+      },
+      {
+        "id": "knights",
+        "name": "Knights Point lookout",
+        "lat": -43.875,
+        "lon": 169.05,
+        "category": "Смотровая площадка",
+        "note": "Прибрежная смотровая на SH6",
+        "mapsQuery": "Knights Point lookout New Zealand",
+        "tags": [
+          "Смотровая"
+        ],
+        "serviceSearch": false
+      },
+      {
+        "id": "haast",
+        "name": "Haast",
+        "lat": -43.88,
+        "lon": 169.05,
+        "category": "Остановка в городе",
+        "note": "Последние основные сервисы перед Haast Pass",
+        "mapsQuery": "Haast New Zealand",
+        "tags": [
+          "АЗС",
+          "Кафе",
+          "Продукты"
+        ],
+        "serviceSearch": true
+      },
+      {
+        "id": "bluepools",
+        "name": "Blue Pools Track",
+        "lat": -44.125,
+        "lon": 169.31,
+        "category": "Природная остановка",
+        "note": "Короткий пеший маршрут к бирюзовой воде; проверить доступность тропы",
+        "mapsQuery": "Blue Pools Track New Zealand",
+        "tags": [
+          "Природа",
+          "Прогулка"
+        ],
+        "serviceSearch": false
+      }
+    ],
+    "Wānaka → Cromwell": [
+      {
+        "id": "luggate",
+        "name": "Luggate",
+        "lat": -44.747241,
+        "lon": 169.271877,
+        "category": "Посёлок",
+        "note": "Посёлок на SH6 сразу после Wānaka. Удобен для короткой остановки.",
+        "mapsQuery": "Luggate Otago New Zealand",
+        "tags": [
+          "По пути"
+        ],
+        "sourceUrl": "https://gazetteer.linz.govt.nz/place/26983"
+      },
+      {
+        "id": "queensberry",
+        "name": "Queensberry",
+        "lat": -44.845049,
+        "lon": 169.327874,
+        "category": "Посёлок",
+        "note": "Сельская местность на SH6 между Luggate и Cromwell.",
+        "mapsQuery": "Queensberry Otago New Zealand",
+        "tags": [
+          "По пути"
+        ],
+        "sourceUrl": "https://gazetteer.linz.govt.nz/place/4902"
       }
     ]
   }

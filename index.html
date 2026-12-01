@@ -497,14 +497,15 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 .main:is(.sheet-open,.sheet-dragging) .sheet-body{display:block;min-height:0;overflow:auto;overscroll-behavior:contain}
 .sheet-body .scroll{overflow:visible;max-height:none}
 }
+.city-guide section{margin:10px 0}.city-guide h4{margin:0 0 3px;color:var(--text);font-size:12px}.city-guide p{margin:0 0 3px;font-size:12px;color:#d4cbdf}.city-guide a{color:#d8c5ff;font-size:11px}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand">FIELDNOTE <span>／ NZ 2027</span></div><div class="sub">Aotearoa · road trip planner</div><div class="layerrow" role="group" aria-label="Слои карты"><label title="Достопримечательности"><input type="checkbox" id="poiLayer" checked> Места</label><label><input type="checkbox" id="infraLayer"> Инфраструктура <small id="infraStatus" role="status"></small></label><label title="События в дни проживания"><input type="checkbox" id="eventLayer" checked> События</label></div><div class="topright"><label class="sub" for="plan">Маршрут</label><select class="select" id="plan"><option value="v2" selected>V2 · Queenstown</option><option value="v1">V1 · Два острова</option></select></div></header>
+<header class="top"><div class="brand">FIELDNOTE <span>／ NZ 2027</span></div><div class="sub">Aotearoa · road trip planner</div><div class="layerrow" role="group" aria-label="Слои карты"><label title="Достопримечательности"><input type="checkbox" id="poiLayer" checked> Места</label><label><input type="checkbox" id="infraLayer"> Инфраструктура <small id="infraStatus" role="status"></small></label><label title="События в дни проживания"><input type="checkbox" id="eventLayer" checked> События</label></div><div class="topright"><label class="sub" for="plan">Маршрут</label><select class="select" id="plan"><option value="v2" selected>V2 · Wānaka и Queenstown</option><option value="v1">V1 · Два острова</option></select></div></header>
 <main class="main">
-<aside class="sidebar"><button class="sheet-handle" id="sheetHandle" type="button" aria-controls="sheetBody" aria-expanded="false" aria-label="Развернуть маршрут">Маршрут</button><div class="sheet-body" id="sheetBody"><div class="sidehead"><div class="eyebrow">Путешествие · 2 взрослых</div><h1 id="planTitle">V2 · Queenstown</h1><p id="planDates">13 февраля — 25 марта 2027 · 40 ночей</p></div>
-<div class="summary"><div class="metric"><b id="nightsTotal">40</b><small>ночей</small></div><div class="metric"><b id="daysTotal">41</b><small>дней</small></div><div class="metric"><b id="basesTotal">13</b><small>баз</small></div></div>
+<aside class="sidebar"><button class="sheet-handle" id="sheetHandle" type="button" aria-controls="sheetBody" aria-expanded="false" aria-label="Развернуть маршрут">Маршрут</button><div class="sheet-body" id="sheetBody"><div class="sidehead"><div class="eyebrow">Путешествие · 2 взрослых</div><h1 id="planTitle">V2 · Wānaka и Queenstown</h1><p id="planDates">13 февраля — 25 марта 2027 · 40 ночей</p></div>
+<div class="summary"><div class="metric"><b id="nightsTotal">40</b><small>ночей</small></div><div class="metric"><b id="daysTotal">41</b><small>дней</small></div><div class="metric"><b id="basesTotal">14</b><small>баз</small></div></div>
 <div class="route-summary"><div class="route-summary-head"><b>TRIP OVERVIEW</b><span class="sub">NZ · 2027</span></div><div class="route-summary-grid"><div class="route-summary-item"><small>ДОРОГА · С ЗАПАСОМ</small><strong><span id="kmTotal">—</span> км</strong><small id="driveTotal">—</small></div><div class="route-summary-item"><small>ПРОЖИВАНИЕ · ОЦЕНКА</small><strong id="housingTotal">—</strong><small>NZD · за весь маршрут</small></div></div><div class="route-summary-foot"><span>Авто Apex · NZ$3,968</span><span id="fuelSummary">Топливо · —</span></div><div class="route-status"><span id="mapStatus" role="status">Загрузка маршрута…</span><button id="clearMapSelection" class="map-clear hide" type="button" title="Сбросить выбор (Esc)">Сбросить выбор ×</button></div></div>
 <div class="tabs"><button class="tab active" data-tab="route">Маршрут</button><button class="tab" data-tab="detail">Место</button><button class="tab" data-tab="events">События</button><button class="tab" data-tab="budget">Бюджет</button></div>
 <div class="scroll" id="routeTab"></div><div class="scroll hide" id="detailTab"></div><div class="scroll hide" id="eventsTab"></div><div class="scroll hide" id="budgetTab"></div>
@@ -515,6 +516,7 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data/v2-guide.js?v=2026-12-01.3"></script>
 <script>
 const BASES_V1=[
 {id:'auckland',name:'Auckland',lat:-36.8509,lon:174.7645,n:4,budget:[150,200],desc:'Городская база перед началом автопутешествия. Хорошее место, чтобы адаптироваться, посмотреть жилые районы и инфраструктуру крупнейшего города страны.',areas:'Mount Eden, Grey Lynn, Ponsonby, North Shore',poi:[['Viaduct Harbour',-36.8427,174.7633,'Набережная, рестораны и прогулки'],['Wynyard Quarter',-36.8402,174.7547,'Современный waterfront и кафе'],['Devonport',-36.8305,174.7975,'Паромный пригород с видом на город'],['Mount Eden',-36.8770,174.7640,'Вулканический конус и панорама'],['Mission Bay',-36.8487,174.8300,'Пляжная набережная'],['Piha Beach',-36.9530,174.4700,'Дикий пляж западного побережья']]},
@@ -553,25 +555,34 @@ const QUEENSTOWN_BASE={id:'queenstown',name:'Queenstown',lat:-45.0312,lon:168.66
 ['Glenorchy',-44.8510,168.3850,'Живописная дорога вдоль озера'],
 ['Kawarau Bridge',-45.009,168.899,'Исторический мост и банджи']
 ]};
+const WANAKA_BASE={id:'wanaka',name:'Wānaka',lat:-44.701203,lon:169.130142,budget:[230,350],poi:[
+  ["Roys Bay · Lakefront",-44.694406,169.135122,"Прогулка вдоль берега от городских причалов к пляжу."],
+  ["That Wānaka Tree",-44.697701,169.115467,"Место на берегу, откуда видно одинокую иву в воде. Маркер указывает точку съёмки."],
+  ["Mount Iron",-44.6937,169.1557,"От парковки у шоссе начинается подъём к панораме озера и города."],
+  ["Glendhu Bay",-44.67373,169.01617,"Посёлок в бухте на прибрежной дороге к западу от Wānaka."],
+  ["Lake Hāwea",-44.610822,169.264092,"Посёлок на южном берегу озера. Остановитесь здесь для прогулки у воды."],
+  ["Cardrona",-44.880471,169.004084,"Исторический посёлок на дороге через долину Cardrona. Для обеда проверьте часы кухни."]
+]};
 const BASES_V2=JSON.parse(JSON.stringify(BASES_V1));
-const v2Richmond=BASES_V2.find(b=>b.id==='nelson');
-v2Richmond.name='Richmond';v2Richmond.desc='База в Richmond для знакомства с жилыми районами, Nelson и побережьем. Удобный выезд к Abel Tasman, Kaiteriteri и Rabbit Island.';
-const v2Cromwell=BASES_V2.find(b=>b.id==='cromwell');
-v2Cromwell.desc='База в Central Otago: Wānaka, Highlands Motorsport Park, Lake Dunstan, Bannockburn и Clyde. Queenstown, Arrowtown и Glenorchy выделены в следующую базу.';
-v2Cromwell.poi=v2Cromwell.poi.filter(p=>!['Queenstown','Arrowtown','Glenorchy'].includes(p[0])).map(p=>p[0]==='Wanaka'?['Wānaka',...p.slice(1)]:p);
-v2Cromwell.poi.push(['Highlands Motorsport Park',-45.056944,169.167778,'Автодром, музей автоспорта и картинг']);
-BASES_V2.splice(BASES_V2.findIndex(b=>b.id==='cromwell')+1,0,QUEENSTOWN_BASE);
-BASES_V2.find(b=>b.id==='christchurch').desc='Финальная база и оценка города для возможной жизни. По исходному плану пять ночей с машиной, возврат 24 марта в 10:00, последняя ночь уже без автомобиля.';
-const V2_NIGHTS=[4,4,3,2,2,4,2,2,3,4,2,2,6];
-BASES_V2.forEach((b,i)=>b.n=V2_NIGHTS[i]);
-const PLANS={v1:{title:'V1 · Два острова',bases:BASES_V1},v2:{title:'V2 · Queenstown',bases:BASES_V2}};
+BASES_V2.find(b=>b.id==='nelson').name='Richmond';
+const cromwellIndex=BASES_V2.findIndex(b=>b.id==='cromwell');
+const cromwell=BASES_V2[cromwellIndex];
+cromwell.poi=cromwell.poi.filter(p=>!['Wanaka','Queenstown','Glenorchy'].includes(p[0]));
+cromwell.poi.push(['Highlands Motorsport Park',-45.056944,169.167778,'Автодром, музей автоспорта и картинг']);
+BASES_V2.splice(cromwellIndex,0,WANAKA_BASE);
+BASES_V2.splice(cromwellIndex+2,0,QUEENSTOWN_BASE);
+for(const base of BASES_V2)Object.assign(base,V2_GUIDE[base.id]);
+const christchurchV2=BASES_V2.find(b=>b.id==='christchurch');
+christchurchV2.poi=christchurchV2.poi.filter(p=>['Christchurch CBD','Port Hills','Lyttelton','Sumner'].includes(p[0]));
+const PLANS={v1:{title:'V1 · Два острова',bases:BASES_V1},v2:{title:'V2 · Wānaka и Queenstown',bases:BASES_V2}};
 const DEFAULT_PLAN='v2';
 let BASES=PLANS[DEFAULT_PLAN].bases;
 let currentPlan=DEFAULT_PLAN, activeId='auckland', selectedPoi=null, routeLayers=[], routeLabelRecords=[], branchLayers=[], poiMarkers=[], infraMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], roadsidePoiData=null, roadsidePoiPromise=null, infraLoaded=false, hoverToken=0, baseHoverTimer=null, roadHoverTimer=null, activeRoadLabel=null, activeBaseHoverId=null, routeVersion=0, routeRoutesReady=false;
 let lockedContext=null,currentContext=null,queuedContext=null,contextTimer=null,roadVisuals=[],routesStarted=false,branchToken=0,branchKey='',routeLabelSerial=0,selectedRoadsidePoiKey=null,poiDetailsData=null,poiDetailsPromise=null,selectedPoiCardToken=0,expandedCityId=null,expandedCloud=null,overviewPoiMarkers=[],cloudLayoutFrame=0,cloudOverlay=null,cloudConnector=null,lastRoadClickKey='',directionPaths=[],directionFallbacks=[],directionMarkers=[],directionFrame=0,cityBoundaryData=null,cityBoundaryPromise=null,queenstownBoundaryPromise=null,queenstownOfficial=null,infraRequestVersion=0,tripDriveKm=0;
 const photoCache=new Map(),objectPhotoCache=new Map(),branchCache=new Map(),cityImageCache=new Map(),routeGeometryCache=new Map();
-const CITY_WIKI={auckland:'Auckland',rotorua:'Rotorua',gisborne:'Gisborne, New Zealand',napier:'Napier, New Zealand',wellington:'Wellington',nelson:'Richmond, Tasman',hokitika:'Hokitika',franz:'Franz Josef, New Zealand',cromwell:'Cromwell, New Zealand',teanau:'Te Anau',twizel:'Twizel',christchurch:'Christchurch',queenstown:'Queenstown, New Zealand'};
+const CITY_WIKI={wanaka:'Wānaka',auckland:'Auckland',rotorua:'Rotorua',gisborne:'Gisborne, New Zealand',napier:'Napier, New Zealand',wellington:'Wellington',nelson:'Richmond, Tasman',hokitika:'Hokitika',franz:'Franz Josef, New Zealand',cromwell:'Cromwell, New Zealand',teanau:'Te Anau',twizel:'Twizel',christchurch:'Christchurch',queenstown:'Queenstown, New Zealand'};
 const CITY_PHOTOS={
+  wanaka:{title:'Lonely tree of Wanaka',author:'Tom Hall',license:'CC BY 2.0',licenseUrl:'https://creativecommons.org/licenses/by/2.0/',url:'https://commons.wikimedia.org/wiki/File:Lonely_tree_of_Wanaka.jpg',src:'data/wanaka-lakefront.jpg',alternate:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Lonely_tree_of_Wanaka.jpg/960px-Lonely_tree_of_Wanaka.jpg'},
   queenstown:{"title":"Queenstown from Bob's Peak","author":"Lawrence Murray","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/","url":"https://commons.wikimedia.org/wiki/File:Queenstown_from_Bob%27s_Peak.jpg","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Queenstown_from_Bob%27s_Peak.jpg/960px-Queenstown_from_Bob%27s_Peak.jpg","alternate":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Queenstown_from_Bob%27s_Peak.jpg/960px-Queenstown_from_Bob%27s_Peak.jpg"},
   "auckland": {
     "title": "Auckland skyline from Viaduct Harbour.jpg",
@@ -682,7 +693,7 @@ const CITY_PHOTOS={
     "alternate": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Christchurch_viewed_from_the_Port_Hills%2C_2025.jpg/960px-Christchurch_viewed_from_the_Port_Hills%2C_2025.jpg"
   }
 };
-const CACHE_DAY=86400000, DATA_VERSION='2026-12-01.2', ROAD_DATA_VERSION='2026-12-01.2', POI_DETAILS_VERSION='2026-12-01.2';
+const CACHE_DAY=86400000, DATA_VERSION='2026-12-01.3', ROAD_DATA_VERSION='2026-12-01.3', POI_DETAILS_VERSION='2026-12-01.3';
 function cacheRead(key,maxAge){try{const item=JSON.parse(localStorage.getItem(key)||'null');if(!item||!item.savedAt||Date.now()-item.savedAt>maxAge){localStorage.removeItem(key);return null}return item.value??null}catch(e){return null}}
 function cacheWrite(key,value){try{localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),value}));return true}catch(e){console.warn('Local cache unavailable',e);return false}}
 function hashText(value){let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
@@ -727,7 +738,7 @@ const DRIVE_ESTIMATES={
 'Auckland → Rotorua':[226,171],'Rotorua → Gisborne':[275,238],'Gisborne → Napier':[216,174],'Napier → Wellington':[317,252],
 'Picton → Richmond / Nelson':[120,130],'Richmond / Nelson → Hokitika':[311,254],'Picton → Richmond':[120,130],'Richmond → Hokitika':[311,254],
 'Hokitika → Franz Josef':[134,104],'Franz Josef → Cromwell':[329,260],'Cromwell → Te Anau':[219,171],
-'Cromwell → Queenstown':[60,50],'Queenstown → Te Anau':[170,135],
+'Franz Josef → Wānaka':[286,227],'Wānaka → Cromwell':[54,45],'Cromwell → Queenstown':[60,50],'Queenstown → Te Anau':[170,135],
 'Te Anau → Twizel':[358,278],'Twizel → Christchurch':[283,228]
 };
 function roadLegMetrics(label){
@@ -894,7 +905,7 @@ const EVENT_INFO={
 'The Ocean Race Auckland':{start:'2027-02-20',end:'2027-03-14',bases:['auckland'],source:'https://www.theoceanrace.com/en/round-the-world/2027/cities/auckland',note:'Плановые даты стоянки флота; прибытие зависит от погоды.'},
 'Te Matatini Hopuhopu':{start:'2027-02-23',end:'2027-02-27',bases:['rotorua'],source:'https://www.tematatini.co.nz/news/2027-te-matatini-festival-tickets-on-sale/',note:'Фестиваль в Hopuhopu, Waikato. Исключён из плана; специально не ехать.'},
 'Crankworx Rotorua':{start:'2027-03-10',end:'2027-03-14',bases:['rotorua'],source:'https://www.crankworx.com/news/2027-crankworx-dates-announced/',note:'MTB-фестиваль в Rotorua.'},
-'Wānaka A&P Show':{start:'2027-03-12',end:'2027-03-13',bases:['cromwell','queenstown'],source:'https://www.wanakashow.co.nz/',note:'Сельскохозяйственное и семейное шоу. При совпадении с базой в Central Otago можно запланировать выезд в Wānaka.'},
+'Wānaka A&P Show':{start:'2027-03-12',end:'2027-03-13',bases:['wanaka','cromwell','queenstown'],source:'https://www.wanakashow.co.nz/',note:'Сельскохозяйственное и семейное шоу. При совпадении с базой в Central Otago можно запланировать выезд в Wānaka.'},
 'Hokitika Wildfoods Festival':{start:'2027-03-13',end:'2027-03-13',bases:['hokitika'],source:'https://wildfoods.co.nz/tickets/',note:'Гастрономический фестиваль, Cass Square.'},
 'Easter':{start:'2027-03-26',end:'2027-03-29',bases:[],source:'https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates',note:'Пасхальные выходные; возможны изменения режима работы и цен.'},
 'Remarkables Market':{recurring:true,start:'2026-10-03',end:'2027-04-10',bases:['queenstown'],source:'https://remarkablesmarket.com/',note:'Субботний рынок во Frankton, 9:00–14:00.'}
@@ -942,7 +953,7 @@ return '<span class="base-order">'+num+'</span>'+esc(base.name)+' <span class="s
 const CITY_CALLOUT_OFFSETS={
 auckland:[-155,-50],rotorua:[-135,25],gisborne:[-135,-50],napier:[135,75],
 wellington:[-135,-25],nelson:[-135,25],hokitika:[-135,25],franz:[135,-75],
-cromwell:[135,-75],queenstown:[-150,-24],teanau:[135,50],twizel:[-135,50],christchurch:[135,50]
+wanaka:[-150,-85],cromwell:[135,-75],queenstown:[-150,-24],teanau:[135,50],twizel:[-135,50],christchurch:[135,50]
 };
 function cityCalloutOffset(base){const v=CITY_CALLOUT_OFFSETS[base.id]||[110,-30];return L.point(v[0],v[1])}
 function clampNumber(n,a,b){return Math.max(a,Math.min(Math.max(a,b),n))}
@@ -1205,13 +1216,22 @@ return matches.find(x=>normalPhotoName(x.title).startsWith(name))||matches[0]||n
 objectPhotoCache.set(key,request);return request;
 }
 function baseDatesText(base){const d=dates().find(x=>x.id===base.id);return fmtDate(d.a)+' — '+fmtDate(d.z)+' · '+d.n+' ноч.'}
+function guideHtml(base){
+if(!base.practical)return '';
+const directions='https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+encodeURIComponent(base.name+' New Zealand')+'&destination='+encodeURIComponent(base.destination+' New Zealand');
+const places=(base.places||[]).map(name=>'<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(name+' New Zealand')+'">'+esc(name)+' ↗</a>').join(' ');
+const services='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('supermarket near '+base.name+' New Zealand');
+const doc=base.id==='franz'?'https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/westland-tai-poutini-national-park/franz-josef-glacier/':base.id==='teanau'?'https://www.doc.govt.nz/milfordroad':'';
+return '<div class="city-guide">'+(places?'<section><h4>Места в Google Maps</h4><div class="cloud-service-links">'+places+'</div></section>':'')+'<section><h4>Поездки из города</h4><p>'+esc(base.trips)+'</p><a target="_blank" rel="noopener noreferrer" href="'+esc(directions)+'">Дорога до '+esc(base.destination)+' ↗</a></section>'+
+'<section><h4>Практическая информация</h4><p>'+esc(base.practical)+'</p><a target="_blank" rel="noopener noreferrer" href="'+esc(services)+'">Магазины на карте ↗</a>'+(doc?' · <a target="_blank" rel="noopener noreferrer" href="'+doc+'">Тропы и ограничения DOC ↗</a>':'')+'</section></div>';
+}
 function baseDetail(base){
 const idx=BASES.findIndex(x=>x.id===base.id);
 return {name:base.name,description:base.desc,tags:['База проживания',idx<5?'Северный остров':'Южный остров',...(base.id==='queenstown'&&cityRecords().find(r=>r.id===base.id)?.approximate?['Контур приблизительный']:[])],lat:base.lat,lon:base.lon,region:base.name,photo:CITY_PHOTOS[base.id],wikiTitle:CITY_WIKI[base.id],photoQuery:(CITY_WIKI[base.id]||base.name)+' New Zealand',mapsQuery:(base.id==='nelson'?'Richmond Nelson':base.name)+' New Zealand',serviceSearch:true,base};
 }
 function cloudDetailHtml(p,kind,base){
 const maps=poiMapsUrl(p),tags=p.tags||[],distance=base&&kind==='local'?poiDistance(base,[p.name,p.lat,p.lon]):null;
-const baseInfo=kind==='base'?'<div class="cloud-base-facts"><div><small>Даты</small><b data-base-dates>'+esc(baseDatesText(base))+'</b></div><div><small>Жильё / ночь</small><b>'+money(base.budget[0])+'–'+fmt(base.budget[1])+'</b></div></div><div class="cloud-section"><b>Районы для проживания</b><p>'+esc(base.areas)+'</p></div>':'';
+const baseInfo=kind==='base'?'<div class="cloud-base-facts"><div><small>Даты</small><b data-base-dates>'+esc(baseDatesText(base))+'</b></div><div><small>Жильё / ночь</small><b>'+money(base.budget[0])+'–'+fmt(base.budget[1])+'</b></div></div><div class="cloud-section"><b>Районы для проживания</b><p>'+esc(base.areas)+'</p></div>'+(base.practical?'<div class="cloud-section"><b>Жильё за остановку</b><p>'+money(base.budget[0]*base.n)+'–'+fmt(base.budget[1]*base.n)+'</p></div>':''):'';
 const cityPlaces=kind==='base'?'<div class="cloud-section"><b>Что посмотреть рядом</b><div class="cloud-city-places">'+base.poi.map((q,i)=>'<button type="button" data-cloud-poi="'+i+'" data-cloud-control>'+esc(q[0])+'</button>').join('')+'</div></div>':'';
 const queries={'АЗС':'gas station','Кафе':'cafe','Продукты':'supermarket','Магазины':'shops','Пекарня':'bakery','Винодельни':'wineries','Аптеки':'pharmacy','Прачечные':'laundromat','Медицина':'medical centre'};
 const service=kind==='base'?['Продукты','АЗС','Аптеки','Прачечные','Медицина','Кафе']:p.serviceSearch?tags.filter(t=>queries[t]):[];
@@ -1220,7 +1240,7 @@ return '<div class="cloud-detail">'+
 '<a class="cloud-hero" href="'+maps+'" target="_blank" rel="noopener noreferrer"><div class="cloud-image"><div class="cloud-image-placeholder">Загрузка фото…</div></div><div class="cloud-image-caption"><b>'+esc(p.name)+'</b><span>Google Maps ↗</span></div></a>'+
 '<div class="cloud-content"><div class="selected-poi-tags">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+
 '<p class="cloud-description">'+esc(p.description||'')+'</p>'+
-baseInfo+
+baseInfo+(kind==='base'?guideHtml(base):'')+
 '<div class="cloud-facts"><span>'+formatCoord(p.lat,true)+' · '+formatCoord(p.lon,false)+'</span>'+(distance!==null?'<span>От '+esc(base.name)+' · '+fmt(distance)+' км по прямой</span>':'')+'</div>'+
 '<div class="cloud-route-status">'+(kind==='roadside'?routeData.filter(r=>(currentContext?.labels||[]).includes(r.label)).map(r=>'<div>'+esc(r.label)+' · '+fmt(r.km)+' км · '+formatDuration(r.durationMin)+'</div>').join(''):'')+'</div>'+
 (p.conditions?'<div class="selected-poi-conditions"><b>Условия посещения</b><span>'+esc(p.conditions)+'</span></div>':'')+
@@ -1244,6 +1264,7 @@ cityImageCache.set(url,task);return task;
 }
 function cityPhotoCandidates(photo){
 if(!photo)return [];
+if(photo.src==='data/wanaka-lakefront.jpg')return [photo.src,photo.alternate];
 const small=photo.src.replace(/\/960px-/,'/330px-');
 const original=photo.src.replace('thumb.wikimedia.org','upload.wikimedia.org').replace('/commons/thumb/','/commons/').replace(/\/960px-[^/]+$/,'');
 return [...new Set([photo.src,photo.alternate,small,original].filter(photoUrlAllowed))];
@@ -1523,7 +1544,7 @@ refreshRoadPicker();$('roadLegPicker').onchange=e=>{if(e.target.value)selectRoad
 $('routeTab').querySelectorAll('.stophead').forEach(el=>el.addEventListener('click',()=>selectBase(el.dataset.id)));
 $('routeTab').querySelectorAll('[data-poi]').forEach(el=>el.addEventListener('click',()=>{let b=BASES.find(x=>x.id===activeId),p=b.poi[+el.dataset.poi];showPoi(b,p)}));
 }
-function renderDetail(){let b=BASES.find(x=>x.id===activeId),d=dates().find(x=>x.id===activeId);$('detailTab').innerHTML='<div class="detail"><div class="eyebrow">БАЗА · '+d.n+' НОЧИ</div><h3>'+b.name+'</h3><p>'+b.desc+'</p><div class="detailgrid"><div class="detailbox"><small>Даты</small><b>'+fmtDate(d.a)+' — '+fmtDate(d.z)+'</b></div><div class="detailbox"><small>Жильё / ночь</small><b>'+money(b.budget[0])+'–'+fmt(b.budget[1])+'</b></div><div class="detailbox"><small>Районы для проживания</small><b>'+b.areas+'</b></div><div class="detailbox"><small>Бытовой ориентир</small><b>Супермаркеты, АЗС и аптеки — слой инфраструктуры</b></div></div><h3>Что посмотреть</h3>'+b.poi.map((p,i)=>'<div class="event" style="border-color:#a98cdd"><b>'+p[0]+'</b><small>'+p[3]+'</small><button data-openpoi="'+i+'">Показать на карте и маршрут</button></div>').join('')+'<div class="notice">Цены жилья — планировочный диапазон из исходной сметы, не котировка конкретного объекта. Для бронирования проверять кухню, стиральную машину, парковку, Wi-Fi и рабочее место.</div></div>';
+function renderDetail(){let b=BASES.find(x=>x.id===activeId),d=dates().find(x=>x.id===activeId);$('detailTab').innerHTML='<div class="detail"><div class="eyebrow">БАЗА · '+d.n+(b.practical?' НОЧ.':' НОЧИ')+'</div><h3>'+b.name+'</h3><p>'+b.desc+'</p><div class="detailgrid"><div class="detailbox"><small>Даты</small><b>'+fmtDate(d.a)+' — '+fmtDate(d.z)+'</b></div><div class="detailbox"><small>Жильё / ночь</small><b>'+money(b.budget[0])+'–'+fmt(b.budget[1])+'</b></div><div class="detailbox"><small>Районы для проживания</small><b>'+b.areas+'</b></div>'+(b.practical?'<div class="detailbox"><small>Жильё за остановку</small><b>'+money(d.n*b.budget[0])+'–'+fmt(d.n*b.budget[1])+'</b></div>':'<div class="detailbox"><small>Бытовой ориентир</small><b>Супермаркеты, АЗС и аптеки — слой инфраструктуры</b></div>')+'</div>'+guideHtml(b)+'<h3>Что посмотреть</h3>'+b.poi.map((p,i)=>'<div class="event" style="border-color:#a98cdd"><b>'+p[0]+'</b><small>'+p[3]+'</small><button data-openpoi="'+i+'">Показать на карте и маршрут</button></div>').join('')+'<div class="notice">Цены жилья — планировочный диапазон из исходной сметы, не котировка конкретного объекта. Для бронирования проверять кухню, стиральную машину, парковку, Wi-Fi и рабочее место.</div></div>';
 $('detailTab').querySelectorAll('[data-openpoi]').forEach(el=>el.onclick=()=>showPoi(b,b.poi[+el.dataset.openpoi]));
 }
 function renderEvents(){
@@ -1554,10 +1575,10 @@ const fmtRange=range=>fmt(range[0])+'–'+fmt(range[1]);
 const queenstown=ds.find(x=>x.id==='queenstown'),budgetNote=queenstown?'<div class="notice">Queenstown: '+money(queenstown.budget[0])+'–'+fmt(queenstown.budget[1])+' / ночь, '+fmtRange(queenstown.budget.map(x=>x*queenstown.n))+' NZD за '+queenstown.n+' ноч. Планировочный диапазон для двух взрослых, а не доступность на конкретные даты. <a href="https://elementescapes.co.nz/accommodation/marina-apartments-queenstown/" target="_blank" rel="noopener noreferrer">Примеры студий во Frankton ↗</a></div>':'';
 $('budgetTab').innerHTML='<div class="eyebrow">ПЛАНИРОВОЧНАЯ СМЕТА · '+esc(PLANS[currentPlan].title)+'</div><h3>Жильё по базам</h3>'+
 ds.map(b=>'<div class="costline"><span>'+esc(b.name)+' · '+b.n+' × '+b.budget[0]+'–'+b.budget[1]+'</span><b>'+fmt(b.n*b.budget[0])+'–'+fmt(b.n*b.budget[1])+'</b></div>').join('')+
-'<hr style="border-color:var(--line)"><div class="costline"><b>Всего жильё</b><b>'+money(housingMin)+'–'+fmt(housingMax)+'</b></div>'+budgetNote+
+'<hr style="border-color:var(--line)"><div class="costline"><b>Всего жильё</b><b>'+money(housingMin)+'–'+fmt(housingMax)+'</b></div>'+(currentPlan==='v2'?'<div class="costline"><span>В среднем за ночь · 2 взрослых</span><b>'+money(housingMin/total)+'–'+fmt(housingMax/total)+'</b></div>':'')+budgetNote+
 '<h3 style="margin-top:18px">Остальные статьи</h3>'+[['Автомобиль Apex · 35 дней','3,967.60'],['Паром · пассажиры','178'],['Бензин',fmtRange(b.fuel)],['Питание','3,200–4,800'],['Экскурсии','800–1,600'],['Парковки и дороги','100–250']].map(x=>'<div class="costline"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('')+
 '<div class="budget-total"><small>Итого по указанным статьям, NZD</small><strong>'+fmtRange(b.total)+'</strong><span>Перелёты и тариф автомобиля на пароме отдельно</span></div>'+
-'<div class="notice">Топливо — резерв из исходной сметы с поправкой на длину основного маршрута V2; локальные выезды не рассчитаны полностью. Аренда Apex неизменна: 17 февраля, 10:00 Auckland City — 24 марта, 10:00 Christchurch City (35 дней). Паром NZ$178 — пассажиры, автомобиль отдельно. Перелёт: 13 февраля — 25 марта.'+(rentalConflict?' <b>Даты переездов выходят за период аренды автомобиля.</b>':'')+(total!==40?' <b>Внимание: изменённое число ночёвок не совпадает с исходными датами перелёта.</b>':'')+'</div>';
+(currentPlan==='v2'?'<div class="notice">1 марта · паром Wellington → Picton вместе с автомобилем. Стоимость провоза машины в смете учитывается отдельно.</div>':'')+'<div class="notice">Топливо — резерв из исходной сметы с поправкой на длину основного маршрута V2; локальные выезды не рассчитаны полностью. Аренда Apex неизменна: 17 февраля, 10:00 Auckland City — 24 марта, 10:00 Christchurch City (35 дней). Паром NZ$178 — пассажиры, автомобиль отдельно. Перелёт: 13 февраля — 25 марта.'+(rentalConflict?' <b>Даты переездов выходят за период аренды автомобиля.</b>':'')+(total!==40?' <b>Внимание: изменённое число ночёвок не совпадает с исходными датами перелёта.</b>':'')+'</div>';
 }
 function renderAll(){
 const ds=dates();renderRouteList(ds);renderDetail();renderEvents();calc();addBaseMarkers(ds);refreshCityLabels();if($('infraLayer').checked)loadInfra();
@@ -1971,7 +1992,7 @@ openPointCloud('roadside',p,marker);
 
 function renderRoadsidePois(labels){
 clearLayers(transitMarkers);const title=labels.join(' / ');
-if(labels.length===1&&labels[0]==='Wellington → Picton'){renderInfo('Паром Wellington → Picton','<p>Около 3 ч 30 мин на воде.</p><div class="status">Расписание и тариф автомобиля уточняются у перевозчика.</div>');return}
+if(labels.length===1&&labels[0]==='Wellington → Picton'){renderInfo('Паром Wellington → Picton',(currentPlan==='v2'?'<p>1 марта · переправа с автомобилем.</p>':'')+'<p>Около 3 ч 30 мин на воде.</p><div class="status">Расписание и тариф автомобиля уточняются у перевозчика.</div>');return}
 const legs=routeData.filter(r=>labels.includes(r.label));
 const metrics=labels.map(label=>'<div class="road-leg"><span>'+esc(label)+'</span><b>'+esc(roadLegMetrics(label))+'</b></div>').join('')+(labels.some(l=>!routeData.some(r=>r.label===l))?'<div class="status">Расстояние и время ориентировочные, геометрия дороги ещё не загружена.</div>':'');
 const head='<div id="roadChoiceSlot">'+roadChoicesHtml(labels)+'</div>'+metrics;
