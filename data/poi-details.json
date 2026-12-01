@@ -1,0 +1,1606 @@
+{
+  "version": "2026-12-01.1",
+  "description": "Compact object-specific trip-card metadata. Descriptions and activity tags are planning notes, not live conditions or guaranteed activities. Photo queries target the named place; Google Maps links are generated from each object's map query.",
+  "local": {
+    "auckland|Viaduct Harbour": {
+      "name": "Viaduct Harbour",
+      "region": "Auckland",
+      "description": "Городская гавань с ресторанами, прогулочной набережной и видами на яхты.",
+      "tags": [
+        "Набережная",
+        "Кафе и рестораны",
+        "Прогулка"
+      ],
+      "conditions": "Хорошая точка для вечерней прогулки и ужина.",
+      "photoQuery": "Viaduct Harbour Auckland New Zealand",
+      "mapsQuery": "Viaduct Harbour Auckland New Zealand"
+    },
+    "auckland|Wynyard Quarter": {
+      "name": "Wynyard Quarter",
+      "region": "Auckland",
+      "description": "Современный квартал у воды с кафе, общественными пространствами и прогулочными маршрутами.",
+      "tags": [
+        "Waterfront",
+        "Кафе",
+        "Современная архитектура"
+      ],
+      "photoQuery": "Wynyard Quarter Auckland New Zealand",
+      "mapsQuery": "Wynyard Quarter Auckland New Zealand"
+    },
+    "auckland|Devonport": {
+      "name": "Devonport",
+      "region": "Auckland",
+      "description": "Приятный прибрежный пригород: паромная поездка, старые улицы и виды на Auckland.",
+      "tags": [
+        "Паром",
+        "Исторический район",
+        "Панорама"
+      ],
+      "photoQuery": "Devonport Auckland New Zealand",
+      "mapsQuery": "Devonport Auckland New Zealand"
+    },
+    "auckland|Mount Eden": {
+      "name": "Mount Eden",
+      "region": "Auckland",
+      "description": "Подъём на один из вулканических конусов города с панорамой Auckland.",
+      "tags": [
+        "Вулканический конус",
+        "Панорама",
+        "Прогулка"
+      ],
+      "conditions": "Кратер — охраняемый природный объект; оставаться на обозначенных дорожках.",
+      "photoQuery": "Mount Eden Auckland New Zealand",
+      "mapsQuery": "Mount Eden Auckland New Zealand"
+    },
+    "auckland|Mission Bay": {
+      "name": "Mission Bay",
+      "region": "Auckland",
+      "description": "Городской пляж с набережной, кафе и видом на Rangitoto.",
+      "tags": [
+        "Пляж",
+        "Купание",
+        "Набережная"
+      ],
+      "conditions": "Купание зависит от состояния воды и условий на пляже в день посещения.",
+      "photoQuery": "Mission Bay Auckland New Zealand",
+      "mapsQuery": "Mission Bay Auckland New Zealand"
+    },
+    "auckland|Piha Beach": {
+      "name": "Piha Beach",
+      "region": "Auckland",
+      "description": "Знаменитый пляж западного побережья с чёрным песком, скалой Lion Rock и мощным океанским прибоем.",
+      "tags": [
+        "Дикий пляж",
+        "Сёрфинг",
+        "Прогулка"
+      ],
+      "conditions": "Сильные волны и течения: купаться только между флагами спасателей, если пляж патрулируется.",
+      "photoQuery": "Piha Beach Auckland New Zealand",
+      "mapsQuery": "Piha Beach Auckland New Zealand"
+    },
+    "rotorua|Redwoods": {
+      "name": "Redwoods",
+      "region": "Rotorua",
+      "description": "Лес Whakarewarewa с высокими секвойями, пешими маршрутами и сетью MTB-троп.",
+      "tags": [
+        "Лес",
+        "Пешие тропы",
+        "Маунтинбайк"
+      ],
+      "photoQuery": "Redwoods Rotorua New Zealand",
+      "mapsQuery": "Redwoods Rotorua New Zealand"
+    },
+    "rotorua|Wai-O-Tapu": {
+      "name": "Wai-O-Tapu",
+      "region": "Rotorua",
+      "description": "Геотермальный парк с цветными термальными бассейнами, грязевыми котлами и паровыми полями.",
+      "tags": [
+        "Геотермия",
+        "Прогулка",
+        "Фото"
+      ],
+      "conditions": "Ходить только по оборудованным дорожкам: грунт и вода вне маршрутов могут быть опасно горячими.",
+      "photoQuery": "Wai-O-Tapu Rotorua New Zealand",
+      "mapsQuery": "Wai-O-Tapu Rotorua New Zealand"
+    },
+    "rotorua|Lake Tarawera": {
+      "name": "Lake Tarawera",
+      "region": "Rotorua",
+      "description": "Живописное озеро у подножия вулканических холмов; доступны пляжи, прогулки и водные активности.",
+      "tags": [
+        "Озеро",
+        "Пляж",
+        "Каяк",
+        "Купание"
+      ],
+      "conditions": "Проверить доступ к выбранному берегу и погоду перед поездкой.",
+      "photoQuery": "Lake Tarawera Rotorua New Zealand",
+      "mapsQuery": "Lake Tarawera Rotorua New Zealand"
+    },
+    "rotorua|Taupō": {
+      "name": "Taupō",
+      "region": "Rotorua",
+      "description": "Большое озеро Taupō и окрестности Huka Falls; варианты для прогулок, круизов и отдыха у воды.",
+      "tags": [
+        "Озеро",
+        "Водопад Huka",
+        "Водные активности"
+      ],
+      "photoQuery": "Taupō Rotorua New Zealand",
+      "mapsQuery": "Taupō Rotorua New Zealand"
+    },
+    "rotorua|Hobbiton": {
+      "name": "Hobbiton",
+      "region": "Rotorua",
+      "description": "Экскурсионная площадка Hobbiton Movie Set с декорациями Шира.",
+      "tags": [
+        "Кинотуризм",
+        "Экскурсия",
+        "Бронирование"
+      ],
+      "conditions": "Посещение организованное, билеты и время тура лучше бронировать заранее.",
+      "photoQuery": "Hobbiton Rotorua New Zealand",
+      "mapsQuery": "Hobbiton Rotorua New Zealand"
+    },
+    "rotorua|Tauranga": {
+      "name": "Tauranga",
+      "region": "Rotorua",
+      "description": "Прибрежный город Bay of Plenty; рядом Mount Maunganui, пляжи и прогулки у океана.",
+      "tags": [
+        "Прибрежный город",
+        "Пляжи",
+        "Городская инфраструктура"
+      ],
+      "photoQuery": "Tauranga Rotorua New Zealand",
+      "mapsQuery": "Tauranga Rotorua New Zealand"
+    },
+    "gisborne|Wainui Beach": {
+      "name": "Wainui Beach",
+      "region": "Gisborne",
+      "description": "Популярный океанский пляж рядом с Gisborne, известный сёрфингом и длинной береговой линией.",
+      "tags": [
+        "Пляж",
+        "Сёрфинг",
+        "Купание"
+      ],
+      "conditions": "Открытый прибой: проверять флаги, течения и местные предупреждения перед купанием.",
+      "photoQuery": "Wainui Beach Gisborne New Zealand",
+      "mapsQuery": "Wainui Beach Gisborne New Zealand"
+    },
+    "gisborne|Rere Falls": {
+      "name": "Rere Falls",
+      "region": "Gisborne",
+      "description": "Водопад в зелёной сельской местности; место для короткой остановки и фотографий.",
+      "tags": [
+        "Водопад",
+        "Купание",
+        "Фото"
+      ],
+      "conditions": "После дождей уровень и сила потока меняются; оценивать безопасность подхода на месте.",
+      "photoQuery": "Rere Falls Gisborne New Zealand",
+      "mapsQuery": "Rere Falls Gisborne New Zealand"
+    },
+    "gisborne|Rere Rockslide": {
+      "name": "Rere Rockslide",
+      "region": "Gisborne",
+      "description": "Гладкая природная скальная горка, по которой поток воды образует естественный спуск.",
+      "tags": [
+        "Природная водная горка",
+        "Активность",
+        "Вода"
+      ],
+      "conditions": "Скользкая поверхность и переменный поток: использовать только при безопасных условиях и с осторожностью.",
+      "photoQuery": "Rere Rockslide Gisborne New Zealand",
+      "mapsQuery": "Rere Rockslide Gisborne New Zealand"
+    },
+    "gisborne|Tolaga Bay": {
+      "name": "Tolaga Bay",
+      "region": "Gisborne",
+      "description": "Прибрежный посёлок с длинным историческим деревянным пирсом и пляжем.",
+      "tags": [
+        "Пляж",
+        "Исторический пирс",
+        "Прогулка"
+      ],
+      "photoQuery": "Tolaga Bay Gisborne New Zealand",
+      "mapsQuery": "Tolaga Bay Gisborne New Zealand"
+    },
+    "gisborne|East Cape": {
+      "name": "East Cape",
+      "region": "Gisborne",
+      "description": "Удалённый участок восточного побережья с маяком и открытыми океанскими видами.",
+      "tags": [
+        "Маяк",
+        "Побережье",
+        "Живописная дорога"
+      ],
+      "conditions": "Длинный удалённый выезд: заранее планировать топливо, время и состояние дороги.",
+      "photoQuery": "East Cape Gisborne New Zealand",
+      "mapsQuery": "East Cape Gisborne New Zealand"
+    },
+    "gisborne|Gisborne wineries": {
+      "name": "Gisborne wineries",
+      "region": "Gisborne",
+      "description": "Винодельни региона Gisborne; можно выбрать дегустацию и обед среди виноградников.",
+      "tags": [
+        "Винодельни",
+        "Дегустации",
+        "Гастрономия"
+      ],
+      "conditions": "Проверить часы работы и необходимость предварительной записи.",
+      "photoQuery": "Gisborne wineries Gisborne New Zealand",
+      "mapsQuery": "Gisborne wineries Gisborne New Zealand"
+    },
+    "napier|Art Deco District": {
+      "name": "Art Deco District",
+      "region": "Napier",
+      "description": "Центр Napier с хорошо сохранившейся архитектурой Art Deco и компактными пешеходными кварталами.",
+      "tags": [
+        "Архитектура",
+        "Городская прогулка",
+        "История"
+      ],
+      "photoQuery": "Art Deco District Napier New Zealand",
+      "mapsQuery": "Art Deco District Napier New Zealand"
+    },
+    "napier|Ahuriri": {
+      "name": "Ahuriri",
+      "region": "Napier",
+      "description": "Прибрежный район и гавань с кафе, ресторанами и прогулочной зоной.",
+      "tags": [
+        "Гавань",
+        "Кафе",
+        "Прогулка"
+      ],
+      "photoQuery": "Ahuriri Napier New Zealand",
+      "mapsQuery": "Ahuriri Napier New Zealand"
+    },
+    "napier|Havelock North": {
+      "name": "Havelock North",
+      "region": "Napier",
+      "description": "Ухоженный небольшой центр у подножия Te Mata Peak с кафе и магазинами.",
+      "tags": [
+        "Пригород",
+        "Кафе",
+        "Магазины"
+      ],
+      "photoQuery": "Havelock North Napier New Zealand",
+      "mapsQuery": "Havelock North Napier New Zealand"
+    },
+    "napier|Hawke’s Bay wineries": {
+      "name": "Hawke’s Bay wineries",
+      "region": "Napier",
+      "description": "Винодельни Hawke’s Bay и гастрономические маршруты по окрестностям Napier.",
+      "tags": [
+        "Винодельни",
+        "Дегустации",
+        "Гастрономия"
+      ],
+      "conditions": "Проверить часы работы, дегустации и необходимость бронирования.",
+      "photoQuery": "Hawke’s Bay wineries Napier New Zealand",
+      "mapsQuery": "Hawke’s Bay wineries Napier New Zealand"
+    },
+    "napier|Cape Kidnappers": {
+      "name": "Cape Kidnappers",
+      "region": "Napier",
+      "description": "Известная колония австралазийских олуш на мысе и выразительные прибрежные ландшафты.",
+      "tags": [
+        "Олуши",
+        "Наблюдение за птицами",
+        "Побережье"
+      ],
+      "conditions": "Доступ к мысу зависит от приливов, состояния побережья и разрешённого маршрута; заранее проверить варианты посещения.",
+      "photoQuery": "Cape Kidnappers Napier New Zealand",
+      "mapsQuery": "Cape Kidnappers Napier New Zealand"
+    },
+    "wellington|Te Papa": {
+      "name": "Te Papa",
+      "region": "Wellington",
+      "description": "Национальный музей Новой Зеландии с экспозициями об истории, природе и культуре страны.",
+      "tags": [
+        "Национальный музей",
+        "Культура",
+        "В помещении"
+      ],
+      "photoQuery": "Te Papa Wellington New Zealand",
+      "mapsQuery": "Te Papa Wellington New Zealand"
+    },
+    "wellington|Zealandia": {
+      "name": "Zealandia",
+      "region": "Wellington",
+      "description": "Огороженный городской природный заповедник с лесными тропами и возможностью увидеть местных птиц.",
+      "tags": [
+        "Заповедник",
+        "Птицы",
+        "Дикая природа"
+      ],
+      "photoQuery": "Zealandia Wellington New Zealand",
+      "mapsQuery": "Zealandia Wellington New Zealand"
+    },
+    "wellington|Mount Victoria": {
+      "name": "Mount Victoria",
+      "region": "Wellington",
+      "description": "Популярная обзорная точка с видом на Wellington, гавань и окрестные холмы.",
+      "tags": [
+        "Смотровая площадка",
+        "Панорама",
+        "Прогулка"
+      ],
+      "conditions": "На открытой вершине может быть ветрено.",
+      "photoQuery": "Mount Victoria Wellington New Zealand",
+      "mapsQuery": "Mount Victoria Wellington New Zealand"
+    },
+    "wellington|Waterfront": {
+      "name": "Waterfront",
+      "region": "Wellington",
+      "description": "Центральная набережная Wellington с прогулочными зонами, кафе и общественными пространствами.",
+      "tags": [
+        "Набережная",
+        "Прогулка",
+        "Кафе"
+      ],
+      "photoQuery": "Waterfront Wellington New Zealand",
+      "mapsQuery": "Waterfront Wellington New Zealand"
+    },
+    "wellington|Karori": {
+      "name": "Karori",
+      "region": "Wellington",
+      "description": "Зелёный жилой район Wellington для знакомства с повседневной городской средой.",
+      "tags": [
+        "Жилой район",
+        "Парки",
+        "Повседневная инфраструктура"
+      ],
+      "photoQuery": "Karori Wellington New Zealand",
+      "mapsQuery": "Karori Wellington New Zealand"
+    },
+    "nelson|Abel Tasman NP": {
+      "name": "Abel Tasman NP",
+      "region": "Richmond / Nelson",
+      "description": "Национальный парк с золотыми пляжами, прибрежным маршрутом, водными такси и каякингом.",
+      "tags": [
+        "Национальный парк",
+        "Пляжи",
+        "Каяк",
+        "Треккинг",
+        "Морские котики"
+      ],
+      "conditions": "Морских котиков иногда наблюдают у островов и на морских экскурсиях, но встречи не гарантированы; водное такси и каяк планировать заранее.",
+      "photoQuery": "Abel Tasman NP Richmond / Nelson New Zealand",
+      "mapsQuery": "Abel Tasman NP Richmond / Nelson New Zealand"
+    },
+    "nelson|Kaiteriteri": {
+      "name": "Kaiteriteri",
+      "region": "Richmond / Nelson",
+      "description": "Песчаный пляж и удобная отправная точка для поездок в Abel Tasman National Park.",
+      "tags": [
+        "Пляж",
+        "Купание",
+        "Каяк",
+        "Водное такси"
+      ],
+      "conditions": "Популярное место в сезон; водные активности и трансферы лучше бронировать заранее.",
+      "photoQuery": "Kaiteriteri Richmond / Nelson New Zealand",
+      "mapsQuery": "Kaiteriteri Richmond / Nelson New Zealand"
+    },
+    "nelson|Mapua": {
+      "name": "Mapua",
+      "region": "Richmond / Nelson",
+      "description": "Небольшой прибрежный посёлок с набережной, кафе и магазинами.",
+      "tags": [
+        "Набережная",
+        "Кафе",
+        "Магазины"
+      ],
+      "photoQuery": "Mapua Richmond / Nelson New Zealand",
+      "mapsQuery": "Mapua Richmond / Nelson New Zealand"
+    },
+    "nelson|Motueka": {
+      "name": "Motueka",
+      "region": "Richmond / Nelson",
+      "description": "Небольшой город с повседневными сервисами и удобной отправной точкой к Abel Tasman.",
+      "tags": [
+        "Город",
+        "Сервисы",
+        "База для Abel Tasman"
+      ],
+      "photoQuery": "Motueka Richmond / Nelson New Zealand",
+      "mapsQuery": "Motueka Richmond / Nelson New Zealand"
+    },
+    "nelson|Nelson Lakes": {
+      "name": "Nelson Lakes",
+      "region": "Richmond / Nelson",
+      "description": "Горные озёра и лесные маршруты национального парка Nelson Lakes.",
+      "tags": [
+        "Горные озёра",
+        "Треккинг",
+        "Каяк",
+        "Пейзажи"
+      ],
+      "conditions": "В горах погода меняется быстро; перед треком проверять прогноз и состояние маршрута.",
+      "photoQuery": "Nelson Lakes Richmond / Nelson New Zealand",
+      "mapsQuery": "Nelson Lakes Richmond / Nelson New Zealand"
+    },
+    "nelson|Rabbit Island": {
+      "name": "Rabbit Island",
+      "region": "Richmond / Nelson",
+      "description": "Прибрежный парк с пляжами, сосновыми лесами, велодорожками и местами для пикника.",
+      "tags": [
+        "Пляж",
+        "Велосипед",
+        "Пикник",
+        "Купание"
+      ],
+      "photoQuery": "Rabbit Island Richmond / Nelson New Zealand",
+      "mapsQuery": "Rabbit Island Richmond / Nelson New Zealand"
+    },
+    "hokitika|Hokitika Gorge": {
+      "name": "Hokitika Gorge",
+      "region": "Hokitika",
+      "description": "Ущелье с яркой бирюзовой водой, лесной тропой и подвесным мостом.",
+      "tags": [
+        "Ущелье",
+        "Бирюзовая вода",
+        "Короткий трек"
+      ],
+      "conditions": "Цвет воды зависит от условий; держаться обозначенной тропы и не заходить в опасное течение.",
+      "photoQuery": "Hokitika Gorge Hokitika New Zealand",
+      "mapsQuery": "Hokitika Gorge Hokitika New Zealand"
+    },
+    "hokitika|Lake Kaniere": {
+      "name": "Lake Kaniere",
+      "region": "Hokitika",
+      "description": "Тихое озеро среди леса — для коротких прогулок, отдыха у воды и водных активностей.",
+      "tags": [
+        "Озеро",
+        "Лес",
+        "Каяк",
+        "Пикник"
+      ],
+      "conditions": "Погода и ветер влияют на условия на воде.",
+      "photoQuery": "Lake Kaniere Hokitika New Zealand",
+      "mapsQuery": "Lake Kaniere Hokitika New Zealand"
+    },
+    "hokitika|Hokitika Beach": {
+      "name": "Hokitika Beach",
+      "region": "Hokitika",
+      "description": "Широкий пляж у города, известный закатами и композициями из плавника.",
+      "tags": [
+        "Пляж",
+        "Закат",
+        "Прогулка"
+      ],
+      "conditions": "Открытое западное побережье: возможны сильный ветер и прибой.",
+      "photoQuery": "Hokitika Beach Hokitika New Zealand",
+      "mapsQuery": "Hokitika Beach Hokitika New Zealand"
+    },
+    "hokitika|Punakaiki": {
+      "name": "Punakaiki",
+      "region": "Hokitika",
+      "description": "Известняковые скалы Pancake Rocks и морские blowholes на коротком оборудованном маршруте.",
+      "tags": [
+        "Pancake Rocks",
+        "Blowholes",
+        "Прибрежная прогулка"
+      ],
+      "conditions": "Эффект blowholes зависит от волнения и прилива.",
+      "photoQuery": "Punakaiki Hokitika New Zealand",
+      "mapsQuery": "Punakaiki Hokitika New Zealand"
+    },
+    "franz|Franz Josef Glacier": {
+      "name": "Franz Josef Glacier",
+      "region": "Franz Josef",
+      "description": "Долина Franz Josef Glacier с обзорными маршрутами; ближе к леднику можно попасть только по разрешённым маршрутам или организованным активностям.",
+      "tags": [
+        "Ледник",
+        "Долина",
+        "Треккинг",
+        "Вертолётные туры"
+      ],
+      "conditions": "Доступ к долине и видимость зависят от погоды и состояния троп; не пересекать ограждения.",
+      "photoQuery": "Franz Josef Glacier Franz Josef New Zealand",
+      "mapsQuery": "Franz Josef Glacier Franz Josef New Zealand"
+    },
+    "franz|Fox Glacier": {
+      "name": "Fox Glacier",
+      "region": "Franz Josef",
+      "description": "Соседняя ледниковая долина Fox Glacier с обзорными точками и маршрутами по окрестностям.",
+      "tags": [
+        "Ледник",
+        "Долина",
+        "Треккинг",
+        "Вертолётные туры"
+      ],
+      "conditions": "Видимость и доступность троп зависят от погоды; близкий доступ к леднику ограничен.",
+      "photoQuery": "Fox Glacier Franz Josef New Zealand",
+      "mapsQuery": "Fox Glacier Franz Josef New Zealand"
+    },
+    "franz|Lake Matheson": {
+      "name": "Lake Matheson",
+      "region": "Franz Josef",
+      "description": "Озеро, известное отражениями Aoraki / Mount Cook и окружающих гор в спокойную погоду.",
+      "tags": [
+        "Озеро",
+        "Отражения",
+        "Прогулка",
+        "Фото"
+      ],
+      "conditions": "Лучшие отражения обычно бывают при слабом ветре и хорошей видимости.",
+      "photoQuery": "Lake Matheson Franz Josef New Zealand",
+      "mapsQuery": "Lake Matheson Franz Josef New Zealand"
+    },
+    "franz|Okarito Lagoon": {
+      "name": "Okarito Lagoon",
+      "region": "Franz Josef",
+      "description": "Прибрежная лагуна и водно-болотные угодья с возможностью наблюдать птиц и исследовать окрестности.",
+      "tags": [
+        "Лагуна",
+        "Птицы",
+        "Каяк",
+        "Водно-болотные угодья"
+      ],
+      "conditions": "Для каякинга важны ветер, прилив и местные условия.",
+      "photoQuery": "Okarito Lagoon Franz Josef New Zealand",
+      "mapsQuery": "Okarito Lagoon Franz Josef New Zealand"
+    },
+    "franz|Lake Mapourika": {
+      "name": "Lake Mapourika",
+      "region": "Franz Josef",
+      "description": "Лесное озеро с видами на горы и спокойными водными активностями.",
+      "tags": [
+        "Озеро",
+        "Каяк",
+        "Пейзажи",
+        "Прогулка"
+      ],
+      "photoQuery": "Lake Mapourika Franz Josef New Zealand",
+      "mapsQuery": "Lake Mapourika Franz Josef New Zealand"
+    },
+    "cromwell|Lake Dunstan": {
+      "name": "Lake Dunstan",
+      "region": "Cromwell",
+      "description": "Водоём и маршрут Lake Dunstan Trail с дорожками, мостами и видами на скальные берега.",
+      "tags": [
+        "Озеро",
+        "Веломаршрут",
+        "Пейзажи",
+        "Пикник"
+      ],
+      "conditions": "На веломаршруте есть узкие участки и открытые скальные полки; учитывать ветер и уровень подготовки.",
+      "photoQuery": "Lake Dunstan Cromwell New Zealand",
+      "mapsQuery": "Lake Dunstan Cromwell New Zealand"
+    },
+    "cromwell|Bannockburn": {
+      "name": "Bannockburn",
+      "region": "Cromwell",
+      "description": "Исторический ландшафт золотодобычи и винодельни среди сухих холмов Central Otago.",
+      "tags": [
+        "Винодельни",
+        "История золотодобычи",
+        "Пейзажи"
+      ],
+      "photoQuery": "Bannockburn Cromwell New Zealand",
+      "mapsQuery": "Bannockburn Cromwell New Zealand"
+    },
+    "cromwell|Clyde": {
+      "name": "Clyde",
+      "region": "Cromwell",
+      "description": "Исторический городок с каменными зданиями, кафе и доступом к Otago Central Rail Trail.",
+      "tags": [
+        "Исторический городок",
+        "Кафе",
+        "Веломаршрут"
+      ],
+      "photoQuery": "Clyde Cromwell New Zealand",
+      "mapsQuery": "Clyde Cromwell New Zealand"
+    },
+    "cromwell|Wanaka": {
+      "name": "Wanaka",
+      "region": "Cromwell",
+      "description": "Город у озера Wānaka с набережной, горными видами и большим выбором прогулок.",
+      "tags": [
+        "Озеро",
+        "Город",
+        "Горные виды",
+        "Прогулка"
+      ],
+      "photoQuery": "Wanaka Cromwell New Zealand",
+      "mapsQuery": "Wanaka Cromwell New Zealand"
+    },
+    "cromwell|Queenstown": {
+      "name": "Queenstown",
+      "region": "Cromwell",
+      "description": "Крупный туристический центр у Lake Wakatipu с прогулками, подъёмниками и активностями.",
+      "tags": [
+        "Озеро",
+        "Город",
+        "Активности",
+        "Канатная дорога"
+      ],
+      "photoQuery": "Queenstown Cromwell New Zealand",
+      "mapsQuery": "Queenstown Cromwell New Zealand"
+    },
+    "cromwell|Arrowtown": {
+      "name": "Arrowtown",
+      "region": "Cromwell",
+      "description": "Хорошо сохранившийся исторический городок времён золотой лихорадки с кафе и прогулочными улицами.",
+      "tags": [
+        "Исторический городок",
+        "Золотая лихорадка",
+        "Прогулка"
+      ],
+      "photoQuery": "Arrowtown Cromwell New Zealand",
+      "mapsQuery": "Arrowtown Cromwell New Zealand"
+    },
+    "cromwell|Glenorchy": {
+      "name": "Glenorchy",
+      "region": "Cromwell",
+      "description": "Посёлок в конце живописной дороги вдоль Lake Wakatipu, окружённый горами и маршрутами для прогулок.",
+      "tags": [
+        "Живописная дорога",
+        "Озеро",
+        "Треккинг",
+        "Пейзажи"
+      ],
+      "conditions": "Дорога длинная и извилистая; закладывать время на остановки и проверять погоду.",
+      "photoQuery": "Glenorchy Cromwell New Zealand",
+      "mapsQuery": "Glenorchy Cromwell New Zealand"
+    },
+    "teanau|Milford Sound": {
+      "name": "Milford Sound",
+      "region": "Te Anau",
+      "description": "Фьорд с крутыми склонами и водопадами; основной способ увидеть его — круиз по воде.",
+      "tags": [
+        "Фьорд",
+        "Круиз",
+        "Водопады",
+        "Морские котики",
+        "Дикая природа"
+      ],
+      "conditions": "Осадков много, условия быстро меняются; морских котиков можно заметить на скалах, но наблюдение не гарантировано. Дорога длинная — выезжать с запасом.",
+      "photoQuery": "Milford Sound Te Anau New Zealand",
+      "mapsQuery": "Milford Sound Te Anau New Zealand"
+    },
+    "teanau|Fiordland NP": {
+      "name": "Fiordland NP",
+      "region": "Te Anau",
+      "description": "Большой природный регион с фьордами, дождевыми лесами и пешими маршрутами.",
+      "tags": [
+        "Национальный парк",
+        "Треккинг",
+        "Лес",
+        "Дикая природа"
+      ],
+      "conditions": "Один из самых влажных регионов страны: проверять прогноз, состояние троп и предупреждения DOC.",
+      "photoQuery": "Fiordland NP Te Anau New Zealand",
+      "mapsQuery": "Fiordland NP Te Anau New Zealand"
+    },
+    "teanau|Lake Te Anau": {
+      "name": "Lake Te Anau",
+      "region": "Te Anau",
+      "description": "Большое озеро у самого Te Anau с набережной, прогулками и водными экскурсиями.",
+      "tags": [
+        "Озеро",
+        "Набережная",
+        "Каяк",
+        "Прогулка"
+      ],
+      "photoQuery": "Lake Te Anau Te Anau New Zealand",
+      "mapsQuery": "Lake Te Anau Te Anau New Zealand"
+    },
+    "teanau|Mirror Lakes": {
+      "name": "Mirror Lakes",
+      "region": "Te Anau",
+      "description": "Небольшая оборудованная остановка на дороге к Milford Sound с отражениями гор в воде.",
+      "tags": [
+        "Озеро",
+        "Короткая прогулка",
+        "Фото"
+      ],
+      "conditions": "Отражения лучше видны в безветренную погоду.",
+      "photoQuery": "Mirror Lakes Te Anau New Zealand",
+      "mapsQuery": "Mirror Lakes Te Anau New Zealand"
+    },
+    "twizel|Aoraki / Mount Cook": {
+      "name": "Aoraki / Mount Cook",
+      "region": "Twizel",
+      "description": "Главный альпийский район страны с долинами, ледниками и маршрутами, включая Hooker Valley.",
+      "tags": [
+        "Горы",
+        "Треккинг",
+        "Ледники",
+        "Альпийские виды"
+      ],
+      "conditions": "Погода в горах быстро меняется; перед выходом проверять прогноз и статус троп DOC.",
+      "photoQuery": "Aoraki / Mount Cook Twizel New Zealand",
+      "mapsQuery": "Aoraki / Mount Cook Twizel New Zealand"
+    },
+    "twizel|Lake Pukaki": {
+      "name": "Lake Pukaki",
+      "region": "Twizel",
+      "description": "Бирюзовое озеро с одними из самых узнаваемых видов на Aoraki / Mount Cook.",
+      "tags": [
+        "Озеро",
+        "Смотровая",
+        "Фото",
+        "Виды на Aoraki"
+      ],
+      "conditions": "Вид на горы зависит от облачности и видимости.",
+      "photoQuery": "Lake Pukaki Twizel New Zealand",
+      "mapsQuery": "Lake Pukaki Twizel New Zealand"
+    },
+    "twizel|Lake Tekapo": {
+      "name": "Lake Tekapo",
+      "region": "Twizel",
+      "description": "Озеро, Church of the Good Shepherd и район тёмного неба Aoraki Mackenzie.",
+      "tags": [
+        "Озеро",
+        "Церковь",
+        "Звёздное небо",
+        "Фото"
+      ],
+      "conditions": "Для наблюдения звёзд нужна ясная ночь; облачность и лунный свет влияют на видимость.",
+      "photoQuery": "Lake Tekapo Twizel New Zealand",
+      "mapsQuery": "Lake Tekapo Twizel New Zealand"
+    },
+    "twizel|Tasman Glacier": {
+      "name": "Tasman Glacier",
+      "region": "Twizel",
+      "description": "Ледниковая долина Tasman Glacier с обзорными маршрутами и видами на ледниковое озеро.",
+      "tags": [
+        "Ледник",
+        "Смотровая",
+        "Прогулка",
+        "Ледниковое озеро"
+      ],
+      "conditions": "Проверять доступность троп и погодные условия перед выездом.",
+      "photoQuery": "Tasman Glacier Twizel New Zealand",
+      "mapsQuery": "Tasman Glacier Twizel New Zealand"
+    },
+    "christchurch|Christchurch CBD": {
+      "name": "Christchurch CBD",
+      "region": "Christchurch",
+      "description": "Центр Christchurch с восстановленными кварталами, парками, музеями и городской инфраструктурой.",
+      "tags": [
+        "Город",
+        "Парки",
+        "Музеи",
+        "Кафе"
+      ],
+      "photoQuery": "Christchurch CBD Christchurch New Zealand",
+      "mapsQuery": "Christchurch CBD Christchurch New Zealand"
+    },
+    "christchurch|Port Hills": {
+      "name": "Port Hills",
+      "region": "Christchurch",
+      "description": "Холмы над Christchurch с панорамами города, гавани Lyttelton и прибрежных районов.",
+      "tags": [
+        "Панорама",
+        "Треккинг",
+        "Велосипед",
+        "Виды на гавань"
+      ],
+      "conditions": "На открытых гребнях может быть ветрено.",
+      "photoQuery": "Port Hills Christchurch New Zealand",
+      "mapsQuery": "Port Hills Christchurch New Zealand"
+    },
+    "christchurch|Lyttelton": {
+      "name": "Lyttelton",
+      "region": "Christchurch",
+      "description": "Портовый городок в вулканической гавани с кафе, небольшими магазинами и местной атмосферой.",
+      "tags": [
+        "Порт",
+        "Кафе",
+        "Гавань",
+        "Рынок"
+      ],
+      "photoQuery": "Lyttelton Christchurch New Zealand",
+      "mapsQuery": "Lyttelton Christchurch New Zealand"
+    },
+    "christchurch|Sumner": {
+      "name": "Sumner",
+      "region": "Christchurch",
+      "description": "Прибрежный пригород Christchurch с пляжем, кафе и прогулочной набережной.",
+      "tags": [
+        "Пляж",
+        "Купание",
+        "Кафе",
+        "Набережная"
+      ],
+      "conditions": "Купание зависит от прибоя, течений и местных предупреждений.",
+      "photoQuery": "Sumner Christchurch New Zealand",
+      "mapsQuery": "Sumner Christchurch New Zealand"
+    },
+    "christchurch|Cashmere": {
+      "name": "Cashmere",
+      "region": "Christchurch",
+      "description": "Зелёный склоновый район Christchurch с парками и видами на город.",
+      "tags": [
+        "Жилой район",
+        "Парки",
+        "Виды"
+      ],
+      "photoQuery": "Cashmere Christchurch New Zealand",
+      "mapsQuery": "Cashmere Christchurch New Zealand"
+    },
+    "christchurch|Lincoln": {
+      "name": "Lincoln",
+      "region": "Christchurch",
+      "description": "Небольшой университетский городок к юго-западу от Christchurch.",
+      "tags": [
+        "Спутник города",
+        "Кафе",
+        "Повседневная жизнь"
+      ],
+      "photoQuery": "Lincoln Christchurch New Zealand",
+      "mapsQuery": "Lincoln Christchurch New Zealand"
+    },
+    "christchurch|Rolleston": {
+      "name": "Rolleston",
+      "region": "Christchurch",
+      "description": "Растущий пригород Canterbury для оценки повседневной инфраструктуры и жилой среды.",
+      "tags": [
+        "Пригород",
+        "Жильё",
+        "Инфраструктура"
+      ],
+      "photoQuery": "Rolleston Christchurch New Zealand",
+      "mapsQuery": "Rolleston Christchurch New Zealand"
+    },
+    "christchurch|Rangiora": {
+      "name": "Rangiora",
+      "region": "Christchurch",
+      "description": "Крупный город к северу от Christchurch с самостоятельным центром и повседневными сервисами.",
+      "tags": [
+        "Город-спутник",
+        "Кафе",
+        "Инфраструктура"
+      ],
+      "photoQuery": "Rangiora Christchurch New Zealand",
+      "mapsQuery": "Rangiora Christchurch New Zealand"
+    }
+  },
+  "roadside": {
+    "huntly": {
+      "name": "Huntly",
+      "region": "Auckland → Rotorua",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Huntly New Zealand",
+      "mapsQuery": "Huntly New Zealand",
+      "coordinates": {
+        "lat": -37.545635,
+        "lon": 175.183077
+      },
+      "serviceSearch": true
+    },
+    "hamilton": {
+      "name": "Hamilton",
+      "region": "Auckland → Rotorua",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Hamilton New Zealand",
+      "mapsQuery": "Hamilton New Zealand",
+      "coordinates": {
+        "lat": -37.779344,
+        "lon": 175.29735
+      },
+      "serviceSearch": true
+    },
+    "matamata": {
+      "name": "Matamata",
+      "region": "Auckland → Rotorua",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "Кафе",
+        "АЗС",
+        "Продукты",
+        "Hobbiton"
+      ],
+      "photoQuery": "Matamata New Zealand",
+      "mapsQuery": "Matamata New Zealand",
+      "coordinates": {
+        "lat": -37.815008,
+        "lon": 175.773464
+      },
+      "serviceSearch": true
+    },
+    "putaruru": {
+      "name": "Putaruru",
+      "region": "Auckland → Rotorua",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Putaruru New Zealand",
+      "mapsQuery": "Putaruru New Zealand",
+      "coordinates": {
+        "lat": -38.051706,
+        "lon": 175.779352
+      },
+      "serviceSearch": true
+    },
+    "tirau": {
+      "name": "Tīrau village stop",
+      "region": "Auckland → Rotorua",
+      "description": "Небольшой удобный остановочный пункт на SH1/SH5 с кафе и магазинами",
+      "tags": [
+        "Кафе",
+        "Магазины"
+      ],
+      "photoQuery": "Tīrau village stop New Zealand",
+      "mapsQuery": "Tīrau village stop New Zealand",
+      "coordinates": {
+        "lat": -37.9857,
+        "lon": 175.7545
+      },
+      "serviceSearch": true
+    },
+    "opotiki": {
+      "name": "Ōpōtiki",
+      "region": "Rotorua → Gisborne",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Ōpōtiki New Zealand",
+      "mapsQuery": "Ōpōtiki New Zealand",
+      "coordinates": {
+        "lat": -38.012218,
+        "lon": 177.280663
+      },
+      "serviceSearch": true
+    },
+    "whakatane": {
+      "name": "Whakatāne",
+      "region": "Rotorua → Gisborne",
+      "description": "Крупный сервисный город на восточном побережье",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Whakatāne New Zealand",
+      "mapsQuery": "Whakatāne New Zealand",
+      "coordinates": {
+        "lat": -37.958,
+        "lon": 176.985
+      },
+      "serviceSearch": true
+    },
+    "waioeka": {
+      "name": "Waioeka Gorge lookout",
+      "region": "Rotorua → Gisborne",
+      "description": "Живописный участок ущелья",
+      "tags": [
+        "Смотровая"
+      ],
+      "photoQuery": "Waioeka Gorge lookout New Zealand",
+      "mapsQuery": "Waioeka Gorge lookout New Zealand",
+      "coordinates": {
+        "lat": -38.185,
+        "lon": 177.115
+      },
+      "conditions": "Видимость зависит от погоды; проверять безопасное место для остановки."
+    },
+    "morere": {
+      "name": "Morere Hot Springs",
+      "region": "Gisborne → Napier",
+      "description": "Термальные бассейны и короткая прогулка среди леса",
+      "tags": [
+        "Термальные источники",
+        "Лес",
+        "Отдых"
+      ],
+      "photoQuery": "Morere Hot Springs New Zealand",
+      "mapsQuery": "Morere Hot Springs New Zealand",
+      "coordinates": {
+        "lat": -39.092,
+        "lon": 177.675
+      }
+    },
+    "wairoa": {
+      "name": "Wairoa",
+      "region": "Gisborne → Napier",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Wairoa New Zealand",
+      "mapsQuery": "Wairoa New Zealand",
+      "coordinates": {
+        "lat": -39.040677,
+        "lon": 177.417547
+      },
+      "serviceSearch": true
+    },
+    "tutira": {
+      "name": "Lake Tūtira viewpoint",
+      "region": "Gisborne → Napier",
+      "description": "Озеро и место для короткой остановки",
+      "tags": [
+        "Озеро",
+        "Смотровая",
+        "Фото"
+      ],
+      "photoQuery": "Lake Tūtira viewpoint New Zealand",
+      "mapsQuery": "Lake Tūtira viewpoint New Zealand",
+      "coordinates": {
+        "lat": -39.185,
+        "lon": 176.86
+      },
+      "conditions": "Видимость зависит от погоды; проверять безопасное место для остановки."
+    },
+    "waipukurau": {
+      "name": "Waipukurau",
+      "region": "Napier → Wellington",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Waipukurau New Zealand",
+      "mapsQuery": "Waipukurau New Zealand",
+      "coordinates": {
+        "lat": -40.007362,
+        "lon": 176.554518
+      },
+      "serviceSearch": true
+    },
+    "dannevirke": {
+      "name": "Dannevirke",
+      "region": "Napier → Wellington",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Dannevirke New Zealand",
+      "mapsQuery": "Dannevirke New Zealand",
+      "coordinates": {
+        "lat": -40.202682,
+        "lon": 176.10474
+      },
+      "serviceSearch": true
+    },
+    "masterton": {
+      "name": "Masterton",
+      "region": "Napier → Wellington",
+      "description": "Крупный город Wairarapa: заправки, супермаркеты и кафе",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Masterton New Zealand",
+      "mapsQuery": "Masterton New Zealand",
+      "coordinates": {
+        "lat": -40.95,
+        "lon": 175.657
+      },
+      "serviceSearch": true
+    },
+    "featherston": {
+      "name": "Featherston",
+      "region": "Napier → Wellington",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Featherston New Zealand",
+      "mapsQuery": "Featherston New Zealand",
+      "coordinates": {
+        "lat": -41.115855,
+        "lon": 175.326894
+      },
+      "serviceSearch": true
+    },
+    "rimutaka": {
+      "name": "Rimutaka Summit lookout",
+      "region": "Napier → Wellington",
+      "description": "Виды на хребет",
+      "tags": [
+        "Горный перевал",
+        "Смотровая",
+        "Дорога"
+      ],
+      "photoQuery": "Rimutaka Summit lookout New Zealand",
+      "mapsQuery": "Rimutaka Summit lookout New Zealand",
+      "coordinates": {
+        "lat": -41.13,
+        "lon": 175.1
+      },
+      "conditions": "Видимость зависит от погоды; проверять безопасное место для остановки."
+    },
+    "picton": {
+      "name": "Picton",
+      "region": "Picton → Richmond / Nelson",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты",
+        "Паром"
+      ],
+      "photoQuery": "Picton New Zealand",
+      "mapsQuery": "Picton New Zealand",
+      "coordinates": {
+        "lat": -41.300009,
+        "lon": 174.025608
+      },
+      "serviceSearch": true
+    },
+    "blenheim": {
+      "name": "Blenheim",
+      "region": "Picton → Richmond / Nelson",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты",
+        "Винодельни"
+      ],
+      "photoQuery": "Blenheim New Zealand",
+      "mapsQuery": "Blenheim New Zealand",
+      "coordinates": {
+        "lat": -41.518455,
+        "lon": 173.954711
+      },
+      "serviceSearch": true
+    },
+    "havelock": {
+      "name": "Havelock",
+      "region": "Picton → Richmond / Nelson",
+      "description": "Удобная остановка на маршруте Queen Charlotte Drive / SH6",
+      "tags": [
+        "Кафе",
+        "Морепродукты",
+        "Природа"
+      ],
+      "photoQuery": "Havelock New Zealand",
+      "mapsQuery": "Havelock New Zealand",
+      "coordinates": {
+        "lat": -41.283,
+        "lon": 173.768
+      },
+      "serviceSearch": true
+    },
+    "pelorus": {
+      "name": "Pelorus Bridge Scenic Reserve",
+      "region": "Picton → Richmond / Nelson",
+      "description": "Река, короткие прогулки и места для отдыха",
+      "tags": [
+        "Река",
+        "Пикник",
+        "Прогулка"
+      ],
+      "photoQuery": "Pelorus Bridge Scenic Reserve New Zealand",
+      "mapsQuery": "Pelorus Bridge Scenic Reserve New Zealand",
+      "coordinates": {
+        "lat": -41.284,
+        "lon": 173.577
+      }
+    },
+    "motueka": {
+      "name": "Motueka",
+      "region": "Picton → Richmond / Nelson",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Motueka New Zealand",
+      "mapsQuery": "Motueka New Zealand",
+      "coordinates": {
+        "lat": -41.118659,
+        "lon": 172.999694
+      },
+      "serviceSearch": true
+    },
+    "murchison": {
+      "name": "Murchison",
+      "region": "Richmond / Nelson → Hokitika",
+      "description": "Заправки и кафе перед Buller Gorge",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Отдых"
+      ],
+      "photoQuery": "Murchison New Zealand",
+      "mapsQuery": "Murchison New Zealand",
+      "coordinates": {
+        "lat": -41.8,
+        "lon": 172.33
+      },
+      "serviceSearch": true
+    },
+    "reefton": {
+      "name": "Reefton",
+      "region": "Richmond / Nelson → Hokitika",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "История"
+      ],
+      "photoQuery": "Reefton New Zealand",
+      "mapsQuery": "Reefton New Zealand",
+      "coordinates": {
+        "lat": -42.115515,
+        "lon": 171.861058
+      },
+      "serviceSearch": true
+    },
+    "greymouth": {
+      "name": "Greymouth",
+      "region": "Richmond / Nelson → Hokitika",
+      "description": "Крупный сервисный центр West Coast",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Greymouth New Zealand",
+      "mapsQuery": "Greymouth New Zealand",
+      "coordinates": {
+        "lat": -42.45,
+        "lon": 171.21
+      },
+      "serviceSearch": true
+    },
+    "mahinapua": {
+      "name": "Lake Mahinapua viewpoint",
+      "region": "Hokitika → Franz Josef",
+      "description": "Озеро и короткая прогулка",
+      "tags": [
+        "Озеро",
+        "Прогулка",
+        "Фото"
+      ],
+      "photoQuery": "Lake Mahinapua viewpoint New Zealand",
+      "mapsQuery": "Lake Mahinapua viewpoint New Zealand",
+      "coordinates": {
+        "lat": -42.8,
+        "lon": 170.96
+      },
+      "conditions": "Видимость зависит от погоды; проверять безопасное место для остановки."
+    },
+    "harihari": {
+      "name": "Harihari",
+      "region": "Hokitika → Franz Josef",
+      "description": "Небольшая точка для перерыва на SH6",
+      "tags": [
+        "Отдых",
+        "Кафе"
+      ],
+      "photoQuery": "Harihari New Zealand",
+      "mapsQuery": "Harihari New Zealand",
+      "coordinates": {
+        "lat": -42.78,
+        "lon": 170.71
+      },
+      "serviceSearch": true
+    },
+    "whataroa": {
+      "name": "Whataroa",
+      "region": "Hokitika → Franz Josef",
+      "description": "Заправка и базовые сервисы по пути к ледникам",
+      "tags": [
+        "АЗС",
+        "Отдых"
+      ],
+      "photoQuery": "Whataroa New Zealand",
+      "mapsQuery": "Whataroa New Zealand",
+      "coordinates": {
+        "lat": -43.25,
+        "lon": 170.37
+      },
+      "serviceSearch": true
+    },
+    "fox": {
+      "name": "Fox Glacier village",
+      "region": "Franz Josef → Cromwell",
+      "description": "Кафе, заправка и доступ к Lake Matheson",
+      "tags": [
+        "Ледник",
+        "Кафе",
+        "АЗС",
+        "Прогулка"
+      ],
+      "photoQuery": "Fox Glacier village New Zealand",
+      "mapsQuery": "Fox Glacier village New Zealand",
+      "coordinates": {
+        "lat": -43.464,
+        "lon": 170.018
+      },
+      "serviceSearch": true
+    },
+    "knights": {
+      "name": "Knights Point lookout",
+      "region": "Franz Josef → Cromwell",
+      "description": "Прибрежная смотровая на SH6",
+      "tags": [
+        "Смотровая",
+        "Побережье",
+        "Фото"
+      ],
+      "photoQuery": "Knights Point lookout New Zealand",
+      "mapsQuery": "Knights Point lookout New Zealand",
+      "coordinates": {
+        "lat": -43.875,
+        "lon": 169.05
+      },
+      "conditions": "Видимость зависит от погоды; проверять безопасное место для остановки."
+    },
+    "haast": {
+      "name": "Haast",
+      "region": "Franz Josef → Cromwell",
+      "description": "Последние основные сервисы перед Haast Pass",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Haast New Zealand",
+      "mapsQuery": "Haast New Zealand",
+      "coordinates": {
+        "lat": -43.88,
+        "lon": 169.05
+      },
+      "serviceSearch": true
+    },
+    "bluepools": {
+      "name": "Blue Pools Track",
+      "region": "Franz Josef → Cromwell",
+      "description": "Короткий пеший маршрут к бирюзовой воде",
+      "tags": [
+        "Природа",
+        "Прогулка",
+        "Река"
+      ],
+      "photoQuery": "Blue Pools Track New Zealand",
+      "mapsQuery": "Blue Pools Track New Zealand",
+      "coordinates": {
+        "lat": -44.125,
+        "lon": 169.31
+      }
+    },
+    "wanaka": {
+      "name": "Wānaka",
+      "region": "Franz Josef → Cromwell",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Wānaka New Zealand",
+      "mapsQuery": "Wānaka New Zealand",
+      "coordinates": {
+        "lat": -44.68993,
+        "lon": 169.147596
+      },
+      "serviceSearch": true
+    },
+    "queenstown": {
+      "name": "Queenstown",
+      "region": "Cromwell → Te Anau",
+      "description": "Большой выбор кафе, супермаркетов и заправок",
+      "tags": [
+        "Кафе",
+        "АЗС",
+        "Продукты",
+        "Город"
+      ],
+      "photoQuery": "Queenstown New Zealand",
+      "mapsQuery": "Queenstown New Zealand",
+      "coordinates": {
+        "lat": -45.031,
+        "lon": 168.662
+      },
+      "serviceSearch": true
+    },
+    "kingston": {
+      "name": "Kingston",
+      "region": "Cromwell → Te Anau",
+      "description": "Небольшой посёлок у южного края Lake Wakatipu",
+      "tags": [
+        "Отдых",
+        "Виды"
+      ],
+      "photoQuery": "Kingston New Zealand",
+      "mapsQuery": "Kingston New Zealand",
+      "coordinates": {
+        "lat": -45.335,
+        "lon": 168.72
+      }
+    },
+    "mossburn": {
+      "name": "Mossburn",
+      "region": "Cromwell → Te Anau",
+      "description": "Удобный перерыв перед Te Anau",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Отдых"
+      ],
+      "photoQuery": "Mossburn New Zealand",
+      "mapsQuery": "Mossburn New Zealand",
+      "coordinates": {
+        "lat": -45.666,
+        "lon": 168.24
+      },
+      "serviceSearch": true
+    },
+    "kingston2": {
+      "name": "Kingston",
+      "region": "Te Anau → Twizel",
+      "description": "Удобная пауза на южном берегу Lake Wakatipu",
+      "tags": [
+        "Отдых",
+        "Виды"
+      ],
+      "photoQuery": "Kingston New Zealand",
+      "mapsQuery": "Kingston New Zealand",
+      "coordinates": {
+        "lat": -45.335,
+        "lon": 168.72
+      }
+    },
+    "cromwell": {
+      "name": "Cromwell",
+      "region": "Te Anau → Twizel",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Cromwell New Zealand",
+      "mapsQuery": "Cromwell New Zealand",
+      "coordinates": {
+        "lat": -45.044109,
+        "lon": 169.197326
+      },
+      "serviceSearch": true
+    },
+    "lindis": {
+      "name": "Lindis Pass lookout",
+      "region": "Te Anau → Twizel",
+      "description": "Горный перевал и панорамная остановка",
+      "tags": [
+        "Горный перевал",
+        "Смотровая",
+        "Живописная дорога"
+      ],
+      "photoQuery": "Lindis Pass lookout New Zealand",
+      "mapsQuery": "Lindis Pass lookout New Zealand",
+      "coordinates": {
+        "lat": -44.6,
+        "lon": 169.65
+      },
+      "conditions": "Видимость зависит от погоды; проверять безопасное место для остановки."
+    },
+    "omarama": {
+      "name": "Omarama",
+      "region": "Te Anau → Twizel",
+      "description": "Заправка и кафе перед Mackenzie Basin",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Парапланеризм"
+      ],
+      "photoQuery": "Omarama New Zealand",
+      "mapsQuery": "Omarama New Zealand",
+      "coordinates": {
+        "lat": -44.49,
+        "lon": 169.97
+      },
+      "serviceSearch": true
+    },
+    "pukaki": {
+      "name": "Lake Pukaki viewpoint",
+      "region": "Twizel → Christchurch",
+      "description": "Одна из лучших обзорных точек на Aoraki / Mount Cook",
+      "tags": [
+        "Озеро",
+        "Смотровая",
+        "Фото"
+      ],
+      "photoQuery": "Lake Pukaki viewpoint New Zealand",
+      "mapsQuery": "Lake Pukaki viewpoint New Zealand",
+      "coordinates": {
+        "lat": -44.16,
+        "lon": 170.14
+      },
+      "conditions": "Видимость зависит от погоды; проверять безопасное место для остановки."
+    },
+    "tekapo": {
+      "name": "Lake Tekapo",
+      "region": "Twizel → Christchurch",
+      "description": "Кафе, заправка, озеро и Church of the Good Shepherd",
+      "tags": [
+        "Озеро",
+        "Церковь",
+        "Звёздное небо"
+      ],
+      "photoQuery": "Lake Tekapo New Zealand",
+      "mapsQuery": "Lake Tekapo New Zealand",
+      "coordinates": {
+        "lat": -44.004,
+        "lon": 170.477
+      },
+      "serviceSearch": true
+    },
+    "fairlie": {
+      "name": "Fairlie",
+      "region": "Twizel → Christchurch",
+      "description": "Кафе и топливо на SH8",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Пекарня"
+      ],
+      "photoQuery": "Fairlie New Zealand",
+      "mapsQuery": "Fairlie New Zealand",
+      "coordinates": {
+        "lat": -44.1,
+        "lon": 170.83
+      },
+      "serviceSearch": true
+    },
+    "geraldine": {
+      "name": "Geraldine",
+      "region": "Twizel → Christchurch",
+      "description": "Удобное место для перерыва, заправки, кафе и покупок",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Geraldine New Zealand",
+      "mapsQuery": "Geraldine New Zealand",
+      "coordinates": {
+        "lat": -44.094111,
+        "lon": 171.243159
+      },
+      "serviceSearch": true
+    },
+    "ashburton": {
+      "name": "Ashburton",
+      "region": "Twizel → Christchurch",
+      "description": "Крупный город для топлива, супермаркета и перерыва",
+      "tags": [
+        "АЗС",
+        "Кафе",
+        "Продукты"
+      ],
+      "photoQuery": "Ashburton New Zealand",
+      "mapsQuery": "Ashburton New Zealand",
+      "coordinates": {
+        "lat": -43.9,
+        "lon": 171.75
+      },
+      "serviceSearch": true
+    }
+  }
+}
