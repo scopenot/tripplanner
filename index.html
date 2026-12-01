@@ -375,6 +375,15 @@ pointer-events:none;filter:drop-shadow(0 0 .7px #a48bcf);z-index:2;
 @media(max-width:850px){.cloud-image{height:125px}.cloud-title-row{padding:9px 10px}.cloud-content{padding:9px 10px}.cloud-base-facts{gap:4px}}
 @media(prefers-reduced-motion:reduce){.poi-anchor.is-expanded .poi-bubble,.cloud-image img{transition:none!important}}
 
+
+.cloud-photo-credit{display:flex;flex-wrap:wrap;gap:4px 8px;color:#b9abd1;font-size:9px;line-height:1.35}
+.cloud-photo-credit[hidden],.cloud-photo-credit a[hidden]{display:none}
+.cloud-photo-credit a{color:#cdb9ed!important;text-decoration:none}
+.cloud-photo-credit a:hover{text-decoration:underline}
+.cloud-body-slot{animation:cloudReveal .26s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cloudReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.cloud-body-slot{animation:none}}
+
 </style>
 </head>
 <body>
@@ -391,7 +400,7 @@ pointer-events:none;filter:drop-shadow(0 0 .7px #a48bcf);z-index:2;
 </main>
 
 </div>
-<dialog class="photo-dialog" id="photoDialog"><div class="photo-dialog-head"><b id="photoTitle"></b><button type="button" id="photoClose" aria-label="Закрыть фото">×</button></div><img id="photoLarge" alt=""><div class="photo-dialog-foot"><span>Иллюстрация из Wikipedia</span><a id="photoSource" target="_blank" rel="noopener noreferrer">Открыть источник ↗</a></div></dialog>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const BASES=[
@@ -423,7 +432,117 @@ const PLANS={short:{title:'Компактный маршрут',nights:[3,3,2,2,
 let currentPlan='medium', nights=PLANS.medium.nights.slice(), activeId='auckland', selectedPoi=null, routeLayers=[], routeLabelRecords=[], branchLayers=[], poiMarkers=[], infraMarkers=[], eventMarkers=[], transitMarkers=[], baseMarkers={}, cityBoundaryLayers=[], routeData=[], roadsidePoiData=null, roadsidePoiPromise=null, infraLoaded=false, hoverToken=0, baseHoverTimer=null, roadHoverTimer=null, activeRoadLabel=null, activeBaseHoverId=null, routeVersion=0, routeRoutesReady=false;
 let lockedContext=null,currentContext=null,queuedContext=null,contextTimer=null,roadVisuals=[],routesStarted=false,branchToken=0,branchKey='',routeLabelSerial=0,selectedRoadsidePoiKey=null,poiDetailsData=null,poiDetailsPromise=null,selectedPoiCardToken=0,expandedCityId=null,expandedCloud=null,overviewPoiMarkers=[],cloudLayoutFrame=0;
 const photoCache=new Map(),objectPhotoCache=new Map(),branchCache=new Map();
-const CITY_WIKI={auckland:'Auckland',rotorua:'Rotorua',gisborne:'Gisborne, New Zealand',napier:'Napier, New Zealand',wellington:'Wellington',nelson:'Richmond, New Zealand',hokitika:'Hokitika',franz:'Franz Josef, New Zealand',cromwell:'Cromwell, New Zealand',teanau:'Te Anau',twizel:'Twizel',christchurch:'Christchurch'};
+const CITY_WIKI={auckland:'Auckland',rotorua:'Rotorua',gisborne:'Gisborne, New Zealand',napier:'Napier, New Zealand',wellington:'Wellington',nelson:'Richmond, Tasman',hokitika:'Hokitika',franz:'Franz Josef, New Zealand',cromwell:'Cromwell, New Zealand',teanau:'Te Anau',twizel:'Twizel',christchurch:'Christchurch'};
+const CITY_PHOTOS={
+  "auckland": {
+    "title": "Auckland skyline from Viaduct Harbour.jpg",
+    "author": "Chiara Coetzee",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Auckland_skyline_from_Viaduct_Harbour.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Auckland_skyline_from_Viaduct_Harbour.jpg/960px-Auckland_skyline_from_Viaduct_Harbour.jpg",
+    "alternate": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Auckland_skyline_from_Viaduct_Harbour.jpg/960px-Auckland_skyline_from_Viaduct_Harbour.jpg"
+  },
+  "rotorua": {
+    "title": "RotoruaAerial.jpg",
+    "author": "Carl Lindberg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "url": "https://commons.wikimedia.org/wiki/File:RotoruaAerial.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/RotoruaAerial.jpg/960px-RotoruaAerial.jpg",
+    "alternate": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/RotoruaAerial.jpg/960px-RotoruaAerial.jpg"
+  },
+  "gisborne": {
+    "title": "View over Gisborne.jpg",
+    "author": "Pseudopanax",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:View_over_Gisborne.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/View_over_Gisborne.jpg/960px-View_over_Gisborne.jpg",
+    "alternate": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/View_over_Gisborne.jpg/960px-View_over_Gisborne.jpg"
+  },
+  "napier": {
+    "title": "Marine Parade, Napier.jpg",
+    "author": "Panamitsu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Marine_Parade%2C_Napier.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Marine_Parade%2C_Napier.jpg/960px-Marine_Parade%2C_Napier.jpg",
+    "alternate": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Marine_Parade%2C_Napier.jpg/960px-Marine_Parade%2C_Napier.jpg"
+  },
+  "wellington": {
+    "title": "Wellington from the Mount Victoria lookout.jpg",
+    "author": "Tom Ackroyd",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Wellington_from_the_Mount_Victoria_lookout.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Wellington_from_the_Mount_Victoria_lookout.jpg/960px-Wellington_from_the_Mount_Victoria_lookout.jpg",
+    "alternate": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Wellington_from_the_Mount_Victoria_lookout.jpg/960px-Wellington_from_the_Mount_Victoria_lookout.jpg"
+  },
+  "nelson": {
+    "title": "Richmond And Nelson From Southeast.jpg",
+    "author": "Ingolfson",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Richmond_And_Nelson_From_Southeast.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Richmond_And_Nelson_From_Southeast.jpg/960px-Richmond_And_Nelson_From_Southeast.jpg",
+    "alternate": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Richmond_And_Nelson_From_Southeast.jpg/960px-Richmond_And_Nelson_From_Southeast.jpg"
+  },
+  "hokitika": {
+    "title": "Hokitika Clock Tower.jpg",
+    "author": "Szilas",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Hokitika_Clock_Tower.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Hokitika_Clock_Tower.jpg/960px-Hokitika_Clock_Tower.jpg",
+    "alternate": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Hokitika_Clock_Tower.jpg/960px-Hokitika_Clock_Tower.jpg"
+  },
+  "franz": {
+    "title": "Main street of Franz Josef in the morning with snow-covered Baird Range and Fritz Range in the background.jpg",
+    "author": "Pseudopanax",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Main_street_of_Franz_Josef_in_the_morning_with_snow-covered_Baird_Range_and_Fritz_Range_in_the_background.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Main_street_of_Franz_Josef_in_the_morning_with_snow-covered_Baird_Range_and_Fritz_Range_in_the_background.jpg/960px-Main_street_of_Franz_Josef_in_the_morning_with_snow-covered_Baird_Range_and_Fritz_Range_in_the_background.jpg",
+    "alternate": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Main_street_of_Franz_Josef_in_the_morning_with_snow-covered_Baird_Range_and_Fritz_Range_in_the_background.jpg/960px-Main_street_of_Franz_Josef_in_the_morning_with_snow-covered_Baird_Range_and_Fritz_Range_in_the_background.jpg"
+  },
+  "cromwell": {
+    "title": "View of Cromwell, Otago, New Zealand.jpg",
+    "author": "AnnWoolliams",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:View_of_Cromwell%2C_Otago%2C_New_Zealand.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/View_of_Cromwell%2C_Otago%2C_New_Zealand.jpg/960px-View_of_Cromwell%2C_Otago%2C_New_Zealand.jpg",
+    "alternate": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/View_of_Cromwell%2C_Otago%2C_New_Zealand.jpg/960px-View_of_Cromwell%2C_Otago%2C_New_Zealand.jpg"
+  },
+  "teanau": {
+    "title": "Lake Te Anau October 2026.jpg",
+    "author": "Hillmenco",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Lake_Te_Anau_October_2026.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Lake_Te_Anau_October_2026.jpg/960px-Lake_Te_Anau_October_2026.jpg",
+    "alternate": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Lake_Te_Anau_October_2026.jpg/960px-Lake_Te_Anau_October_2026.jpg"
+  },
+  "twizel": {
+    "title": "Tasman Road in Twizel.jpg",
+    "author": "Krzysztof Golik",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Tasman_Road_in_Twizel.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Tasman_Road_in_Twizel.jpg/960px-Tasman_Road_in_Twizel.jpg",
+    "alternate": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Tasman_Road_in_Twizel.jpg/960px-Tasman_Road_in_Twizel.jpg"
+  },
+  "christchurch": {
+    "title": "Christchurch viewed from the Port Hills, 2025.jpg",
+    "author": "Christchurch City Council",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Christchurch_viewed_from_the_Port_Hills%2C_2025.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Christchurch_viewed_from_the_Port_Hills%2C_2025.jpg/960px-Christchurch_viewed_from_the_Port_Hills%2C_2025.jpg",
+    "alternate": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Christchurch_viewed_from_the_Port_Hills%2C_2025.jpg/960px-Christchurch_viewed_from_the_Port_Hills%2C_2025.jpg"
+  }
+};
 const CACHE_DAY=86400000, DATA_VERSION='2026-11-30.1', ROAD_DATA_VERSION='2026-11-30.2', POI_DETAILS_VERSION='2026-12-01.1';
 function cacheRead(key,maxAge){try{const item=JSON.parse(localStorage.getItem(key)||'null');if(!item||!item.savedAt||Date.now()-item.savedAt>maxAge){localStorage.removeItem(key);return null}return item.value??null}catch(e){return null}}
 function cacheWrite(key,value){try{localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),value}));return true}catch(e){console.warn('Local cache unavailable',e);return false}}
@@ -652,7 +771,7 @@ const hemi=isLat?(value<0?'S':'N'):(value<0?'W':'E');
 return Math.abs(value).toFixed(3)+'° '+hemi;
 }
 function normalPhotoName(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
-function photoUrlAllowed(url){return /^https:\/\/(?:upload\.wikimedia\.org|[a-z-]+\.wikipedia\.org)\//i.test(String(url||''))}
+function photoUrlAllowed(url){return /^https:\/\/(?:upload\.wikimedia\.org|thumb\.wikimedia\.org|[a-z-]+\.wikipedia\.org)\//i.test(String(url||''))}
 function fetchPhotoJson(url){
 const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);
 return fetch(url,{signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error('Photo '+r.status);return r.json()}).finally(()=>clearTimeout(timer));
@@ -690,7 +809,7 @@ objectPhotoCache.set(key,request);return request;
 function baseDatesText(base){const d=dates().find(x=>x.id===base.id);return fmtDate(d.a)+' — '+fmtDate(d.z)+' · '+d.n+' ноч.'}
 function baseDetail(base){
 const idx=BASES.findIndex(x=>x.id===base.id);
-return {name:base.name,description:base.desc,tags:['База проживания',idx<5?'Северный остров':'Южный остров'],lat:base.lat,lon:base.lon,region:base.name,wikiTitle:CITY_WIKI[base.id],photoQuery:(CITY_WIKI[base.id]||base.name)+' New Zealand',mapsQuery:(base.id==='nelson'?'Richmond Nelson':base.name)+' New Zealand',serviceSearch:true,base};
+return {name:base.name,description:base.desc,tags:['База проживания',idx<5?'Северный остров':'Южный остров'],lat:base.lat,lon:base.lon,region:base.name,photo:CITY_PHOTOS[base.id],wikiTitle:CITY_WIKI[base.id],photoQuery:(CITY_WIKI[base.id]||base.name)+' New Zealand',mapsQuery:(base.id==='nelson'?'Richmond Nelson':base.name)+' New Zealand',serviceSearch:true,base};
 }
 function cloudDetailHtml(p,kind,base){
 const maps=poiMapsUrl(p),tags=p.tags||[],distance=base&&kind==='local'?poiDistance(base,[p.name,p.lat,p.lon]):null;
@@ -708,23 +827,35 @@ baseInfo+
 '<div class="cloud-route-status"></div>'+
 (p.conditions?'<div class="selected-poi-conditions"><b>Условия посещения</b><span>'+esc(p.conditions)+'</span></div>':'')+
 (links?'<div class="cloud-section"><b>Инфраструктура поблизости</b><div class="cloud-service-links">'+links+'</div></div>':'')+cityPlaces+
-'<div class="cloud-footer"><a href="'+maps+'" target="_blank" rel="noopener noreferrer">Открыть в Google Maps ↗</a><a class="cloud-photo-source" hidden target="_blank" rel="noopener noreferrer">Источник фото ↗</a></div>'+
+'<div class="cloud-footer"><a href="'+maps+'" target="_blank" rel="noopener noreferrer">Открыть в Google Maps ↗</a></div><div class="cloud-photo-credit" hidden><a class="cloud-photo-source" target="_blank" rel="noopener noreferrer">Источник фото ↗</a><a class="cloud-photo-license" hidden target="_blank" rel="noopener noreferrer"></a></div>'+
 '</div></div>';
 }
 function fillCloudPhoto(root,p){
 const image=root.querySelector('.cloud-image');if(!image)return;
-const token=++selectedPoiCardToken;
-loadPoiCardPhoto(p).then(photo=>{
-if(token!==selectedPoiCardToken||!root.isConnected||!image.isConnected)return;
-const src=root.querySelector('.cloud-photo-source');
-if(!photo){image.innerHTML='<div class="cloud-image-placeholder">Фото объекта недоступно</div>';return}
+const token=++selectedPoiCardToken,valid=()=>token===selectedPoiCardToken&&root.isConnected&&image.isConnected;
+const credit=root.querySelector('.cloud-photo-credit'),src=root.querySelector('.cloud-photo-source'),license=root.querySelector('.cloud-photo-license');
+const unavailable=()=>{if(!valid())return;image.innerHTML='<div class="cloud-image-placeholder">Фото объекта недоступно</div>';if(credit)credit.hidden=true;scheduleCloudLayout()};
+function display(photo,next){
+if(!valid())return;
+if(!photo||!photoUrlAllowed(photo.src)){next();return}
 const img=document.createElement('img');img.alt=photo.title||p.name;img.decoding='async';img.loading='eager';
-img.onerror=()=>{if(image.isConnected){image.innerHTML='<div class="cloud-image-placeholder">Фото объекта недоступно</div>';if(src)src.hidden=true;scheduleCloudLayout()}};
-img.onload=()=>scheduleCloudLayout();image.replaceChildren(img);img.src=photo.src;
-if(src){src.href=photo.url;src.hidden=false}
+img.onerror=()=>{if(valid())next()};
+img.onload=()=>{
+if(!valid())return;
+image.replaceChildren(img);
+if(credit)credit.hidden=false;
+if(src){src.href=photo.url;src.textContent=photo.author?'Фото: '+photo.author+' · Commons ↗':'Источник фото ↗'}
+if(license){license.hidden=!photo.licenseUrl;if(photo.licenseUrl){license.href=photo.licenseUrl;license.textContent=photo.license}}
 scheduleCloudLayout();
-});
+};
+img.src=photo.src;
 }
+function searchFallback(){if(valid())loadPoiCardPhoto(p).then(photo=>display(photo,unavailable))}
+if(p.photo){
+display(p.photo,()=>display({...p.photo,src:p.photo.alternate},searchFallback));
+}else searchFallback();
+}
+
 function cloudPlacement(x,y,w,h,width,height){
 const gap=34,margin=14,clamp=(n,a,b)=>Math.max(a,Math.min(Math.max(a,b),n));
 const right=w-x-gap-margin,left=x-gap-margin;
@@ -773,6 +904,7 @@ root.style.setProperty('--cloud-top',(pos.top-anchor.y)+'px');
 function closeExpandedCloud(){
 const old=expandedCloud;expandedCloud=null;expandedCityId=null;selectedPoiCardToken++;
 if(!old)return;
+map.getPane('poiPane').style.zIndex=670;
 const root=old.root;
 if(old.kind==='base'){
 const rec=old.record,base=old.detail.base;
@@ -821,7 +953,7 @@ const detail=baseDetail(base);
 const html='<div class="cloud-title-row"><div class="city-cloud-heading">'+cityLabelContent(base)+'</div><button class="cloud-close" data-cloud-close data-cloud-control type="button" aria-label="Закрыть карточку">×</button></div><div class="cloud-body-slot">'+cloudDetailHtml(detail,'base',base)+'</div>';
 rec.label.setContent(html);
 const root=rec.label.getElement();if(!root)return;
-root.classList.add('city-cloud-expanded');expandedCloud={kind:'base',root,record:rec,detail,base};
+root.classList.add('city-cloud-expanded');expandedCloud={kind:'base',root,record:rec,detail,base};map.getPane('poiPane').style.zIndex=640;
 $('routeInfo').classList.remove('show');bindExpandedCard(root,base);fillCloudPhoto(root,detail);scheduleCloudLayout();
 }
 function openPointCloud(kind,point,marker,base=null){
@@ -834,7 +966,7 @@ const title=kind==='local'?cityPoiCalloutHtml(point,false):roadsideCalloutHtml(p
 inner.innerHTML='<div class="cloud-title-row">'+title+'<button class="cloud-close" data-cloud-close data-cloud-control type="button" aria-label="Закрыть карточку">×</button></div><div class="cloud-body-slot">'+cloudDetailHtml(detail,kind,base)+'</div>';
 if(kind==='local')selectedPoi=point;else selectedRoadsidePoiKey=roadsidePoiKey(point);
 anchor.classList.remove('is-card-selected');anchor.classList.add('is-expanded');marker.setZIndexOffset(2000);
-expandedCloud={kind,root,marker,point,detail,base};
+expandedCloud={kind,root,marker,point,detail,base};map.getPane('poiPane').style.zIndex=670;
 $('routeInfo').classList.remove('show');
 bindExpandedCard(root,base);fillCloudPhoto(root,detail);refreshCloudContentWhenDataArrives(expandedCloud);scheduleCloudLayout();
 }
@@ -1143,8 +1275,8 @@ pois.forEach((p,i)=>{
 const key=roadsidePoiKey(p),dir=i%2?'left':'right';
 const html='<div class="poi-anchor '+dir+'"><button class="poi-dot" type="button" aria-label="'+esc(p.name)+'"></button><div class="poi-bubble"><div class="poi-bubble-inner">'+roadsideCalloutHtml(p,false)+'</div></div></div>';
 const icon=L.divIcon({className:'poi-marker-icon',html,iconSize:[1,1],iconAnchor:[0,0]});
-const marker=L.marker([p.lat,p.lon],{pane:'poiPane',icon,title:p.name,keyboard:true,riseOnHover:true,bubblingMouseEvents:false}).addTo(map);
-marker.on('mouseover',()=>{clearQueuedContext();marker.getElement()?.querySelector('.poi-anchor')?.classList.add('is-hover')});
+const marker=L.marker([p.lat,p.lon],{pane:'poiPane',icon,keyboard:true,riseOnHover:true,bubblingMouseEvents:false}).addTo(map);
+marker.on('mouseover',()=>{clearQueuedContext();if(expandedCloud?.marker!==marker)marker.getElement()?.querySelector('.poi-anchor')?.classList.add('is-hover')});
 marker.on('mouseout',()=>{const anchor=marker.getElement()?.querySelector('.poi-anchor');if(selectedRoadsidePoiKey!==key)anchor?.classList.remove('is-hover')});
 marker.on('click',e=>{
 if(e.originalEvent?.target?.closest('a,[data-cloud-control]'))return;
@@ -1172,14 +1304,9 @@ if(action==='retry'){loadRoadsidePOIs();return}
 if(action==='road-poi'&&currentContext?.kind==='road'){
 const p=roadsidePoints(currentContext.labels)[index];if(p)showRoadsidePopup(p,transitMarkers.find(m=>m._roadsidePoi===p));return}
 if(action==='poi'&&currentContext?.kind==='city'){const b=BASES.find(x=>x.id===currentContext.id);if(b?.poi[index])showPoi(b,b.poi[index]);return}
-if(action==='photo'&&button.dataset.src){
-pinCurrent();$('photoTitle').textContent=button.dataset.title;$('photoLarge').src=button.dataset.src;$('photoLarge').alt=button.dataset.title;$('photoSource').href=button.dataset.source;
-const dialog=$('photoDialog');if(!dialog.open)dialog.showModal();
-}
+
 });
-$('photoClose').onclick=()=>$('photoDialog').close();
-$('photoDialog').addEventListener('click',e=>{if(e.target===$('photoDialog'))$('photoDialog').close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('photoDialog').open)resetMapSelection()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(expandedCloud)closeCloudKeepContext();else resetMapSelection()}});
 map.on('dragstart',clearQueuedContext);
 map.on('moveend zoomend resize',()=>{renderOverviewPois();scheduleCloudLayout()});
 map.on('move zoom',scheduleCloudLayout);
