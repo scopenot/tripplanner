@@ -783,7 +783,7 @@ renderInfo(title,head+'<div class="status">'+pois.length+' мест для ос�
 pois.forEach((p,i)=>{
 const color=roadsideColor(p),marker=L.circleMarker([p.lat,p.lon],{pane:'poiPane',radius:7,color:'#f7f0ff',weight:2,fillColor:color,fillOpacity:1,bubblingMouseEvents:false}).addTo(map);
 const dir=i%2?'left':'right',key=roadsidePoiKey(p);
-marker.bindTooltip(roadsideCalloutHtml(p,false),{direction:dir,offset:L.point(23,0),className:'poi-callout',opacity:1,interactive:true});
+marker.bindTooltip(roadsideCalloutHtml(p,false),{direction:dir,offset:L.point(dir==='right'?23:-23,0),className:'poi-callout',opacity:1,interactive:true});
 marker.on('mouseover',()=>{
 clearQueuedContext();marker.setRadius(10);marker.setStyle({weight:3,fillColor:'#bca5ed',color:'#fff'});
 });
