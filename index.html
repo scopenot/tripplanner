@@ -569,17 +569,19 @@ return Math.abs(value).toFixed(3)+'° '+hemi;
 function loadPoiCardPhoto(p){
 const query=p.photoQuery||p.name+' New Zealand',key=query.toLowerCase();
 if(objectPhotoCache.has(key))return objectPhotoCache.get(key);
-const words=query.toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').filter(x=>x.length>2&&!['new','zealand','the','and','region','district'].includes(x));
-const request=fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(query)+'&gsrlimit=6&gsrnamespace=0&prop=pageimages&format=json&pithumbsize=1100&origin=*')
+const nameWords=(p.name||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').filter(x=>x.length>2&&!['new','zealand','the','and','region','district'].includes(x));
+const contextWords=query.toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').filter(x=>x.length>3&&!nameWords.includes(x)&&!['new','zealand','region','district'].includes(x));
+const request=fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(query)+'&gsrlimit=8&gsrnamespace=0&prop=pageimages&format=json&pithumbsize=1100&origin=*')
 .then(r=>{if(!r.ok)throw Error('Image search '+r.status);return r.json()})
 .then(j=>{
 const pages=Object.values(j.query?.pages||{}).filter(x=>x.thumbnail?.source).map(page=>{
 const title=(page.title||'').toLowerCase().replace(/[^a-z0-9]+/g,' ');
-const score=words.reduce((n,w)=>n+(title.includes(w)?1:0),0);
-return {...page,_score:score};
+const nameScore=nameWords.reduce((n,w)=>n+(title.includes(w)?1:0),0);
+const contextScore=contextWords.reduce((n,w)=>n+(title.includes(w)?1:0),0);
+return {...page,_score:nameScore*3+contextScore,_nameScore:nameScore};
 }).sort((a,b)=>b._score-a._score||(a.index||0)-(b.index||0));
 const page=pages[0];
-if(!page||page._score<1)return null;
+if(!page||page._nameScore<1)return null;
 return {src:page.thumbnail.source,title:page.title,url:'https://en.wikipedia.org/?curid='+page.pageid};
 }).catch(()=>null);
 objectPhotoCache.set(key,request);return request;
