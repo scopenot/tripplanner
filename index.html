@@ -1049,9 +1049,8 @@ const horizontal=Math.abs(edge.x-rect.left)<1||Math.abs(edge.x-rect.right)<1;
 const side=horizontal?(Math.abs(edge.x-rect.left)<1?'right':'left'):(Math.abs(edge.y-rect.top)<1?'bottom':'top');
 const arrow=horizontal?clampNumber(edge.y-rect.top,19,rect.height-19):clampNumber(edge.x-rect.left,19,rect.width-19);
 root.dataset.cloudSide=side;root.style.setProperty('--cloud-arrow',arrow+'px');
-const tip={x:horizontal?edge.x+(side==='right'?-10:10):rect.left+arrow,y:horizontal?rect.top+arrow:edge.y+(side==='bottom'?-10:10)};
-const line=cloudConnector?.querySelector('line');
-if(line){line.setAttribute('x1',anchor.x);line.setAttribute('y1',anchor.y);line.setAttribute('x2',tip.x);line.setAttribute('y2',tip.y);cloudConnector.style.display='block'}
+// The cloud's small pointer is sufficient; do not extend it with a line.
+if(cloudConnector)cloudConnector.style.display='none';
 }
 function layoutExpandedCloud(){
 const cloud=expandedCloud;if(!cloud?.root?.isConnected)return;
