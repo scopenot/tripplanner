@@ -42,7 +42,17 @@ function setupDayTrips() {
     }).join('');
     tab.innerHTML='<p class="trip-intro"><span lang="en">Day Trips &amp; Coastal Walks</span> · ★ приоритетные выезды</p><label class="trip-filter">Выезды из базы<select id="tripFilter">'+
       '<option value="">Все остановки</option>'+options+'</select></label>'+cards;
-    $('tripFilter').onchange=e=>{filter=e.target.value;drawList();drawMarkers();$('tripFilter').focus()};
+    $('tripFilter').onchange=e=>{
+      filter=e.target.value;drawList();drawMarkers();fitVisibleTrips();$('tripFilter').focus();
+    };
+  }
+  function fitVisibleTrips() {
+    if(markers.size)map.fitBounds([...markers.values()].map(m=>m.getLatLng()),{padding:[35,35],maxZoom:12,animate:false});
+  }
+  function labelPoint(marker) {
+    const permanent=map.getZoom()>=12;
+    if(marker.getTooltip()?.options.permanent===permanent)return;
+    marker.unbindTooltip().bindTooltip(marker.options.title,{permanent,direction:'right',offset:[10,0]});
   }
   function pointButton(id) {
     return '<button type="button" data-trip-point="'+id+'">'+esc(points[id].name)+'</button>';
@@ -54,17 +64,20 @@ function setupDayTrips() {
   function drawMarkers() {
     updateParkLabel();
     layer.clearLayers();markers.clear();
-    if(currentPlan!=='v3'||!toggle.checked){layer.remove();return}
     const visible=groups.filter(g=>!filter||g.bases.includes(filter));
+    $('tripCount').textContent=visible.reduce((n,g)=>n+g.places.length,0);
+    if(currentPlan!=='v3'||!toggle.checked){layer.remove();return}
     for(const g of visible) for(const id of g.places) {
       const p=points[id],star=priority.has(g.id);
       const icon=L.divIcon({className:'trip-marker'+(star?' priority':''),html:star?'★':'◆',iconSize:[22,22],iconAnchor:[11,11]});
       const marker=L.marker(p.coords,{pane:'tripPane',icon,title:p.name,alt:p.name,keyboard:true,zIndexOffset:star?100:0,bubblingMouseEvents:false});
-      marker.bindTooltip(p.name,{direction:'top',offset:[0,-10]}).on('click',()=>openPoint(id)).addTo(layer);
+      labelPoint(marker);
+      marker.on('click',()=>openPoint(id)).addTo(layer);
       markers.set(id,marker);
     }
     layer.addTo(map);
   }
+  map.on('zoomend',()=>markers.forEach(labelPoint));
   function focusPark() {
     if(dialog.open)dialog.close();
     resetMapSelection();
@@ -126,6 +139,7 @@ function setupDayTrips() {
     const btn=e.target.closest('[data-trips-base]');if(!btn||currentPlan!=='v3')return;
     filter=btn.dataset.tripsBase;closeExpandedCloud();toggle.checked=true;drawList();drawMarkers();$('tripsButton').click();
     if(window.matchMedia('(max-width:850px)').matches)setSheetOpen(true);
+    map.invalidateSize();fitVisibleTrips();
   },true);
   toggle.onchange=drawMarkers;
   $('poiLayer').addEventListener('change',updateParkLabel);

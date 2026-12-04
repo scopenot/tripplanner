@@ -21,6 +21,9 @@
   text-decoration: none; padding: 5px 8px; font-size: 12px;
 }
 .trip-base-link { margin: 5px 0; }
+.city-day-trips { margin: 5px 0 8px; }
+.city-day-trips small { display: block; color: var(--muted); font-size: 11px; }
+#tripCount { font-size: 10px; font-variant-numeric: tabular-nums; }
 .trip-group button:hover, .trip-base-link:hover, .trip-actions :is(a,button):hover { border-color: var(--accent); }
 .leaflet-marker-icon.trip-marker {
   display: grid; place-items: center; border-radius: 50%; border: 2px solid white;
