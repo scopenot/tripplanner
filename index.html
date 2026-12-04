@@ -499,25 +499,29 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 }
 .city-guide section{margin:10px 0}.city-guide h4{margin:0 0 3px;color:var(--text);font-size:12px}.city-guide p{margin:0 0 3px;font-size:12px;color:#d4cbdf}.city-guide a{color:#d8c5ff;font-size:11px}
 </style>
+<link rel="stylesheet" href="day-trips.css">
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand">FIELDNOTE <span>／ NZ 2027</span></div><div class="sub">Aotearoa · road trip planner</div><div class="layerrow" role="group" aria-label="Слои карты"><label title="Достопримечательности"><input type="checkbox" id="poiLayer" checked> Места</label><label><input type="checkbox" id="infraLayer"> Инфраструктура <small id="infraStatus" role="status"></small></label><label title="События в дни проживания"><input type="checkbox" id="eventLayer" checked> События</label></div><div class="topright"><label class="sub" for="plan">Маршрут</label><select class="select" id="plan"><option value="v3" selected>V3 · Tauranga и Dunedin</option><option value="v2">V2 · Wānaka и Queenstown</option><option value="v1">V1 · Два острова</option></select></div></header>
+<header class="top"><div class="brand">FIELDNOTE <span>／ NZ 2027</span></div><div class="sub">Aotearoa · road trip planner</div><div class="layerrow" role="group" aria-label="Слои карты"><label title="Достопримечательности"><input type="checkbox" id="poiLayer" checked> Места</label><label><input type="checkbox" id="infraLayer"> Инфраструктура <small id="infraStatus" role="status"></small></label><label title="События в дни проживания"><input type="checkbox" id="eventLayer" checked> События</label><label id="tripLayerLabel" title="Day Trips &amp; Coastal Walks"><input type="checkbox" id="tripLayer"> Выезды</label></div><div class="topright"><label class="sub" for="plan">Маршрут</label><select class="select" id="plan"><option value="v3" selected>V3 · Tauranga и Dunedin</option><option value="v2">V2 · Wānaka и Queenstown</option><option value="v1">V1 · Два острова</option></select></div></header>
 <main class="main">
 <aside class="sidebar"><button class="sheet-handle" id="sheetHandle" type="button" aria-controls="sheetBody" aria-expanded="false" aria-label="Развернуть маршрут">Маршрут</button><div class="sheet-body" id="sheetBody"><div class="sidehead"><div class="eyebrow">Путешествие · 2 взрослых</div><h1 id="planTitle">V3 · Tauranga и Dunedin</h1><p id="planDates">13 февраля — 25 марта 2027 · 40 ночей</p></div>
 <div class="summary"><div class="metric"><b id="nightsTotal">40</b><small>ночей</small></div><div class="metric"><b id="daysTotal">41</b><small>дней</small></div><div class="metric"><b id="basesTotal">10</b><small>баз</small></div></div>
 <div class="route-summary"><div class="route-summary-head"><b>TRIP OVERVIEW</b><span class="sub">NZ · 2027</span></div><div class="route-summary-grid"><div class="route-summary-item"><small>ДОРОГА · С ЗАПАСОМ</small><strong><span id="kmTotal">—</span> км</strong><small id="driveTotal">—</small></div><div class="route-summary-item"><small>ПРОЖИВАНИЕ · ОЦЕНКА</small><strong id="housingTotal">—</strong><small>NZD · за весь маршрут</small></div></div><div class="route-summary-foot"><span>Авто Apex · NZ$3,968</span><span id="fuelSummary">Топливо · —</span></div><div class="route-status"><span id="mapStatus" role="status">Загрузка маршрута…</span><button id="clearMapSelection" class="map-clear hide" type="button" title="Сбросить выбор (Esc)">Сбросить выбор ×</button></div></div>
-<div class="tabs"><button class="tab active" data-tab="route">Маршрут</button><button class="tab" data-tab="detail">Место</button><button class="tab" data-tab="events">События</button><button class="tab" data-tab="budget">Бюджет</button></div>
-<div class="scroll" id="routeTab"></div><div class="scroll hide" id="detailTab"></div><div class="scroll hide" id="eventsTab"></div><div class="scroll hide" id="budgetTab"></div>
+<div class="tabs"><button class="tab active" data-tab="route">Маршрут</button><button type="button" class="tab" data-tab="trips" id="tripsButton">Выезды</button><button class="tab" data-tab="detail">Место</button><button class="tab" data-tab="events">События</button><button class="tab" data-tab="budget">Бюджет</button></div>
+<div class="scroll" id="routeTab"></div><div class="scroll hide" id="detailTab"></div><div class="scroll hide" id="eventsTab"></div><div class="scroll hide" id="tripsTab"></div><div class="scroll hide" id="budgetTab"></div>
 </div></aside>
 <section class="mapwrap"><div id="map"></div><div class="legend"><div><i class="dot big"></i> Контур города · число ночей</div><div><i class="dot small"></i> Достопримечательности</div><div><i class="stopkey cafe"></i> Остановки · АЗС, кафе, магазины</div><div><i class="stopkey view"></i> Природа и смотровые</div><div><i class="routekey"></i> Основной маршрут</div><div><i class="routekey shared"></i> Общая дорога · несколько переездов</div><div><i class="direction-key"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M5 3l5 4-5 4m5-8 5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i> Направление движения</div><div><i class="branchkey"></i> Ответвление к POI</div></div><div class="route-info" id="routeInfo"></div></section>
 </main>
 
 </div>
 
+<dialog id="tripDialog" aria-labelledby="tripTitle"><button type="button" id="closeTrip" aria-label="Закрыть карточку">×</button><div id="tripContent"></div></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data/v2-guide.js?v=2026-12-01.3"></script>
 <script src="data/v3-itinerary.js"></script>
+<script src="data/v3-day-trips.js"></script>
+<script src="day-trips.js"></script>
 <script>
 const BASES_V1=[
 {id:'auckland',name:'Auckland',lat:-36.8509,lon:174.7645,n:4,budget:[150,200],desc:'Городская база перед началом автопутешествия. Хорошее место, чтобы адаптироваться, посмотреть жилые районы и инфраструктуру крупнейшего города страны.',areas:'Mount Eden, Grey Lynn, Ponsonby, North Shore',poi:[['Viaduct Harbour',-36.8427,174.7633,'Набережная, рестораны и прогулки'],['Wynyard Quarter',-36.8402,174.7547,'Современный waterfront и кафе'],['Devonport',-36.8305,174.7975,'Паромный пригород с видом на город'],['Mount Eden',-36.8770,174.7640,'Вулканический конус и панорама'],['Mission Bay',-36.8487,174.8300,'Пляжная набережная'],['Piha Beach',-36.9530,174.4700,'Дикий пляж западного побережья']]},
@@ -1236,7 +1240,8 @@ const directions='https://www.google.com/maps/dir/?api=1&travelmode=driving&orig
 const places=(base.places||[]).map(name=>'<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(name+' New Zealand')+'">'+esc(name)+' ↗</a>').join(' ');
 const services='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('supermarket near '+base.name+' New Zealand');
 const doc=base.id==='franz'?'https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/westland-tai-poutini-national-park/franz-josef-glacier/':base.id==='teanau'?'https://www.doc.govt.nz/milfordroad':'';
-return '<div class="city-guide">'+(places?'<section><h4>Места в Google Maps</h4><div class="cloud-service-links">'+places+'</div></section>':'')+'<section><h4>Поездки из города</h4><p>'+esc(base.trips)+'</p><a target="_blank" rel="noopener noreferrer" href="'+esc(directions)+'">Дорога до '+esc(base.destination)+' ↗</a></section>'+
+const tripButton=currentPlan==='v3'&&V3_DAY_TRIPS.groups.some(g=>g.bases.includes(base.id))?'<button type="button" class="trip-base-link" data-cloud-control data-trips-base="'+esc(base.id)+'">Выезды из этой базы ↗</button>':'';
+return '<div class="city-guide">'+tripButton+(places?'<section><h4>Места в Google Maps</h4><div class="cloud-service-links">'+places+'</div></section>':'')+'<section><h4>Поездки из города</h4><p>'+esc(base.trips)+'</p><a target="_blank" rel="noopener noreferrer" href="'+esc(directions)+'">Дорога до '+esc(base.destination)+' ↗</a></section>'+
 '<section><h4>Практическая информация</h4><p>'+esc(base.practical)+'</p><a target="_blank" rel="noopener noreferrer" href="'+esc(services)+'">Магазины на карте ↗</a>'+(doc?' · <a target="_blank" rel="noopener noreferrer" href="'+doc+'">Тропы и ограничения DOC ↗</a>':'')+'</section></div>';
 }
 function baseDetail(base){
@@ -2037,12 +2042,12 @@ function showRouteStops(geometry,labelOrLabels){queueContext(roadContext(Array.i
 function showLeg(title,body){renderInfo(title,'<p>'+esc(body)+'</p>')}
 
 function loadInfra(){const request=++infraRequestVersion;$('infraStatus').textContent='';infraMarkers.forEach(m=>map.removeLayer(m));infraMarkers=[];let b=BASES.find(x=>x.id===activeId),q='[out:json][timeout:20];(node["shop"~"supermarket|convenience"](around:4500,'+b.lat+','+b.lon+');node["amenity"~"fuel|pharmacy|hospital|clinic|laundry|cafe"](around:4500,'+b.lat+','+b.lon+'););out center 80;';fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{if(request!==infraRequestVersion||!$('infraLayer').checked)return;infraMarkers.forEach(m=>map.removeLayer(m));infraMarkers=[];(j.elements||[]).forEach(x=>{let lat=x.lat||x.center?.lat,lon=x.lon||x.center?.lon;if(!lat)return;let tags=x.tags||{},name=tags.name||tags.amenity||tags.shop||'POI';let type=tags.amenity||tags.shop||'place';const tooltip=document.createElement('span');tooltip.textContent=name+' · '+type;let m=L.circleMarker([lat,lon],{radius:4,color:'#fff',weight:1,fillColor:'#6f9bd4',fillOpacity:.9}).bindTooltip(tooltip);infraMarkers.push(m);if($('infraLayer').checked)m.addTo(map)});infraLoaded=true}).catch(()=>{if(request===infraRequestVersion&&$('infraLayer').checked)$('infraStatus').textContent='недоступна'})}
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));['route','detail','events','budget'].forEach(x=>$(x+'Tab').classList.toggle('hide',x!==t.dataset.tab))});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));['route','trips','detail','events','budget'].forEach(x=>$(x+'Tab').classList.toggle('hide',x!==t.dataset.tab))});
 function switchPlan(id){
 if(!PLANS[id])return;
 resetMapSelection();infraRequestVersion++;clearLayers(infraMarkers);clearLayers(overviewPoiMarkers);clearCityRecords();
 routeVersion++;clearLayers(routeLayers);clearLayers(directionMarkers);routeData=[];routeLabelRecords=[];roadVisuals=[];directionPaths=[];directionFallbacks=[];routeRoutesReady=false;routesStarted=false;
-currentPlan=id;BASES=PLANS[id].bases;activeId=BASES[0].id;$('plan').value=id;
+currentPlan=id;BASES=PLANS[id].bases;activeId=BASES[0].id;$('plan').value=id;dayTrips.sync();
 renderAll();loadCityContours();updateDriveSummary();prefetchCityPhotos();
 map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35]});
 }
@@ -2098,6 +2103,7 @@ drag=null;sheet.classList.remove('sheet-dragging');sheet.style.removeProperty('-
 handle.addEventListener('pointerup',finishSheetDrag);
 handle.addEventListener('lostpointercapture',finishSheetDrag);
 new ResizeObserver(()=>map.invalidateSize({animate:false,debounceMoveend:true})).observe($('map'));
+const dayTrips=setupDayTrips();dayTrips.sync();
 $('plan').value=currentPlan;renderAll();loadCityContours();loadRoadsidePOIs();loadPoiDetails();prefetchCityPhotos();map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35]});
 </script>
 </body></html>
