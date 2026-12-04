@@ -2,11 +2,11 @@
 
 Static single-page travel planner for the February–March 2027 New Zealand road trip.
 
-## V3 day trips
+## V3 places
 
-The **Выезды** map switch shows 45 optional places in 21 groups. The sidebar tab and city cards filter them by overnight base. The two Christchurch stays have separate lists. Coromandel and Abel Tasman carry star markers. Day trips are excluded from the itinerary totals.
+The **Места** switch and sidebar use one catalogue for city POIs, linked guide destinations, excursion stops and roadside stops on the active V3 legs. Each place has one marker and can belong to multiple visits and driving legs. The catalogue can be searched by name or filtered by visit or leg. The two Christchurch stays have separate filters. The Abel Tasman overview links to its six stops. Live infrastructure and dated events have independent controls.
 
-Each card includes an approximate one-way road distance and driving time to the access area. Water taxis, ferries and walking stages are described separately. Parking, trail access and prices can change before departure. The local WebP previews in `data/coastal-photos/` are resized Wikimedia Commons photographs. The individual author, original file and license are linked in each card and recorded in `data/v3-day-trips.js`.
+The 45 detailed excursion entries retain their one-way driving estimates, photos and practical notes. Day trips are excluded from itinerary totals. The local WebP previews in `data/coastal-photos/` are resized Wikimedia Commons photographs with individual attribution in each card and in `data/v3-day-trips.js`. Representative locations for previously link-only guide destinations and reviewed name aliases are in `data/v3-places.js`.
 
 ## Hosting
 

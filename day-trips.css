@@ -1,21 +1,19 @@
-#tripLayerLabel[hidden], #tripsButton[hidden] { display: none; }
+#tripsButton[hidden], #tripCount[hidden], #cataloguePark[hidden] { display: none; }
 .tabs { flex-wrap: wrap; }
 .trip-filter, #tripContent label { display: grid; gap: 5px; font-size: 12px; color: var(--muted); }
-.trip-filter select, #tripContent select {
+.trip-filter select, .trip-filter input, #tripContent select {
   color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 8px;
 }
 .trip-group { margin: 14px 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .trip-group small, #tripContent > small { color: var(--muted); font-size: 11px; }
-.trip-group h3 { margin: 2px 0; font-size: 15px; }
-.trip-group h3 span { color: #efc875; }
-.trip-group h3 [data-abel-park] { font: inherit; color: inherit; border: 0; background: transparent; padding: 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.trip-filter + .trip-filter { margin-top: 8px; }
 .leaflet-marker-icon.trip-park-label {
-  display: grid; place-items: center; border: 1px solid #fff3ae; border-radius: 6px;
-  background: #574019; color: white; font: 650 12px/1 system-ui; box-shadow: 0 1px 5px #122b3666;
+  display: grid; place-items: center; border: 1px solid white; border-radius: 6px;
+  background: #314b48; color: white; font: 650 12px/1 system-ui; box-shadow: 0 1px 5px #122b3666;
 }
-.trip-park-label::after { content: ''; position: absolute; left: 100%; width: 13px; border-top: 2px solid #785219; }
+.trip-park-label::after { content: ''; position: absolute; left: 100%; width: 13px; border-top: 2px solid #314b48; }
 .trip-group p, .trip-intro { margin: 4px 0 8px; color: var(--muted); font-size: 12px; }
-.trip-group div, .trip-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.trip-group, .trip-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .trip-group button, .trip-base-link, .trip-actions :is(a,button) {
   background: var(--panel2); border: 1px solid var(--line); border-radius: 7px; color: var(--text);
   text-decoration: none; padding: 5px 8px; font-size: 12px;
@@ -25,11 +23,14 @@
 .city-day-trips small { display: block; color: var(--muted); font-size: 11px; }
 #tripCount { font-size: 10px; font-variant-numeric: tabular-nums; }
 .trip-group button:hover, .trip-base-link:hover, .trip-actions :is(a,button):hover { border-color: var(--accent); }
-.leaflet-marker-icon.trip-marker {
-  display: grid; place-items: center; border-radius: 50%; border: 2px solid white;
-  background: #13675f; color: white; box-shadow: 0 1px 5px #122b3666; font: bold 12px/1 system-ui;
+.leaflet-marker-icon.trip-marker { display: grid; place-items: center; }
+.leaflet-marker-icon.trip-marker i, .unified-places .legend .dot.small {
+  width: 12px; height: 12px; border-radius: 50%; border: 2px solid white;
+  background: #13675f; box-shadow: 0 1px 3px #122b3680;
 }
-.leaflet-marker-icon.trip-marker.priority { background: #785219; color: #fff3ae; font-size: 15px; }
+.unified-places .legend div:has(.stopkey) { display:none; }
+#tripContent .cloud-photo-credit:not([hidden]) { display: block; }
+#tripContent .cloud-photo-credit a { color: inherit; }
 #tripDialog {
   width: min(475px,calc(100vw - 24px)); max-height: 88vh; max-height: 88dvh; margin: auto;
   overflow: auto; overscroll-behavior: contain; color: var(--text); background: var(--panel);
