@@ -8,6 +8,12 @@
 .trip-group small, #tripContent > small { color: var(--muted); font-size: 11px; }
 .trip-group h3 { margin: 2px 0; font-size: 15px; }
 .trip-group h3 span { color: #efc875; }
+.trip-group h3 [data-abel-park] { font: inherit; color: inherit; border: 0; background: transparent; padding: 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.leaflet-marker-icon.trip-park-label {
+  display: grid; place-items: center; border: 1px solid #fff3ae; border-radius: 6px;
+  background: #574019; color: white; font: 650 12px/1 system-ui; box-shadow: 0 1px 5px #122b3666;
+}
+.trip-park-label::after { content: ''; position: absolute; left: 100%; width: 13px; border-top: 2px solid #785219; }
 .trip-group p, .trip-intro { margin: 4px 0 8px; color: var(--muted); font-size: 12px; }
 .trip-group div, .trip-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .trip-group button, .trip-base-link, .trip-actions :is(a,button) {
@@ -40,7 +46,7 @@
 #tripContent .trip-drive { color: var(--accent); font-weight: 650; }
 #tripContent dt { color: var(--muted); font-size: 11px; }
 #tripContent dd { margin: 1px 0 9px; }
-#tripContent .trip-actions button { background: var(--accent); color: #20192d; font-weight: 650; }
+#tripContent .trip-actions :is(#tripLocate,#parkLocate) { background: var(--accent); color: #20192d; font-weight: 650; }
 @media (max-width: 850px) {
   .top .layerrow { gap: 0 10px; }
   .tabs { gap: 2px; }

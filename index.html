@@ -499,7 +499,7 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 }
 .city-guide section{margin:10px 0}.city-guide h4{margin:0 0 3px;color:var(--text);font-size:12px}.city-guide p{margin:0 0 3px;font-size:12px;color:#d4cbdf}.city-guide a{color:#d8c5ff;font-size:11px}
 </style>
-<link rel="stylesheet" href="day-trips.css">
+<link rel="stylesheet" href="day-trips.css?v=abel-1">
 </head>
 <body>
 <div class="app">
@@ -521,7 +521,7 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 <script src="data/v2-guide.js?v=2026-12-01.3"></script>
 <script src="data/v3-itinerary.js"></script>
 <script src="data/v3-day-trips.js"></script>
-<script src="day-trips.js"></script>
+<script src="day-trips.js?v=abel-1"></script>
 <script>
 const BASES_V1=[
 {id:'auckland',name:'Auckland',lat:-36.8509,lon:174.7645,n:4,budget:[150,200],desc:'Городская база перед началом автопутешествия. Хорошее место, чтобы адаптироваться, посмотреть жилые районы и инфраструктуру крупнейшего города страны.',areas:'Mount Eden, Grey Lynn, Ponsonby, North Shore',poi:[['Viaduct Harbour',-36.8427,174.7633,'Набережная, рестораны и прогулки'],['Wynyard Quarter',-36.8402,174.7547,'Современный waterfront и кафе'],['Devonport',-36.8305,174.7975,'Паромный пригород с видом на город'],['Mount Eden',-36.8770,174.7640,'Вулканический конус и панорама'],['Mission Bay',-36.8487,174.8300,'Пляжная набережная'],['Piha Beach',-36.9530,174.4700,'Дикий пляж западного побережья']]},
@@ -1233,6 +1233,9 @@ objectPhotoCache.set(key,request);return request;
 }
 function stayText(d){return d.n?fmtDate(d.a)+' — '+fmtDate(d.z)+' · '+d.n+' ноч.':fmtDate(d.a)+' · транзит без ночёвки'}
 function baseDatesText(base){const d=dates().find(x=>x.id===base.id);return stayText(d)}
+function parkButton(base){
+return currentPlan==='v3'&&base.id==='nelson-city'?'<button type="button" class="trip-base-link" data-abel-park data-cloud-control>Национальный парк Абель-Тасман</button>':'';
+}
 function guideHtml(base){
 if(!base.practical)return '';
 if(base.n===0)return '<div class="city-guide"><section><h4>Практическая информация</h4><p>'+esc(base.practical)+'</p></section></div>';
@@ -1241,7 +1244,7 @@ const places=(base.places||[]).map(name=>'<a target="_blank" rel="noopener noref
 const services='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('supermarket near '+base.name+' New Zealand');
 const doc=base.id==='franz'?'https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/westland-tai-poutini-national-park/franz-josef-glacier/':base.id==='teanau'?'https://www.doc.govt.nz/milfordroad':'';
 const tripButton=currentPlan==='v3'&&V3_DAY_TRIPS.groups.some(g=>g.bases.includes(base.id))?'<button type="button" class="trip-base-link" data-cloud-control data-trips-base="'+esc(base.id)+'">Выезды из этой базы ↗</button>':'';
-return '<div class="city-guide">'+tripButton+(places?'<section><h4>Места в Google Maps</h4><div class="cloud-service-links">'+places+'</div></section>':'')+'<section><h4>Поездки из города</h4><p>'+esc(base.trips)+'</p><a target="_blank" rel="noopener noreferrer" href="'+esc(directions)+'">Дорога до '+esc(base.destination)+' ↗</a></section>'+
+return '<div class="city-guide">'+parkButton(base)+tripButton+(places?'<section><h4>Места в Google Maps</h4><div class="cloud-service-links">'+places+'</div></section>':'')+'<section><h4>Поездки из города</h4><p>'+esc(base.trips)+'</p><a target="_blank" rel="noopener noreferrer" href="'+esc(directions)+'">Дорога до '+esc(base.destination)+' ↗</a></section>'+
 '<section><h4>Практическая информация</h4><p>'+esc(base.practical)+'</p><a target="_blank" rel="noopener noreferrer" href="'+esc(services)+'">Магазины на карте ↗</a>'+(doc?' · <a target="_blank" rel="noopener noreferrer" href="'+doc+'">Тропы и ограничения DOC ↗</a>':'')+'</section></div>';
 }
 function baseDetail(base){
@@ -1259,7 +1262,7 @@ return '<div class="cloud-detail">'+
 '<a class="cloud-hero" href="'+maps+'" target="_blank" rel="noopener noreferrer"><div class="cloud-image"><div class="cloud-image-placeholder">Загрузка фото…</div></div><div class="cloud-image-caption"><b>'+esc(p.name)+'</b><span>Google Maps ↗</span></div></a>'+
 '<div class="cloud-content"><div class="selected-poi-tags">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+
 '<p class="cloud-description">'+esc(p.description||'')+'</p>'+
-baseInfo+(kind==='base'?guideHtml(base):'')+
+baseInfo+(kind==='base'?guideHtml(base):kind==='local'&&base&&p.name==='Kaiteriteri'?parkButton(base):'')+
 '<div class="cloud-facts"><span>'+formatCoord(p.lat,true)+' · '+formatCoord(p.lon,false)+'</span>'+(distance!==null?'<span>От '+esc(base.name)+' · '+fmt(distance)+' км по прямой</span>':'')+'</div>'+
 '<div class="cloud-route-status">'+(kind==='roadside'?routeData.filter(r=>(currentContext?.labels||[]).includes(r.label)).map(r=>'<div>'+esc(r.label)+' · '+fmt(r.km)+' км · '+formatDuration(r.durationMin)+'</div>').join(''):'')+'</div>'+
 (p.conditions?'<div class="selected-poi-conditions"><b>Условия посещения</b><span>'+esc(p.conditions)+'</span></div>':'')+
@@ -1558,7 +1561,7 @@ renderPoi();
 if(expandedCityId===base.id)openBaseCloud(base);
 }
 
-function renderRouteList(ds){$('routeTab').innerHTML='<div class="road-picker"><label for="roadLegPicker">Выбор переезда</label><select id="roadLegPicker" aria-label="Выбрать отдельный переезд" disabled><option value="">Выбрать переезд…</option></select></div>'+ds.map((b,i)=>'<div class="stop '+(b.id===activeId?'active':'')+'"><div class="stophead" data-id="'+b.id+'"><div class="num">'+(i+1)+'</div><div><div class="stopname">'+b.name+'</div><div class="stopmeta">'+stayText(b)+'</div></div></div>'+(b.id===activeId?'<div class="stopbody">'+b.desc+'<div class="chips">'+b.poi.slice(0,5).map((p,j)=>'<span class="chip poi" data-poi="'+j+'">'+p[0]+'</span>').join('')+'</div></div>':'')+'</div>').join('')+'<div class="notice">Нажмите на базу, чтобы раскрыть локальные POI. Ночи после возврата машины также входят в план.</div>';
+function renderRouteList(ds){$('routeTab').innerHTML='<div class="road-picker"><label for="roadLegPicker">Выбор переезда</label><select id="roadLegPicker" aria-label="Выбрать отдельный переезд" disabled><option value="">Выбрать переезд…</option></select></div>'+ds.map((b,i)=>'<div class="stop '+(b.id===activeId?'active':'')+'"><div class="stophead" data-id="'+b.id+'"><div class="num">'+(i+1)+'</div><div><div class="stopname">'+b.name+'</div><div class="stopmeta">'+stayText(b)+'</div></div></div>'+(b.id===activeId?'<div class="stopbody">'+b.desc+parkButton(b)+'<div class="chips">'+b.poi.slice(0,5).map((p,j)=>'<span class="chip poi" data-poi="'+j+'">'+p[0]+'</span>').join('')+'</div></div>':'')+'</div>').join('')+'<div class="notice">Нажмите на базу, чтобы раскрыть локальные POI. Ночи после возврата машины также входят в план.</div>';
 refreshRoadPicker();$('roadLegPicker').onchange=e=>{if(e.target.value)selectRoadLeg(e.target.value,[e.target.value]);};
 $('routeTab').querySelectorAll('.stophead').forEach(el=>el.addEventListener('click',()=>selectBase(el.dataset.id)));
 $('routeTab').querySelectorAll('[data-poi]').forEach(el=>el.addEventListener('click',()=>{let b=BASES.find(x=>x.id===activeId),p=b.poi[+el.dataset.poi];showPoi(b,p)}));
@@ -2105,5 +2108,11 @@ handle.addEventListener('lostpointercapture',finishSheetDrag);
 new ResizeObserver(()=>map.invalidateSize({animate:false,debounceMoveend:true})).observe($('map'));
 const dayTrips=setupDayTrips();dayTrips.sync();
 $('plan').value=currentPlan;renderAll();loadCityContours();loadRoadsidePOIs();loadPoiDetails();prefetchCityPhotos();map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35]});
+function openLinkedPark(){
+if(location.hash!=='#abel-tasman')return;
+if(currentPlan!=='v3')switchPlan('v3');
+dayTrips.focusPark();dayTrips.openPark();
+}
+window.addEventListener('hashchange',openLinkedPark);openLinkedPark();
 </script>
 </body></html>
