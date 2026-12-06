@@ -5,9 +5,11 @@ function setupDayTrips() {
   const pane=map.createPane('tripPane');
   pane.style.zIndex='675';
   const parkLabel=L.marker(V3_DAY_TRIPS.points.anchorage.coords,{
-    pane:'tripPane',title:parkTitle,alt:parkTitle,zIndexOffset:150,
+    pane:'tripPane',alt:parkTitle,zIndexOffset:150,
     icon:L.divIcon({className:'trip-park-label',html:'Абель-Тасман',iconSize:[108,25],iconAnchor:[121,13]})
-  }).on('click',openPark);
+  }).on('add',e=>e.target.getElement().setAttribute('aria-label',parkTitle))
+    .bindTooltip('Пляжи и прибрежные тропы для выезда из Nelson.',{className:'place-preview'})
+    .on('click',openPark);
   let catalogue, filter='', type='', query='', selected='', origin='';
   const typeEntries=Object.entries(PLACE_TYPES);
   const mapIcons=new Map(typeEntries.map(([key])=>[key,L.divIcon({
@@ -56,18 +58,36 @@ function setupDayTrips() {
   function fitVisible() {
     if(markers.size)map.fitBounds([...markers.values()].map(m=>m.getLatLng()),{padding:[35,35],maxZoom:12,animate:false});
   }
-  function labelPoint(marker) {
+  function labelPoint(marker,id) {
     const permanent=map.getZoom()>=13;
     if(marker.getTooltip()?.options.permanent===permanent)return;
-    marker.unbindTooltip().bindTooltip(marker.options.title,{permanent,direction:'right',offset:[8,0]});
+    const p=catalogue.places.get(id);
+    const description=p.trip?.preview||p.locals.values().next().value?.tuple[3]||p.guideNote||p.roads.values().next().value?.note||PLACE_TYPES[p.type].label;
+    const sentences=description.match(/[^.!?]+[.!?]*/g)||[description];
+    const preview=sentences[0].length<30&&sentences[1]?sentences.slice(0,2).join(''):sentences[0];
+    const content=()=>{
+      const expanded=!permanent||marker.getElement()?.matches(':hover, :focus-visible');
+      return '<b>'+esc(p.name)+'</b>'+(expanded?'<span>'+esc(preview.trim())+'</span>':'');
+    };
+    marker.unbindTooltip().bindTooltip(content,{permanent,direction:'auto',offset:[0,0],className:'place-preview'});
   }
   function drawMarkers(visible=visiblePlaces()) {
     layer.clearLayers();markers.clear();parkLabel.remove();
     $('tripCount').textContent=visible.length;
     if(currentPlan!=='v3'||!toggle.checked){layer.remove();return}
     for(const p of visible){
-      const marker=L.marker(p.coords,{pane:'tripPane',icon:mapIcons.get(p.type),title:p.name,alt:p.name+' · '+PLACE_TYPES[p.type].label,keyboard:true,bubblingMouseEvents:false});
-      labelPoint(marker);marker.on('click',()=>openPoint(p.id)).addTo(layer);markers.set(p.id,marker);
+      const marker=L.marker(p.coords,{pane:'tripPane',icon:mapIcons.get(p.type),keyboard:true,bubblingMouseEvents:false});
+      const updateLabel=()=>{if(marker.getTooltip()?.options.permanent)marker.getTooltip().update()};
+      marker.on('add',()=>{
+        const el=marker.getElement();
+        el.setAttribute('aria-label',p.name+' · '+PLACE_TYPES[p.type].label);
+        el.addEventListener('focus',updateLabel);el.addEventListener('blur',updateLabel);
+        el.addEventListener('keydown',e=>{
+          if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openPoint(p.id)}
+        });
+      });
+      labelPoint(marker,p.id);
+      marker.on('mouseover mouseout',updateLabel).on('click',()=>openPoint(p.id)).addTo(layer);markers.set(p.id,marker);
     }
     layer.addTo(map);
     if(visible.some(p=>p.group===park))parkLabel.addTo(map);

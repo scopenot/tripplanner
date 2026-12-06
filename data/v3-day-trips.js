@@ -267,6 +267,7 @@ const V3_DAY_TRIPS = {
   ],
   "points": {
     "cathedral": {
+      "preview": "Тропа к песчаной бухте с природной каменной аркой.",
       "name": "Cathedral Cove",
       "coords": [
         -36.82833,
@@ -300,6 +301,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Средняя, ступени и подъёмы"
     },
     "hahei": {
+      "preview": "Песчаный пляж у деревни и кафе.",
       "name": "Hahei Beach",
       "coords": [
         -36.8396,
@@ -333,6 +335,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "hotwater": {
+      "preview": "На отливе из песка выходят горячие источники.",
       "name": "Hot Water Beach",
       "coords": [
         -36.88167,
@@ -365,6 +368,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "whitianga": {
+      "preview": "Прогулка по набережной к пляжу Buffalo Beach.",
       "name": "Whitianga",
       "coords": [
         -36.8333,
@@ -397,6 +401,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "kaiteriteri": {
+      "preview": "Песчаная бухта и причал катеров в Абель-Тасман.",
       "name": "Kaiteriteri",
       "coords": [
         -41.03732,
@@ -425,6 +430,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "little-kaiteriteri": {
+      "preview": "Небольшой песчаный пляж рядом с Kaiteriteri.",
       "name": "Little Kaiteriteri",
       "coords": [
         -41.04186,
@@ -453,6 +459,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "marahau": {
+      "preview": "Начало прибрежной тропы и отправление водного такси.",
       "name": "Mārahau",
       "coords": [
         -41.00778,
@@ -481,6 +488,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "anchorage": {
+      "preview": "Высадка у пляжа и начало петли Pitt Head.",
       "name": "Anchorage Bay",
       "coords": [
         -40.95713,
@@ -510,6 +518,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая у пляжа, средняя на петле"
     },
     "pitt": {
+      "preview": "Лесная петля от Anchorage с видами на бухты, около 1,5 часа.",
       "name": "Pitt Head",
       "coords": [
         -40.94916,
@@ -539,6 +548,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Средняя"
     },
     "pukatea": {
+      "preview": "Защищённая песчаная бухта на петле Pitt Head.",
       "name": "Te Pukatea Bay",
       "coords": [
         -40.95321,
@@ -568,6 +578,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Средняя на петле из Anchorage"
     },
     "matakana": {
+      "preview": "Деревня с кафе и рынком по пути к Omaha Beach.",
       "name": "Matakana",
       "coords": [
         -36.35136,
@@ -596,6 +607,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "omaha": {
+      "preview": "Длинный океанский пляж для прогулки по песку.",
       "name": "Omaha Beach",
       "coords": [
         -36.33785,
@@ -624,6 +636,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "tawharanui": {
+      "preview": "Тропы приморского парка и песчаный берег Anchor Bay.",
       "name": "Tāwharanui · Anchor Bay",
       "coords": [
         -36.37,
@@ -652,6 +665,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая у берега, средняя на холмах"
     },
     "waiheke": {
+      "preview": "Паром из Auckland и пляж Oneroa на острове.",
       "name": "Waiheke · Oneroa",
       "coords": [
         -36.783,
@@ -681,6 +695,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая в Oneroa, средняя при подходе пешком от парома"
     },
     "northshore": {
+      "preview": "Гавань, причал и прогулка по набережной Devonport.",
       "name": "North Shore · Devonport",
       "coords": [
         -36.83167,
@@ -709,6 +724,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая на набережной, средняя с подъёмом"
     },
     "piha": {
+      "preview": "Чёрный вулканический песок и океанский прибой.",
       "name": "Piha",
       "coords": [
         -36.954,
@@ -737,6 +753,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "waihi": {
+      "preview": "Океанский пляж, от северного конца идёт тропа в Orokawa.",
       "name": "Waihī Beach",
       "coords": [
         -37.4,
@@ -765,6 +782,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "orokawa": {
+      "preview": "Уединённая бухта в 45 минутах ходьбы от Waihī Beach.",
       "name": "Orokawa Bay",
       "coords": [
         -37.38388,
@@ -794,6 +812,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Средняя"
     },
     "rotorua": {
+      "preview": "Прогулка от Government Gardens к берегу озера.",
       "name": "Rotorua",
       "coords": [
         -38.13778,
@@ -822,6 +841,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "wainui": {
+      "preview": "Песчаный сёрф-пляж рядом с Gisborne.",
       "name": "Wainui Beach",
       "coords": [
         -38.657,
@@ -850,6 +870,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "makorori": {
+      "preview": "Открытый берег для пикника и наблюдения за сёрферами.",
       "name": "Makorori Beach",
       "coords": [
         -38.64805,
@@ -878,6 +899,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "havelock": {
+      "preview": "Кафе в центре посёлка по пути на Te Mata Peak.",
       "name": "Havelock North",
       "coords": [
         -39.66954,
@@ -906,6 +928,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "temata": {
+      "preview": "С горного гребня открывается панорама Hawke’s Bay.",
       "name": "Te Mata Peak",
       "coords": [
         -39.70139,
@@ -934,6 +957,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая от верхней стоянки, средняя на тропах"
     },
     "petone": {
+      "preview": "Набережная гавани и кафе на Jackson Street.",
       "name": "Petone",
       "coords": [
         -41.23,
@@ -962,6 +986,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "kapiti": {
+      "preview": "Прогулка по пляжу с видом на остров Kāpiti.",
       "name": "Kāpiti · Paraparaumu Beach",
       "coords": [
         -40.89378,
@@ -990,6 +1015,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "mapua": {
+      "preview": "Кафе у старого причала над приливным проливом.",
       "name": "Māpua Wharf",
       "coords": [
         -41.2545,
@@ -1018,6 +1044,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "rabbit": {
+      "preview": "Пляж и ровные тропы среди сосен.",
       "name": "Rabbit Island",
       "coords": [
         -41.269,
@@ -1046,6 +1073,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "kaikoura": {
+      "preview": "Галечная набережная с видом на горы.",
       "name": "Kaikōura",
       "coords": [
         -42.41071,
@@ -1074,6 +1102,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "kean": {
+      "preview": "Скалистый берег с морскими котиками и короткий подъём к смотровой.",
       "name": "Point Kean",
       "coords": [
         -42.423804,
@@ -1103,6 +1132,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая до площадки, дальше есть подъёмы"
     },
     "whalers": {
+      "preview": "С прибрежной тропы видны скалы и морские котики.",
       "name": "Whalers Bay Viewpoint",
       "coords": [
         -42.429405,
@@ -1132,6 +1162,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Средняя"
     },
     "tekapo": {
+      "preview": "Прогулка вдоль озера к церкви Доброго Пастыря.",
       "name": "Lake Tekapo",
       "coords": [
         -44.005,
@@ -1160,6 +1191,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "pukaki": {
+      "preview": "Вид на бирюзовое озеро с южного берега.",
       "name": "Lake Pukaki",
       "coords": [
         -44.178,
@@ -1188,6 +1220,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "glenorchy": {
+      "preview": "Настилы вокруг лагуны для прогулки и наблюдения за птицами.",
       "name": "Glenorchy Lagoon",
       "coords": [
         -44.8501,
@@ -1216,6 +1249,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "arrowtown": {
+      "preview": "Историческая Buckingham Street и тропа у реки Arrow.",
       "name": "Arrowtown",
       "coords": [
         -44.9425,
@@ -1244,6 +1278,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "wanaka": {
+      "preview": "Пешеходная набережная и озёрный пляж в Roys Bay.",
       "name": "Wānaka",
       "coords": [
         -44.694406,
@@ -1272,6 +1307,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "cromwell": {
+      "preview": "Исторический квартал у берега озера Dunstan.",
       "name": "Cromwell",
       "coords": [
         -45.04594,
@@ -1300,6 +1336,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "otago": {
+      "preview": "Мыс с видами на океан, рядом центр наблюдения за альбатросами.",
       "name": "Otago Peninsula · Taiaroa Head",
       "coords": [
         -45.775,
@@ -1328,6 +1365,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "stclair": {
+      "preview": "Городской сёрф-пляж и кафе на Esplanade.",
       "name": "St Clair",
       "coords": [
         -45.91111,
@@ -1356,6 +1394,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "oamaru": {
+      "preview": "Викторианский квартал и прогулка к старому порту.",
       "name": "Oamaru · Victorian Precinct",
       "coords": [
         -45.103,
@@ -1384,6 +1423,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "moeraki": {
+      "preview": "Круглые каменные валуны на океанском пляже.",
       "name": "Moeraki Boulders",
       "coords": [
         -45.345275,
@@ -1412,6 +1452,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "akaroa": {
+      "preview": "Исторические улицы и набережная защищённой гавани.",
       "name": "Akaroa · Banks Peninsula",
       "coords": [
         -43.80417,
@@ -1440,6 +1481,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "sumner": {
+      "preview": "Прогулка по песку и набережной до скалы Cave Rock.",
       "name": "Sumner",
       "coords": [
         -43.57144,
@@ -1468,6 +1510,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "lyttelton": {
+      "preview": "Портовый городок с прогулкой по London Street.",
       "name": "Lyttelton",
       "coords": [
         -43.60344,
@@ -1496,6 +1539,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая"
     },
     "taylors": {
+      "preview": "Бухта для сёрфинга и начало прибрежной тропы.",
       "name": "Taylors Mistake",
       "coords": [
         -43.5833,
@@ -1524,6 +1568,7 @@ const V3_DAY_TRIPS = {
       "difficulty": "Лёгкая на пляже, средняя по тропе"
     },
     "porthills": {
+      "preview": "Тропы от перевала Dyers Pass с видами на побережье.",
       "name": "Port Hills · Sign of the Kiwi",
       "coords": [
         -43.606384,

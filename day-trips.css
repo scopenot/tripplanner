@@ -28,6 +28,10 @@
 .place-symbol svg { display:block; width:14px; height:14px; }
 .trip-marker .place-symbol { width:22px; height:22px; border:1.5px solid white; box-shadow:0 1px 3px #122b3680; }
 .trip-marker .place-symbol svg { width:15px; height:15px; }
+.leaflet-tooltip.place-preview { max-width:min(235px,58vw); white-space:normal; line-height:1.35; }
+.place-preview.leaflet-tooltip-right { margin-left:14px; }
+.place-preview.leaflet-tooltip-left { margin-left:-14px; }
+.place-preview span { display:block; margin-top:2px; font-size:12px; }
 button[data-trip-point] .place-symbol, .place-kind .place-symbol { margin-right:5px; }
 .place-kind { color:var(--muted); }
 .place-key, .unified-places .legend .legacy-place-key { display:none; }
