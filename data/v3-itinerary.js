@@ -1,4 +1,43 @@
 // Stop IDs identify visits. placeId links a visit to a shared city outline, photo and POIs.
+const TAURANGA_VOLCANIC_VISITS = [
+  {
+    name:'Waimangu Volcanic Valley', coords:[-38.28451,176.38314],
+    photo:{"title":"View over Frying Pan Lake in Waimangu Volcanic Valley.jpg","author":"Pseudopanax at English Wikipedia","license":"Public domain","licenseUrl":null,"url":"https://commons.wikimedia.org/wiki/File:View_over_Frying_Pan_Lake_in_Waimangu_Volcanic_Valley.jpg","src":"data/coastal-photos/waimangu.webp"},
+    description:'Основной выезд из Tauranga. В долине видны парящие кратерные озёра Frying Pan Lake и Inferno Crater.',
+    drive:'Ориентир из Tauranga — 1 ч 30 мин в одну сторону. Парковка у входа, 587 Waimangu Road.',
+    walk:'До первой автобусной остановки — 1,5 км и около часа. До второй — 3,2 км и 1 ч 30 мин. Полный путь к озеру — 4 км и около 1 ч 45 мин. На подходе к Inferno Crater есть ступени.',
+    access:'Пешеходный билет включает автобус между остановками в долине. Круиз по Lake Rotomahana можно добавить отдельно, на лето оператор советует бронировать заранее.',
+    source:'https://waimanguvolcanicvalley1.rezdy.com/645383/self-guided-walk-only'
+  },
+  {
+    name:'Wai-O-Tapu Thermal Wonderland', coords:[-38.35472,176.36753],
+    photo:{"title":"ChampagnePool-Wai-O-Tapu rotated MC.jpg","author":"Christian Mehlführer, User:Chmehl","license":"CC BY 2.5","licenseUrl":"https://creativecommons.org/licenses/by/2.5","url":"https://commons.wikimedia.org/wiki/File:ChampagnePool-Wai-O-Tapu_rotated_MC.jpg","src":"data/coastal-photos/waiotapu.webp"},
+    description:'Второй основной выезд. Дорожки ведут к Champagne Pool и яркому минеральному бассейну Devil’s Bath. На обратном пути удобно пообедать в Rotorua и заглянуть в Kuirau Park.',
+    drive:'Из Tauranga около 93 км и 1 ч 20 мин в одну сторону. Парковка у визит-центра, 201 Waiotapu Loop Road.',
+    walk:'На самостоятельную прогулку по оборудованным тропам заложите 1–1,5 часа.',
+    access:'Вход платный. Отдельный показ гейзера Lady Knox начинается в 10:15, оператор просит приехать к 9:45. Для прогулки по самому парку можно приехать позже. У гейзера своя парковка.',
+    source:'https://www.waiotapu.co.nz/plan-your-visit/'
+  },
+  {
+    name:'Kuirau Park', coords:[-38.13302,176.24196],
+    photo:{"title":"Kuirau Park in Rotorua 01.jpg","author":"Krzysztof Golik","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","url":"https://commons.wikimedia.org/wiki/File:Kuirau_Park_in_Rotorua_01.jpg","src":"data/coastal-photos/kuirau.webp"},
+    description:'Короткая бесплатная остановка в центре Rotorua. На дорожках парка встречаются грязевые бассейны, горячие источники и кратерное озеро.',
+    drive:'Из Tauranga около часа на машине. Бесплатная парковка у парка, ориентир — Pukuatua Street и Ranolf Street.',
+    walk:'15–30 минут на короткую прогулку. Есть термальная ванночка для ног, столики для пикника и туалеты.',
+    access:'Вход свободный. Можно совместить с обедом в Rotorua в день поездки в Wai-O-Tapu.',
+    source:'https://www.rotoruanz.com/visit/things-to-do/kuirau-park'
+  },
+  {
+    name:'Orakei Korako', coords:[-38.47382,176.14303],
+    photo:{"title":"Panoramic view from lookout across Orakei Korako geothermal park.jpg","author":"Pseudopanax at English Wikipedia","license":"Public domain","licenseUrl":null,"url":"https://commons.wikimedia.org/wiki/File:Panoramic_view_from_lookout_across_Orakei_Korako_geothermal_park.jpg","src":"data/coastal-photos/orakei.webp"},
+    description:'Запасной вариант между Rotorua и Taupō. К кремнезёмным террасам на другом берегу озера доставляет небольшой паром.',
+    drive:'Около двух часов из Tauranga или 45 минут из Rotorua. Оставьте машину у визит-центра, 494 Orakeikorako Road.',
+    walk:'Самостоятельная петля по настилам и ступеням занимает 1–2 часа. Кафе находится на стороне визит-центра.',
+    access:'Переправа входит в билет. Паром отправляется по запросу, предварительная бронь по правилам оператора необязательна.',
+    source:'https://www.orakeikorako.co.nz/visit'
+  }
+];
+
 function buildV3(bases) {
   const stay = (id, n, changes = {}) => ({...bases.find(b => b.id === id), n, ...changes});
   return [
@@ -13,10 +52,10 @@ function buildV3(bases) {
       id:'tauranga', name:'Tauranga', lat:-37.685833, lon:176.166667, n:6, budget:[170,250],
       desc:'На набережной The Strand удобно совместить прогулку по гавани с обедом в центре. В Mount Maunganui пройдите вдоль океанского пляжа к подножию Mauao.',
       areas:'Центр Tauranga удобен для кафе и поездок по заливу. Mount Maunganui подойдёт, если хочется ходить к пляжу пешком.',
-      trips:'Отведите день на побережье Bay of Plenty. От Mount Maunganui продолжите вдоль берега до Pāpāmoa Beach.',
+      trips:'Для дня у моря подойдут Mount Maunganui и Pāpāmoa Beach. Для вулканического дня выберите Waimangu. Ещё один вариант — Wai-O-Tapu с остановкой в Kuirau Park и обедом в Rotorua. Orakei Korako оставьте в запасе.',
       practical:'При выборе жилья у пляжа уточните парковку. За продуктами и топливом удобно заехать перед выездом на восток к Gisborne.',
       destination:'Papamoa Beach',places:['The Strand Tauranga','Mount Maunganui Main Beach','Papamoa Beach'],
-      poi:[['Mauao',-37.63,176.171,'Вулканический холм над гаванью. Перед прогулкой проверьте доступность троп.'],['Tauranga Art Gallery',-37.6831,176.1691,'Художественная галерея в центре города']]
+      poi:[['Mauao',-37.63,176.171,'Вулканический холм над гаванью. Перед прогулкой проверьте доступность троп.'],['Tauranga Art Gallery',-37.6831,176.1691,'Художественная галерея в центре города'],...TAURANGA_VOLCANIC_VISITS.map(v=>[v.name,...v.coords,v.description])]
     },
     stay('gisborne',2),stay('napier',3),
     stay('wellington',3,{practical:'Заранее уточните парковку при жилье. Перед переправой 6 марта проверьте терминал и время регистрации автомобиля в бронировании.'}),

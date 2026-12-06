@@ -4,6 +4,8 @@ Static single-page travel planner for the February–March 2027 New Zealand road
 
 ## V3 places
 
+The map uses the same activity symbol for a place across the catalogue, city cards and driving legs. The place-type filter combines with the base or leg filter and name search. The four geothermal excursions from Tauranga include access details and operator links. Open `#tauranga-volcanoes` for the volcanic places associated with that base.
+
 The **Места** switch and sidebar use one catalogue for city POIs, linked guide destinations, excursion stops and roadside stops on the active V3 legs. Each place has one marker and can belong to multiple visits and driving legs. The catalogue can be searched by name or filtered by visit or leg. The two Christchurch stays have separate filters. The Abel Tasman overview links to its six stops. Live infrastructure and dated events have independent controls.
 
 The 45 detailed excursion entries retain their one-way driving estimates, photos and practical notes. Day trips are excluded from itinerary totals. The local WebP previews in `data/coastal-photos/` are resized Wikimedia Commons photographs with individual attribution in each card and in `data/v3-day-trips.js`. Representative locations for previously link-only guide destinations and reviewed name aliases are in `data/v3-places.js`.

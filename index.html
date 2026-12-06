@@ -499,7 +499,7 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 }
 .city-guide section{margin:10px 0}.city-guide h4{margin:0 0 3px;color:var(--text);font-size:12px}.city-guide p{margin:0 0 3px;font-size:12px;color:#d4cbdf}.city-guide a{color:#d8c5ff;font-size:11px}
 </style>
-<link rel="stylesheet" href="day-trips.css?v=places-1">
+<link rel="stylesheet" href="day-trips.css?v=types-1">
 </head>
 <body>
 <div class="app">
@@ -511,7 +511,7 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 <div class="tabs"><button class="tab active" data-tab="route">Маршрут</button><button type="button" class="tab" data-tab="trips" id="tripsButton">Места</button><button class="tab" data-tab="detail">База</button><button class="tab" data-tab="events">События</button><button class="tab" data-tab="budget">Бюджет</button></div>
 <div class="scroll" id="routeTab"></div><div class="scroll hide" id="detailTab"></div><div class="scroll hide" id="eventsTab"></div><div class="scroll hide" id="tripsTab"></div><div class="scroll hide" id="budgetTab"></div>
 </div></aside>
-<section class="mapwrap"><div id="map"></div><div class="legend"><div><i class="dot big"></i> Контур города · число ночей</div><div><i class="dot small"></i> Места для посещения</div><div><i class="stopkey cafe"></i> Остановки · АЗС, кафе, магазины</div><div><i class="stopkey view"></i> Природа и смотровые</div><div><i class="routekey"></i> Основной маршрут</div><div><i class="routekey shared"></i> Общая дорога · несколько переездов</div><div><i class="direction-key"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M5 3l5 4-5 4m5-8 5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i> Направление движения</div><div><i class="branchkey"></i> Ответвление к POI</div></div><div class="route-info" id="routeInfo"></div></section>
+<section class="mapwrap"><div id="map"></div><div class="legend"><div><i class="dot big"></i> Контур города · число ночей</div><div class="legacy-place-key"><i class="dot small"></i> Места для посещения</div><details class="place-key"><summary>Условные знаки мест</summary><section id="placeTypeKey"></section></details><div><i class="stopkey cafe"></i> Остановки · АЗС, кафе, магазины</div><div><i class="stopkey view"></i> Природа и смотровые</div><div><i class="routekey"></i> Основной маршрут</div><div><i class="routekey shared"></i> Общая дорога · несколько переездов</div><div><i class="direction-key"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M5 3l5 4-5 4m5-8 5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i> Направление движения</div><div><i class="branchkey"></i> Ответвление к POI</div></div><div class="route-info" id="routeInfo"></div></section>
 </main>
 
 </div>
@@ -519,10 +519,11 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 <dialog id="tripDialog" aria-labelledby="tripTitle"><button type="button" id="closeTrip" aria-label="Закрыть карточку">×</button><div id="tripContent"></div></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data/v2-guide.js?v=2026-12-01.3"></script>
-<script src="data/v3-itinerary.js"></script>
+<script src="data/v3-itinerary.js?v=volcanic-1"></script>
 <script src="data/v3-day-trips.js"></script>
-<script src="data/v3-places.js"></script>
-<script src="day-trips.js?v=places-1"></script>
+<script src="data/place-types.js"></script>
+<script src="data/v3-places.js?v=types-1"></script>
+<script src="day-trips.js?v=types-1"></script>
 <script>
 const BASES_V1=[
 {id:'auckland',name:'Auckland',lat:-36.8509,lon:174.7645,n:4,budget:[150,200],desc:'Городская база перед началом автопутешествия. Хорошее место, чтобы адаптироваться, посмотреть жилые районы и инфраструктуру крупнейшего города страны.',areas:'Mount Eden, Grey Lynn, Ponsonby, North Shore',poi:[['Viaduct Harbour',-36.8427,174.7633,'Набережная, рестораны и прогулки'],['Wynyard Quarter',-36.8402,174.7547,'Современный waterfront и кафе'],['Devonport',-36.8305,174.7975,'Паромный пригород с видом на город'],['Mount Eden',-36.8770,174.7640,'Вулканический конус и панорама'],['Mission Bay',-36.8487,174.8300,'Пляжная набережная'],['Piha Beach',-36.9530,174.4700,'Дикий пляж западного побережья']]},
@@ -1243,7 +1244,7 @@ const places=dayTrips.forBase(base.id);
 return '<div class="city-day-trips"><button type="button" class="trip-base-link" data-cloud-control data-trips-base="'+esc(base.id)+'">Все места · '+places.length+' ↗</button></div>';
 }
 function basePlaceButtons(base){
-return dayTrips.forBase(base.id).map(p=>'<button type="button" data-trip-point="'+esc(p.id)+'" data-base="'+esc(base.id)+'" data-cloud-control>'+esc(p.name)+'</button>').join('');
+return dayTrips.forBase(base.id).map(p=>dayTrips.pointButton(p,base.id)).join('');
 }
 function guideHtml(base){
 if(!base.practical)return baseTripsHtml(base);
@@ -2038,7 +2039,7 @@ const head='<div id="roadChoiceSlot">'+roadChoicesHtml(labels)+'</div>'+metrics;
 if(!roadsidePoiData){renderInfo(title,head+'<div class="status">Загрузка списка остановок…</div>');loadRoadsidePOIs();return}
 if(currentPlan==='v3'){
 const places=dayTrips.forLegs(labels);
-renderInfo(title,head+'<div class="status">Места на переезде · '+places.length+'</div><div class="roadside-list">'+places.map(p=>'<button class="roadside-row" type="button" data-trip-point="'+esc(p.id)+'"><b>'+esc(p.name)+'</b>'+(p.group?.id==='kaikoura'?'<small>Вариант через побережье</small>':'')+'</button>').join('')+'</div>');return;
+renderInfo(title,head+'<div class="status">Места на переезде · '+places.length+'</div><div class="roadside-list">'+places.map(p=>'<button class="roadside-row" type="button" data-trip-point="'+esc(p.id)+'"><b>'+placeSymbol(p.type)+esc(p.name)+'</b>'+(p.group?.id==='kaikoura'?'<small>Вариант через побережье</small>':'')+'</button>').join('')+'</div>');return;
 }
 const pois=roadsidePoints(labels);
 renderInfo(title,head+'<div class="status">'+pois.length+' мест для остановки · данные из GitHub</div><div class="roadside-list">'+pois.map((p,i)=>'<button class="roadside-row" type="button" data-action="road-poi" data-index="'+i+'"><b>'+esc(p.name)+'</b>'+tagHtml(p.tags)+'</button>').join('')+'</div>');
@@ -2125,8 +2126,9 @@ new ResizeObserver(()=>map.invalidateSize({animate:false,debounceMoveend:true}))
 const dayTrips=setupDayTrips();dayTrips.sync();
 $('plan').value=currentPlan;renderAll();loadCityContours();loadRoadsidePOIs();loadPoiDetails();prefetchCityPhotos();map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35]});
 function openLinkedPark(){
-if(location.hash!=='#abel-tasman')return;
+if(!['#abel-tasman','#tauranga-volcanoes'].includes(location.hash))return;
 if(currentPlan!=='v3')switchPlan('v3');
+if(location.hash==='#tauranga-volcanoes'){dayTrips.openBasePlaces('tauranga','geothermal');return}
 dayTrips.focusPark();dayTrips.openPark();
 }
 window.addEventListener('hashchange',openLinkedPark);openLinkedPark();

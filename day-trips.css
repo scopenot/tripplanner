@@ -24,10 +24,15 @@
 #tripCount { font-size: 10px; font-variant-numeric: tabular-nums; }
 .trip-group button:hover, .trip-base-link:hover, .trip-actions :is(a,button):hover { border-color: var(--accent); }
 .leaflet-marker-icon.trip-marker { display: grid; place-items: center; }
-.leaflet-marker-icon.trip-marker i, .unified-places .legend .dot.small {
-  width: 12px; height: 12px; border-radius: 50%; border: 2px solid white;
-  background: #13675f; box-shadow: 0 1px 3px #122b3680;
-}
+.place-symbol { display:inline-grid; place-items:center; width:19px; height:19px; flex:none; border-radius:50%; background:var(--symbol-color); color:white; vertical-align:middle; }
+.place-symbol svg { display:block; width:14px; height:14px; }
+.trip-marker .place-symbol { width:22px; height:22px; border:1.5px solid white; box-shadow:0 1px 3px #122b3680; }
+.trip-marker .place-symbol svg { width:15px; height:15px; }
+button[data-trip-point] .place-symbol, .place-kind .place-symbol { margin-right:5px; }
+.place-kind { color:var(--muted); }
+.place-key, .unified-places .legend .legacy-place-key { display:none; }
+.unified-places .place-key { display:block; }
+.place-key summary { cursor:pointer; }
 .unified-places .legend div:has(.stopkey) { display:none; }
 #tripContent .cloud-photo-credit:not([hidden]) { display: block; }
 #tripContent .cloud-photo-credit a { color: inherit; }

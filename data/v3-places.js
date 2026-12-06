@@ -29,7 +29,8 @@ function buildV3Places(bases, roadData) {
   const places=new Map(), byName=new Map(), byRoad=new Map();
   const normalize=name=>name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   function add(id,name,coords) {
-    const place={id,name,coords,names:new Set([name]),bases:new Set(),legs:new Set(),locals:new Map(),roads:new Map()};
+    const type=PLACE_TYPE_BY_ID.get(id)||(id.startsWith('road-')?'road':'town');
+    const place={id,name,coords,type,names:new Set([name]),bases:new Set(),legs:new Set(),locals:new Map(),roads:new Map()};
     places.set(id,place);byName.set(normalize(name),id);
     return place;
   }
