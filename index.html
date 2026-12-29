@@ -2069,7 +2069,7 @@ resetMapSelection();infraRequestVersion++;clearLayers(infraMarkers);clearLayers(
 routeVersion++;clearLayers(routeLayers);clearLayers(directionMarkers);routeData=[];routeLabelRecords=[];roadVisuals=[];directionPaths=[];directionFallbacks=[];routeRoutesReady=false;routesStarted=false;
 currentPlan=id;BASES=PLANS[id].bases;activeId=BASES[0].id;$('plan').value=id;dayTrips.sync();
 renderAll();loadCityContours();updateDriveSummary();prefetchCityPhotos();
-map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35]});
+map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35],animate:false});
 }
 $('plan').onchange=e=>switchPlan(e.target.value);
 $('poiLayer').onchange=()=>{if(expandedCloud?.kind==='local')closeExpandedCloud();renderPoi();renderOverviewPois();if(!$('poiLayer').checked)clearBranch()};$('eventLayer').onchange=refreshCityLabels;$('infraLayer').onchange=e=>{if(e.target.checked){loadInfra()}else {infraRequestVersion++;clearLayers(infraMarkers);$('infraStatus').textContent=''}};
@@ -2124,7 +2124,7 @@ handle.addEventListener('pointerup',finishSheetDrag);
 handle.addEventListener('lostpointercapture',finishSheetDrag);
 new ResizeObserver(()=>map.invalidateSize({animate:false,debounceMoveend:true})).observe($('map'));
 const dayTrips=setupDayTrips();dayTrips.sync();
-$('plan').value=currentPlan;renderAll();loadCityContours();loadRoadsidePOIs();loadPoiDetails();prefetchCityPhotos();map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35]});
+$('plan').value=currentPlan;renderAll();loadCityContours();loadRoadsidePOIs();loadPoiDetails();prefetchCityPhotos();map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35],animate:false});
 function openLinkedPark(){
 if(!['#abel-tasman','#tauranga-volcanoes','#kaiteriteri'].includes(location.hash))return;
 if(currentPlan!=='v3')switchPlan('v3');
