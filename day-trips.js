@@ -29,7 +29,9 @@ function setupDayTrips() {
     return '<button type="button" data-trip-point="'+esc(p.id)+'"'+(baseId?' data-base="'+esc(baseId)+'"':'')+' data-cloud-control title="'+esc(PLACE_TYPES[p.type].label)+'">'+placeSymbol(p.type)+esc(p.name)+'</button>';
   }
   const outing='kaiteriteri-area', outingTitle='Kaiteriteri и окрестности';
+  const highlights='highlights', highlightsTitle='Выставка и идеи по маршруту';
   function matchesContext(p) {
+    if(filter===highlights)return !!p.highlight;
     if(filter===outing)return !!p.kait;
     return !filter||p.bases.has(filter)||p.legs.has(filter);
   }
@@ -37,10 +39,10 @@ function setupDayTrips() {
     const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-‐‑–]/g,' ').trim();
     const term=fold(query);
     return [...catalogue.places.values()].filter(p=>matchesContext(p)&&(!type||p.type===type)&&
-      (!term||[...p.names,p.group?.title,p.group===park?parkTitle:'',p.kait?outingTitle:'',p.kait?.short].some(t=>t&&fold(t).includes(term))));
+      (!term||[...p.names,p.highlight?.short,p.highlight?.where,p.group?.title,p.group===park?parkTitle:'',p.kait?outingTitle:'',p.kait?.short].some(t=>t&&fold(t).includes(term))));
   }
   function drawResults(visible) {
-    const active=filter===outing;
+    const active=filter===outing||filter===highlights;
     $('cataloguePark').hidden=active||!visible.some(p=>p.group===park);
     $('catalogueKait').hidden=active||!visible.some(p=>p.kait);
     const results=$('catalogueResults');
@@ -51,14 +53,15 @@ function setupDayTrips() {
       return;
     }
     const ids=new Set(visible.map(p=>p.id));
-    results.innerHTML=KAIT_OUTING.filter(stop=>ids.has(stop.id)).map(stop=>{
+    const list=filter===highlights?V3_HIGHLIGHTS:KAIT_OUTING;
+    results.innerHTML=list.filter(stop=>ids.has(stop.id)).map(stop=>{
       const p=catalogue.places.get(stop.id);
-      return '<button type="button" data-trip-point="'+p.id+'">'+placeSymbol(p.type)+'<span><b>'+esc(p.name)+'</b><small>'+esc(stop.short)+'</small></span></button>';
+      return '<button type="button" data-trip-point="'+p.id+'">'+placeSymbol(p.type)+'<span><b>'+esc(p.name)+'</b><small>'+esc(stop.when?stop.where+' · '+stop.when:stop.short)+'</small></span></button>';
     }).join('');
   }
   function drawList() {
     const opts=(items)=>items.map(([id,name])=>'<option value="'+esc(id)+'"'+(filter===id?' selected':'')+'>'+esc(name)+'</option>').join('');
-    tab.innerHTML='<label class="trip-filter">Город или переезд<select id="tripFilter"><option value="">Весь маршрут</option><optgroup label="Базы и транзит">'+opts(BASES.map(b=>[b.id,baseName(b.id)]))+'</optgroup><optgroup label="Из Нельсона">'+opts([[outing,outingTitle]])+'</optgroup><optgroup label="Переезды">'+opts(plannedRoadLegs(BASES).legs.map(l=>[l.label,l.label]))+'</optgroup></select></label>'+
+    tab.innerHTML='<label class="trip-filter">Город или переезд<select id="tripFilter"><option value="">Весь маршрут</option><optgroup label="Подборки">'+opts([[highlights,highlightsTitle],[outing,outingTitle]])+'</optgroup><optgroup label="Базы и транзит">'+opts(BASES.map(b=>[b.id,baseName(b.id)]))+'</optgroup><optgroup label="Переезды">'+opts(plannedRoadLegs(BASES).legs.map(l=>[l.label,l.label]))+'</optgroup></select></label>'+
       '<label class="trip-filter">Тип места<select id="placeType"><option value="">Все типы</option>'+typeEntries.map(([key,t])=>'<option value="'+key+'"'+(key===type?' selected':'')+'>'+esc(t.label)+'</option>').join('')+'</select></label>'+
       '<label class="trip-filter">Найти место<input type="search" id="placeSearch" placeholder="Название места" value="'+esc(query)+'"></label>'+
       '<button class="trip-base-link" type="button" data-abel-park id="cataloguePark">'+parkTitle+'</button> <button type="button" class="trip-base-link" id="catalogueKait" data-kaiteriteri>'+outingTitle+'</button><div class="trip-group" id="catalogueResults"></div>';
@@ -127,7 +130,7 @@ function setupDayTrips() {
     const permanent=map.getZoom()>=13;
     if(marker.getTooltip()?.options.permanent===permanent)return;
     const p=catalogue.places.get(id);
-    const description=p.trip?.preview||p.kait?.short||p.locals.values().next().value?.tuple[3]||p.guideNote||p.roads.values().next().value?.note||PLACE_TYPES[p.type].label;
+    const description=p.highlight?.short||p.trip?.preview||p.kait?.short||p.locals.values().next().value?.tuple[3]||p.guideNote||p.roads.values().next().value?.note||PLACE_TYPES[p.type].label;
     const sentences=description.match(/[^.!?]+[.!?]*/g)||[description];
     const preview=sentences[0].length<30&&sentences[1]?sentences.slice(0,2).join(''):sentences[0];
     const content=()=>{
@@ -160,6 +163,16 @@ function setupDayTrips() {
   }
   map.on('zoomend',()=>markers.forEach(labelPoint));
   map.on('moveend resize',layoutOuting);
+  function openHighlights(id){
+    if(dialog.open)dialog.close();
+    resetMapSelection();filter=highlights;type='';query='';toggle.checked=true;
+    drawList();drawMarkers();$('tripsButton').click();tab.scrollTop=0;
+    if(window.matchMedia('(max-width:850px)').matches)setSheetOpen(!id);
+    map.invalidateSize();
+    const p=catalogue.places.get(id);
+    if(p?.highlight){map.setView(p.coords,16,{animate:false});openPoint(id)}
+    else fitVisible();
+  }
   function openKaiteriteri(){
     if(dialog.open)dialog.close();
     resetMapSelection();filter=outing;type='';query='';toggle.checked=true;
@@ -182,8 +195,8 @@ function setupDayTrips() {
   }
   function directions(p) {
     const base=BASES.find(b=>b.id===origin);
-    const approach=p.kait?.approach||p.trip?.parking;
-    const params=new URLSearchParams({api:'1',destination:approach?approach+' New Zealand':p.coords.join(','),travelmode:'driving'});
+    const approach=p.highlight?.approach||p.kait?.approach||p.trip?.parking;
+    const params=new URLSearchParams({api:'1',destination:approach?approach+' New Zealand':p.coords.join(','),travelmode:p.highlight?.mode||'driving'});
     if(base)params.set('origin',base.name+' New Zealand');
     if(p.group?.id==='kaikoura')params.set('waypoints','Blenheim New Zealand');
     return 'https://www.google.com/maps/dir/?'+params;
@@ -209,8 +222,9 @@ function setupDayTrips() {
     const contexts=[...[...p.bases].map(baseName),...p.legs];
     const mapSearch='https://www.google.com/maps/search/?api=1&query=';
     const card=$('tripContent');
-    const stop=p.kait;
-    const actions=[link(directions(p),stop?.approach?'К началу прогулки':p.trip?'Маршрут к подъезду':'Маршрут'),link(mapSearch+encodeURIComponent(p.coords.join(',')),'Google Maps')];
+    const stop=p.kait,idea=p.highlight;
+    const actions=[link(directions(p),idea?.mode==='transit'?'Общественный транспорт':idea?.mode==='walking'?'Пешком':stop?.approach?'К началу прогулки':p.trip?'Маршрут к подъезду':'Маршрут'),link(mapSearch+encodeURIComponent(p.coords.join(',')),'Google Maps')];
+    for(const [label,url] of idea?.links||[])actions.push(link(url,label));
     if(p.trip)actions.push(link(mapSearch+encodeURIComponent(p.trip.parking+' New Zealand'),'Парковка'),link('https://www.linz.govt.nz/products-services/tides-and-tidal-streams/tide-predictions','Приливы'));
     actions.push(link('https://www.windy.com/?'+p.coords.join(',')+',12','Погода'));
     if(p.group?.source)actions.push(link(p.group.source,'Условия посещения'));
@@ -220,18 +234,19 @@ function setupDayTrips() {
       if(road.tags?.includes(tag))actions.push(link(mapSearch+encodeURIComponent(term+' near '+road.name+' New Zealand'),tag+' поблизости'));
     }
     card.innerHTML='<small>'+esc(contexts.join(' · '))+'</small><h2 id="tripTitle">'+esc(p.name)+'</h2><p class="place-kind">'+placeSymbol(p.type)+esc(PLACE_TYPES[p.type].label)+'</p>'+
+      (idea?'<p class="trip-drive">'+esc(idea.when)+'</p><p><strong>'+esc(idea.short)+'</strong></p><p>'+esc(idea.note)+'</p>'+(idea.access?'<dl><dt>Как добраться и что учесть</dt><dd>'+esc(idea.access)+'</dd></dl>':''):'')+
       (stop?'<button type="button" class="trip-base-link" data-kaiteriteri>'+outingTitle+' ↗</button> ':'')+
       (p.group===park?'<button type="button" class="trip-base-link" data-abel-park>'+parkTitle+'</button>':'')+
-      (p.trip?dayDetails(p):stop?'<p>'+esc(stop.note)+'</p><dl><dt>Как дойти</dt><dd>'+esc(stop.walk)+'</dd><dt>На месте</dt><dd>'+esc(stop.tip)+'</dd></dl>':visit?photoFigure(visit.photo,visit.name):'<div class="cloud-image"></div><small class="cloud-photo-credit" hidden><a class="cloud-photo-source" target="_blank" rel="noopener"></a> <a class="cloud-photo-license" target="_blank" rel="noopener" hidden></a></small>')+
+      (p.trip?dayDetails(p):stop?'<p>'+esc(stop.note)+'</p><dl><dt>Как дойти</dt><dd>'+esc(stop.walk)+'</dd><dt>На месте</dt><dd>'+esc(stop.tip)+'</dd></dl>':visit?photoFigure(visit.photo,visit.name):idea?'':'<div class="cloud-image"></div><small class="cloud-photo-credit" hidden><a class="cloud-photo-source" target="_blank" rel="noopener"></a> <a class="cloud-photo-license" target="_blank" rel="noopener" hidden></a></small>')+
       text.map(t=>'<p>'+esc(t)+'</p>').join('')+(visit?'<dl><dt>Дорога из Tauranga</dt><dd>'+esc(visit.drive)+'</dd><dt>Прогулка</dt><dd>'+esc(visit.walk)+'</dd><dt>Посещение</dt><dd>'+esc(visit.access)+'</dd></dl>':'')+tagHtml(tags)+'<div class="trip-actions"><button type="button" id="tripLocate">На карте</button>'+actions.join('')+'</div>';
-    if(!p.trip&&!visit&&!stop)fillCloudPhoto(card,details[0]||{name:p.name,lat:p.coords[0],lon:p.coords[1],mapsQuery:p.name+' New Zealand'});
+    if(!p.trip&&!visit&&!stop&&!idea)fillCloudPhoto(card,details[0]||{name:p.name,lat:p.coords[0],lon:p.coords[1],mapsQuery:p.name+' New Zealand'});
     if($('tripOrigin'))$('tripOrigin').onchange=e=>{origin=e.target.value;showPoint(p)};
     $('tripLocate').onclick=()=>{
       dialog.close();resetMapSelection();
       if(!visiblePlaces().some(place=>place.id===p.id)){filter='';type='';query='';drawList()}
       toggle.checked=true;drawMarkers();
       if(window.matchMedia('(max-width:850px)').matches)setSheetOpen(false);
-      map.invalidateSize();map.setView(p.coords,Math.max(map.getZoom(),stop?16:13));markers.get(p.id)?.openTooltip();
+      map.invalidateSize();map.setView(p.coords,Math.max(map.getZoom(),stop||idea?16:13),{animate:false});markers.get(p.id)?.openTooltip();
     };
   }
   function openPoint(id,baseId) {
@@ -276,7 +291,7 @@ function setupDayTrips() {
   $('closeTrip').onclick=()=>dialog.close();
   dialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()});
   dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});
-  return {sync,openPark,focusPark,openKaiteriteri,refreshCatalogue,openPoint,openBasePlaces,
+  return {sync,openPark,focusPark,openHighlights,openKaiteriteri,refreshCatalogue,openPoint,openBasePlaces,
     byName:name=>catalogue.byName(name),
     forBase:id=>[...catalogue.places.values()].filter(p=>p.bases.has(id)),
     forLegs:labels=>[...catalogue.places.values()].filter(p=>labels.some(l=>p.legs.has(l))),

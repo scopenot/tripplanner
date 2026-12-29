@@ -4,6 +4,8 @@ Static single-page travel planner for the February–March 2027 New Zealand road
 
 ## V3 places
 
+Open `#highlights` to see the trip suggestions in itinerary order or `#ellerslie` for the Auckland car show on 14 February. Each entry in `V3_HIGHLIGHTS` in `data/v3-places.js` can be linked by its ID after the hash. Entries without coordinates extend existing points (The Strand, Wainui and New Brighton). The car show also appears in the V3 calendar. Highlands is available from Queenstown and on the drive to Dunedin. Optional outings and admission fees are excluded from route and budget totals.
+
 Open `#kaiteriteri` for the eight sights near Nelson. The outing reuses the two Abel Tasman beach cards and adds six pins in `data/v3-places.js`. Coastal viewpoints and beaches share a walking start where appropriate. The map pins mark the sights, while driving directions lead to the approach. These optional stops do not affect overnight stays, mileage or costs.
 
 The map uses the same activity symbol for a place across the catalogue, city cards and driving legs. The place-type filter combines with the base or leg filter and name search. The four geothermal excursions from Tauranga include access details and operator links. Open `#tauranga-volcanoes` for the volcanic places associated with that base.

@@ -23,12 +23,22 @@ const PLACE_TYPES = {
   town: {
     label:'Город и культура', color:'#515b78',
     path:'M2 8l10-5 10 5z M5 11v7 M10 11v7 M15 11v7 M20 11v7 M2 21h20',
-    ids:'whitianga northshore rotorua havelock petone kaikoura arrowtown cromwell oamaru akaroa lyttelton local-viaduct-harbour local-wynyard-quarter local-waikato-museum local-tauranga-art-gallery local-art-deco-district local-ahuriri local-te-papa local-waterfront local-karori local-christ-church-cathedral local-nelson-provincial-museum local-founders-heritage-park local-christchurch-cbd local-frankton local-queenstown-waterfront local-glenorchy local-kawarau-bridge local-the-octagon local-dunedin-railway-station local-toitu-otago-settlers-museum guide-britomart guide-the-strand-tauranga guide-tolaga-bay-wharf guide-marine-parade-napier guide-cuba-street-wellington guide-nelson-waterfront guide-new-brighton-pier'
+    ids:'whitianga northshore rotorua havelock petone kaikoura arrowtown cromwell oamaru akaroa lyttelton local-viaduct-harbour local-wynyard-quarter local-waikato-museum local-tauranga-art-gallery local-art-deco-district local-ahuriri local-te-papa local-waterfront local-karori local-christ-church-cathedral local-nelson-provincial-museum local-founders-heritage-park local-christchurch-cbd local-frankton local-queenstown-waterfront local-glenorchy local-kawarau-bridge local-the-octagon local-toitu-otago-settlers-museum guide-britomart guide-the-strand-tauranga guide-tolaga-bay-wharf guide-marine-parade-napier guide-cuba-street-wellington guide-nelson-waterfront guide-new-brighton-pier'
   },
   food: {
     label:'Еда, рынки и винодельни', color:'#814c23',
     path:'M5 3v6q0 3 3 3t3-3V3 M8 3v18 M18 3q-4 4-4 10h4 M18 3v18',
     ids:'matakana mapua local-gisborne-wineries local-hawke-s-bay-wineries local-remarkables-market guide-mission-estate-winery-napier guide-riverside-market-christchurch'
+  },
+  motorsport: {
+    label:'Автомобили и автоспорт', color:'#af3f51',
+    path:'M5 22V3h15v12H5 M5 9h15 M10 3v12 M15 3v12 M6 4l3 4 M11 10l3 4 M16 4l3 4',
+    ids:'ellerslie highlands-museum'
+  },
+  rail: {
+    label:'Поезда и вокзалы', color:'#096e72',
+    path:'M5 5q0-3 7-3t7 3v10q0 3-3 3H8q-3 0-3-3z M5 11h14 M12 3v8 M8 14h1 M15 14h1 M8 18l-3 4 M16 18l3 4',
+    ids:'tranzalpine local-dunedin-railway-station'
   },
   road: {
     label:'Остановки в дороге', color:'#485e66',

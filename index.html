@@ -519,11 +519,11 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 <dialog id="tripDialog" aria-labelledby="tripTitle"><button type="button" id="closeTrip" aria-label="Закрыть карточку">×</button><div id="tripContent"></div></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data/v2-guide.js?v=2026-12-01.3"></script>
-<script src="data/v3-itinerary.js?v=volcanic-1"></script>
+<script src="data/v3-itinerary.js?v=highlights-1"></script>
 <script src="data/v3-day-trips.js?v=kaiteriteri-1"></script>
-<script src="data/place-types.js?v=kaiteriteri-1"></script>
-<script src="data/v3-places.js?v=kaiteriteri-1"></script>
-<script src="day-trips.js?v=kaiteriteri-1"></script>
+<script src="data/place-types.js?v=highlights-1"></script>
+<script src="data/v3-places.js?v=highlights-1"></script>
+<script src="day-trips.js?v=highlights-1"></script>
 <script>
 const BASES_V1=[
 {id:'auckland',name:'Auckland',lat:-36.8509,lon:174.7645,n:4,budget:[150,200],desc:'Городская база перед началом автопутешествия. Хорошее место, чтобы адаптироваться, посмотреть жилые районы и инфраструктуру крупнейшего города страны.',areas:'Mount Eden, Grey Lynn, Ponsonby, North Shore',poi:[['Viaduct Harbour',-36.8427,174.7633,'Набережная, рестораны и прогулки'],['Wynyard Quarter',-36.8402,174.7547,'Современный waterfront и кафе'],['Devonport',-36.8305,174.7975,'Паромный пригород с видом на город'],['Mount Eden',-36.8770,174.7640,'Вулканический конус и панорама'],['Mission Bay',-36.8487,174.8300,'Пляжная набережная'],['Piha Beach',-36.9530,174.4700,'Дикий пляж западного побережья']]},
@@ -915,6 +915,9 @@ routeLabelRecords.forEach(rec=>rec.tip.getElement()?.classList.toggle('route-act
 updateRouteLabels();scheduleDirectionArrows();
 }
 const EVENT_INFO={
+[ELLERSLIE_SHOW.name]:{start:ELLERSLIE_SHOW.date,end:ELLERSLIE_SHOW.date,bases:ELLERSLIE_SHOW.bases,
+  source:ELLERSLIE_SHOW.links[0][1],point:ELLERSLIE_SHOW.id,label:'Ellerslie Car Show',
+  note:ELLERSLIE_SHOW.short+' Вход на месте — 20 NZD. Остановка поезда — Greenlane.'},
 'Auckland Lantern Festival':{start:'2027-02-18',end:'2027-02-21',bases:['auckland'],source:'https://www.aucklandnz.com/lantern/stallholders',note:'Фестиваль фонарей в Auckland; даты подтверждены организатором.'},
 'Art Deco Festival':{start:'2027-02-18',end:'2027-02-21',bases:['napier'],source:'https://www.artdecofestival.co.nz/',note:'Фестиваль архитектуры, винтажных автомобилей и музыки.'},
 'Crankworx Christchurch':{start:'2027-02-18',end:'2027-02-21',bases:['christchurch'],source:'https://www.crankworx.com/news/2027-crankworx-dates-announced/',note:'MTB-фестиваль в Christchurch.'},
@@ -927,7 +930,8 @@ const EVENT_INFO={
 'Remarkables Market':{recurring:true,start:'2026-10-03',end:'2027-04-10',bases:['queenstown'],source:'https://remarkablesmarket.com/',note:'Субботний рынок во Frankton, 9:00–14:00.'}
 };
 const V2_EVENTS=[...EVENTS,['Remarkables Market','Субботы','Queenstown / Frankton','optional','Сезонный рынок']];
-function activeEvents(){return currentPlan==='v1'?EVENTS:V2_EVENTS}
+const V3_EVENTS=[[ELLERSLIE_SHOW.name,ELLERSLIE_SHOW.when,ELLERSLIE_SHOW.where,'optional',ELLERSLIE_SHOW.short],...V2_EVENTS];
+function activeEvents(){return currentPlan==='v3'?V3_EVENTS:currentPlan==='v1'?EVENTS:V2_EVENTS}
 function calendarDay(d){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000}
 function isoCalendarDay(s){return calendarDay(dateAdd(s,0))}
 function dayText(n){const d=new Date(n*86400000);return d.toLocaleDateString('ru-RU',{day:'numeric',month:'short',timeZone:'UTC'})}
@@ -957,7 +961,7 @@ return activeEvents().map(event=>{
 const match=eventTiming(event).matches.find(m=>m.base.id===base.id);
 if(!match)return '';
 const days=match.from===match.to?dayText(match.from):dayText(match.from)+' — '+dayText(match.to);
-return '<span class="map-event">'+esc(event[0])+' · '+esc(days)+'</span>';
+return '<span class="map-event">'+esc(EVENT_INFO[event[0]].label||event[0])+' · '+esc(days)+'</span>';
 }).join('');
 }
 function cityLabelContent(base){
@@ -1241,7 +1245,8 @@ return currentPlan==='v3'&&base.id==='nelson-city'?'<button type="button" class=
 function baseTripsHtml(base){
 if(currentPlan!=='v3')return '';
 const places=dayTrips.forBase(base.id);
-return '<div class="city-day-trips"><button type="button" class="trip-base-link" data-cloud-control data-trips-base="'+esc(base.id)+'">Все места · '+places.length+' ↗</button></div>';
+const extra=base.id==='auckland'?'<button type="button" class="trip-base-link" data-cloud-control data-trip-point="ellerslie">14 февраля · Ellerslie Car Show ↗</button> ':'';
+return '<div class="city-day-trips">'+extra+'<button type="button" class="trip-base-link" data-cloud-control data-trips-base="'+esc(base.id)+'">Все места · '+places.length+' ↗</button></div>';
 }
 function basePlaceButtons(base){
 return dayTrips.forBase(base.id).map(p=>dayTrips.pointButton(p,base.id)).join('');
@@ -1585,8 +1590,10 @@ $('detailTab').querySelectorAll('[data-openpoi]').forEach(el=>el.onclick=()=>sho
 function renderEvents(){
 const ds=dates(),items=activeEvents().map(e=>({e,info:EVENT_INFO[e[0]],timing:eventTiming(e,ds)}));
 $('eventsTab').innerHTML='<div class="eyebrow">КАЛЕНДАРЬ · '+esc(PLANS[currentPlan].title)+'</div><h3>События и даты проживания</h3>'+items.sort((a,b)=>Number(b.timing.tone==='in')-Number(a.timing.tone==='in')).map(({e,info,timing})=>
-'<div class="event itinerary-event '+(timing.tone==='in'?'event-in-stay':'event-outside-stay')+'"><b>'+esc(e[0])+'</b><small>'+esc(info.recurring?'Субботы · 9:00–14:00':e[1])+' · '+esc(e[2])+'</small><div class="event-date-match">'+esc(timing.status)+'</div><div>'+esc(info.note)+'</div><a href="'+esc(info.source)+'" target="_blank" rel="noopener noreferrer">Официальный источник ↗</a></div>').join('')+
-'<div class="notice">Совпадение считается по дням проживания, до даты выезда. События без совпадения сохраняются в списке, но значки городов их не показывают. Календарь проверен 1 декабря 2026 года; перед поездкой сверить изменения у организаторов.</div>';
+'<div class="event itinerary-event '+(timing.tone==='in'?'event-in-stay':'event-outside-stay')+'"><b>'+esc(e[0])+'</b><small>'+esc(info.recurring?'Субботы · 9:00–14:00':e[1])+' · '+esc(e[2])+'</small><div class="event-date-match">'+esc(timing.status)+'</div><div>'+esc(info.note)+'</div>'+
+(info.point?'<button class="trip-base-link" type="button" data-trip-point="'+esc(info.point)+'">Карточка и карта</button> ':'')+
+'<a href="'+esc(info.source)+'" target="_blank" rel="noopener noreferrer">'+(info.point?'Билеты':'Официальный источник')+' ↗</a></div>').join('')+
+'<div class="notice">Совпадение считается по дням проживания, до даты выезда. События без совпадения сохраняются в списке, но значки городов их не показывают. Перед поездкой сверьте даты у организаторов.</div>';
 }
 function tripBudget(){
 const ds=dates(),housing=[ds.reduce((a,b)=>a+b.n*b.budget[0],0),ds.reduce((a,b)=>a+b.n*b.budget[1],0)];
@@ -2126,8 +2133,10 @@ new ResizeObserver(()=>map.invalidateSize({animate:false,debounceMoveend:true}))
 const dayTrips=setupDayTrips();dayTrips.sync();
 $('plan').value=currentPlan;renderAll();loadCityContours();loadRoadsidePOIs();loadPoiDetails();prefetchCityPhotos();map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35],animate:false});
 function openLinkedPark(){
-if(!['#abel-tasman','#tauranga-volcanoes','#kaiteriteri'].includes(location.hash))return;
+const idea=V3_HIGHLIGHTS.find(item=>location.hash==='#'+item.id);
+if(!idea&&!['#highlights','#abel-tasman','#tauranga-volcanoes','#kaiteriteri'].includes(location.hash))return;
 if(currentPlan!=='v3')switchPlan('v3');
+if(idea||location.hash==='#highlights'){dayTrips.openHighlights(idea?.id);return}
 if(location.hash==='#kaiteriteri'){dayTrips.openKaiteriteri();return}
 if(location.hash==='#tauranga-volcanoes'){dayTrips.openBasePlaces('tauranga','geothermal');return}
 dayTrips.focusPark();dayTrips.openPark();

@@ -41,7 +41,9 @@ const TAURANGA_VOLCANIC_VISITS = [
 function buildV3(bases) {
   const stay = (id, n, changes = {}) => ({...bases.find(b => b.id === id), n, ...changes});
   return [
-    stay('auckland', 7),
+    stay('auckland', 7, {
+      desc:'14 февраля с 10:00 до 16:00 — Classic Cover Ellerslie Car Show. До ипподрома удобно ехать поездом до Greenlane. '+bases.find(b=>b.id==='auckland').desc,
+    }),
     {
       id:'hamilton', name:'Hamilton', lat:-37.783333, lon:175.283333, n:0, budget:[0,0],
       desc:'20 февраля по пути из Auckland в Tauranga остановитесь в Hamilton. Для одной прогулки выберите тематические сады Hamilton Gardens или набережную реки Waikato в центре.',
@@ -50,14 +52,16 @@ function buildV3(bases) {
     },
     {
       id:'tauranga', name:'Tauranga', lat:-37.685833, lon:176.166667, n:6, budget:[170,250],
-      desc:'На набережной The Strand удобно совместить прогулку по гавани с обедом в центре. В Mount Maunganui пройдите вдоль океанского пляжа к подножию Mauao.',
+      desc:'Пройдите по набережной The Strand к железнодорожному мосту Matapihi и переходу под путями. В Mount Maunganui пройдите вдоль океанского пляжа к подножию Mauao.',
       areas:'Центр Tauranga удобен для кафе и поездок по заливу. Mount Maunganui подойдёт, если хочется ходить к пляжу пешком.',
       trips:'Для дня у моря подойдут Mount Maunganui и Pāpāmoa Beach. Для вулканического дня выберите Waimangu. Ещё один вариант — Wai-O-Tapu с остановкой в Kuirau Park и обедом в Rotorua. Orakei Korako оставьте в запасе.',
       practical:'При выборе жилья у пляжа уточните парковку. За продуктами и топливом удобно заехать перед выездом на восток к Gisborne.',
       destination:'Papamoa Beach',places:['The Strand Tauranga','Mount Maunganui Main Beach','Papamoa Beach'],
       poi:[['Mauao',-37.63,176.171,'Вулканический холм над гаванью. Перед прогулкой проверьте доступность троп.'],['Tauranga Art Gallery',-37.6831,176.1691,'Художественная галерея в центре города'],...TAURANGA_VOLCANIC_VISITS.map(v=>[v.name,...v.coords,v.description])]
     },
-    stay('gisborne',2),stay('napier',3),
+    stay('gisborne',2),stay('napier',3,{
+      trips:'Из Napier можно съездить на Te Mata Peak, пообедать в Havelock North и продолжить путь к Maraetōtara Falls. Другой вариант на полдня — винодельни Hawke’s Bay с трансфером.'
+    }),
     stay('wellington',3,{practical:'Заранее уточните парковку при жилье. Перед переправой 6 марта проверьте терминал и время регистрации автомобиля в бронировании.'}),
     {
       ...stay('nelson',3), id:'nelson-city', boundaryId:'nelson', name:'Nelson', lat:-41.270833, lon:173.283889,
@@ -68,10 +72,12 @@ function buildV3(bases) {
     },
     stay('christchurch',2,{id:'christchurch-first',placeId:'christchurch',
       desc:'Первый заезд в Christchurch. После переезда из Nelson оставьте вечер для Riverside Market, а следующий день — для Botanic Gardens и прогулки вдоль Avon River.',
-      trips:'На короткий выезд подойдут Port Hills или пляж Sumner. Более долгую поездку в Akaroa можно оставить на второй заезд.',
+      trips:'10 марта можно заглянуть в Mona Vale и Fendalton, затем съездить в Lincoln. Для сравнения вернитесь в Lincoln во второй заезд, в будний вечер. Ещё два варианта для короткой поездки — Port Hills и Sumner.',
       practical:'На две ночи удобно выбрать жильё с парковкой. Перед дорогой в Queenstown заправьтесь и купите продукты для остановок у озёр.',destination:'Sumner Beach Christchurch'
     }),
-    stay('queenstown',4),
+    stay('queenstown',4,{
+      practical:bases.find(b=>b.id==='queenstown').practical+' 15 марта на пути в Dunedin через Cromwell можно заглянуть в музей Highlands.'
+    }),
     {
       id:'dunedin', name:'Dunedin', lat:-45.874167, lon:170.503611, n:3, budget:[150,220],
       desc:'Начните прогулку на площади Octagon, затем спуститесь к мозаикам и фасаду железнодорожного вокзала. По соседству музей Toitū рассказывает историю города и его жителей.',
@@ -81,6 +87,9 @@ function buildV3(bases) {
       destination:'Taiaroa Head Otago',places:['St Clair Beach Dunedin','Royal Albatross Centre'],
       poi:[['The Octagon',-45.874167,170.503611,'Центральная площадь и кафе'],['Dunedin Railway Station',-45.875278,170.508889,'Исторический вокзал'],['Toitū Otago Settlers Museum',-45.877521,170.505795,'Музей истории Отаго']]
     },
-    stay('christchurch',7)
+    stay('christchurch',7,{
+      desc:'На второй заезд оставьте Dallington Landing и пирс New Brighton. Сравните жилые улицы Lincoln и Rolleston. В субботу 20 марта прогуляйтесь по New Regent Street до The Church Pub.',
+      trips:'Поезд TranzAlpine до Arthur’s Pass и обратно — вариант на весь день 22 марта. Для поездки на машине выберите Akaroa или Port Hills и Lyttelton до возврата автомобиля 24 марта.'
+    })
   ];
 }

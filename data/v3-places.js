@@ -87,6 +87,115 @@ const KAIT_OUTING = [
   }
 ];
 
+// Optional V3 stops, in travel order. Existing IDs enrich their original pins.
+// A pin marks the sight. "approach" can take visitors to a different entrance.
+const ELLERSLIE_SHOW = {
+  id:'ellerslie',name:'Classic Cover Ellerslie Car Show',bases:['auckland'],coords:[-36.88931,174.806],
+  date:'2027-02-14',when:'14 февраля · 10:00–16:00',where:'Auckland · Ellerslie Racecourse',
+  short:'Воскресенье на ипподроме. Тема выставки — World of Motorsport.',
+  note:'Клубные стенды и конкурс реставрации классических автомобилей. Вход в день выставки — 20 NZD за человека. На iTicket выбирайте воскресенье, 14 февраля. В субботу проходит отдельный банкет.',
+  access:'Поездом до Greenlane. На выходе поверните направо и идите по указателям к ипподрому. Перед поездкой проверьте воскресное расписание. Для машин въезд на общую парковку со стороны 16 Derby Downs Place.',
+  aliases:['Эллерсли','автовыставка','автошоу','автомобильная выставка','Greenlane','автоспорт'],
+  mode:'transit',approach:'Ellerslie Racecourse, Auckland',
+  links:[['Билеты · iTicket','https://www.iticket.co.nz/events/2027/feb/ellerslie-car-show'],['Программа','https://www.concours.org.nz/'],['Как добраться','https://www.aucklandracing.co.nz/getting-here/'],['Изменения на линиях','https://at.govt.nz/bus-train-ferry/service-announcements/planned-rail-closures/']]
+};
+const V3_HIGHLIGHTS = [
+  ELLERSLIE_SHOW,
+  {
+    id:'guide-the-strand-tauranga',when:'20–26 февраля',where:'Tauranga',
+    short:'Набережная и железнодорожный мост Matapihi.',
+    note:'От южного конца The Strand пройдите по 170-метровому настилу у гавани. Рядом с рестораном Harbourside есть переход под железной дорогой к Tunks Reserve. По линии ходят грузовые поезда к порту.',
+    aliases:['Matapihi','Tunks Reserve','железная дорога','поезда','мост'],
+    links:[['Городская набережная','https://www.tauranga.govt.nz/council/how-the-council-works/mayor-and-councillors/mayor-of-tauranga/mayors-news/artmid/28277/articleid/11749']]
+  },
+  {
+    id:'wainui',when:'27 февраля · 06:20',where:'Gisborne',
+    short:'Рассвет на пляже с видом на океан.',
+    note:'Светать начнёт около 06:21, восход ожидается в 06:49 по местному времени. Для съёмки лучше быть на песке к 06:20. После завтрака можно продолжить путь к Makorori.',
+    aliases:['рассвет','восход'],
+    links:[['Места для съёмки','https://tairawhitigisborne.co.nz/see-and-do/tours-and-experiences/best-places-to-see-the-sunrise'],['Время восхода','https://sunrisealmanac.com/nz/gisborne/gisborne/2027/february/'],['Видео · 05:41','https://www.youtube.com/watch?v=d50rj_rxY6s&t=341s']]
+  },
+  {
+    id:'maraetotara',name:'Maraetōtara Falls',coords:[-39.74815,176.93611],bases:['napier'],
+    when:'28 февраля – 3 марта',where:'Hawke’s Bay',aliases:['водопад','Мараетотара'],
+    short:'Водопад и природный бассейн у старой ГЭС.',
+    note:'Совместите с Te Mata Peak и обедом в Havelock North. От города до водопада около 15 минут на машине в сторону Waimārama.',
+    access:'На Maraetōtara Road выбирайте Middle carpark для тропы к подножию водопада. Верхняя парковка ведёт к вершине. Между ними нет оборудованной тропы. При высокой или прибывающей воде оставайтесь на берегу.',
+    approach:'Maraetotara Falls Reserve, 394 Maraetotara Road, Maraetotara',
+    links:[['Входы и условия','https://www.hastingsdc.govt.nz/hastings/reserves/maraetotara-falls/'],['Видео · 06:45','https://www.youtube.com/watch?v=d50rj_rxY6s&t=405s']]
+  },
+  {
+    id:'mona-vale',name:'Mona Vale Gardens',coords:[-43.52330,172.60852],bases:['christchurch-first','christchurch'],
+    when:'10 марта или во второй заезд',where:'Fendalton',aliases:['Фендалтон','Мона Вейл','розарий'],
+    short:'Розарий, папоротники и мостики у реки Avon.',
+    note:'По дороге из центра загляните в жилые кварталы Fendalton. В саду пройдите вдоль реки мимо усадьбы и розария. На дорожку длиной около километра закладывайте 20 минут в одну сторону и время на съёмку.',
+    access:'Пешком заходите с Fendalton Road у домика привратника. На машине подъезжайте к парковке со стороны Mona Vale Avenue.',
+    approach:'Mona Vale Gardens car park, Mona Vale Avenue, Christchurch',
+    links:[['Видео · 20:39','https://www.youtube.com/watch?v=cQHQZT4_lgw&t=1239s'],['Розарий · 24:28','https://www.youtube.com/watch?v=cQHQZT4_lgw&t=1468s']]
+  },
+  {
+    id:'lincoln-campus',name:'Lincoln University · Ivey Hall',coords:[-43.6440,172.46812],bases:['christchurch-first','christchurch'],
+    when:'10 марта и повторно 19–23 марта',where:'Lincoln',aliases:['Линкольн','университет','Gerald Street','гараж'],
+    short:'Кампус и жилые улицы Линкольна в будний день.',
+    note:'Для первой прогулки начните с Gerald Street, загляните в жилые кварталы и кампус. После Квинстауна вернитесь к понравившимся улицам вечером. Сравните время в пути из центра, шум и ширину подъездов к гаражам.',
+    access:'Метка у Ivey Hall. На схеме кампуса ищите Visitor Car Park. В 2026–2027 годах запланирован ремонт здания, ориентируйтесь на указатели на месте.',
+    approach:'Lincoln University Visitor Car Park, Lincoln, Canterbury',
+    links:[['План кампуса','https://www.lincoln.ac.nz/life-at-lincoln/campus-map/map/'],['Gerald Street','https://www.google.com/maps/search/?api=1&query=Gerald+Street+Lincoln+Canterbury+NZ'],['Выбор улиц · 05:25','https://www.youtube.com/watch?v=Vrnu2Gp25js&t=325s']]
+  },
+  {
+    id:'highlands-museum',name:'Highlands Motorsport Park · Museum',coords:[-45.05669,169.16389],bases:['queenstown'],leg:'Queenstown → Dunedin',
+    when:'15 марта · по пути в Dunedin',where:'Cromwell',aliases:['автодром','музей автоспорта','Хайлендс','автоспорт'],
+    short:'Гоночные машины и виртуальный круг по трассе Highlands.',
+    note:'По пути из Queenstown через Cromwell заложите 60–90 минут на музей. В билет входит зал Young Guns с виртуальными заездами, в том числе с Mad Mike и Хейденом Пэддоном.',
+    access:'Сверните с SH6 на Sandflat Road. Обычные часы музея — 10:00–16:00. На дни соревнований проверьте расписание.',
+    approach:'Highlands Motorsport Park, Sandflat Road, Cromwell',
+    links:[['Музей и билеты','https://www.highlands.co.nz/highlands-museum']]
+  },
+  {
+    id:'te-ara-atea',name:'Rolleston · Te Ara Ātea',coords:[-43.59490,172.38207],bases:['christchurch'],
+    when:'19–23 марта · вместе с Lincoln',where:'Rolleston',aliases:['Роллестон','мастерская','3D','Wāhi Auaha'],
+    short:'Библиотека с 3D-принтерами, робототехникой и музыкальным оборудованием.',
+    note:'В пространстве Wāhi Auaha на первом этаже можно посмотреть, как устроена местная мастерская. После прогулки по центру сравните жилые улицы Rolleston с Линкольном.',
+    access:'56 Tennyson Street. Для работы на оборудовании уточните доступ у сотрудников.',
+    approach:'Te Ara Atea, 56 Tennyson Street, Rolleston',
+    links:[['Что внутри','https://www.selwynlibraries.co.nz/your-libraries/te-ara-atea/spaces-in-te-ara-tea']]
+  },
+  {
+    id:'church-pub',name:'The Church Pub',coords:[-43.53114,172.63942],bases:['christchurch'],
+    when:'20 марта · субботний вечер',where:'Christchurch',aliases:['паб','живая музыка','Trinity Congregational Church'],
+    short:'Живая музыка в здании бывшей церкви 1875 года.',
+    note:'Начните вечер на New Regent Street, пройдите через Cathedral Junction к пабу и дальше к набережной Avon. По соседству есть небольшой ирландский паб Paddy’s McNaughton’s.',
+    access:'124 Worcester Street, угол Manchester Street. Афишу на конкретный вечер проверьте у заведения.',
+    mode:'walking',approach:'The Church Pub, 124 Worcester Street, Christchurch',
+    links:[['Сайт паба','https://www.churchpub.co.nz/'],['Видео · 12:37','https://www.youtube.com/watch?v=SYBvoG5aTqQ&t=757s']]
+  },
+  {
+    id:'dallington',name:'Dallington Landing · Red Zone',coords:[-43.52106,172.67358],bases:['christchurch'],
+    when:'18–23 марта · по дороге к океану',where:'Christchurch',aliases:['Даллингтон','Avon River Corridor','красная зона','сады','City to Sea'],
+    short:'Бывшие жилые кварталы и сады у реки Ōtākaro / Avon.',
+    note:'После землетрясений дома снесли, а местами сохранились подъездные дорожки и плодовые деревья. Начните у Dallington Landing и пройдите по City to Sea до пешеходного моста. Затем можно поехать к пирсу New Brighton.',
+    access:'Ориентир — Gayhurst Road. Метка у места для пикника на берегу. Следуйте указателям пешеходной дорожки.',
+    approach:'Dallington Landing, Gayhurst Road, Christchurch',
+    links:[['Маршрут вдоль реки','https://letstalk.ccc.govt.nz/waitai-coastal-burwood-linwood-community-board/make-day-it-along-city-sea-pathway'],['Карта плодовых деревьев','https://smartview.ccc.govt.nz/data/fruit-trees'],['Видео · 18:04','https://www.youtube.com/watch?v=W7LdLS09axk&t=1084s']]
+  },
+  {
+    id:'guide-new-brighton-pier',when:'18–23 марта · после Dallington',where:'New Brighton',
+    short:'Пирс и библиотека с окнами на океан.',
+    note:'У начала пирса зайдите в New Brighton Library, 213 Marine Parade. В дождь или при сильном ветре здесь можно посидеть с видом на океан.',
+    aliases:['библиотека','New Brighton Library','Нью Брайтон'],approach:'New Brighton Library, 213 Marine Parade, Christchurch',
+    links:[['Часы библиотеки','https://christchurchcitylibraries.com/newbrighton/'],['Видео · 10:47','https://www.youtube.com/watch?v=Wc5za7BVWCs&t=647s']]
+  },
+  {
+    id:'tranzalpine',name:'Christchurch Railway Station · TranzAlpine',coords:[-43.53993,172.60789],bases:['christchurch'],
+    when:'22 марта · вариант на весь день',where:'Addington',aliases:['поезд','поездка на поезде','вокзал','железная дорога','Arthur’s Pass','Arthurs Pass','Транзальпайн'],
+    short:'На поезде в Южные Альпы с возвращением в тот же день.',
+    note:'Утром отправляйтесь из Christchurch до Arthur’s Pass. Между поездами остаётся время погулять в горах. Вечером возвращайтесь в Christchurch. Ночёвка на западном побережье не нужна.',
+    access:'Метка у станции на Troup Drive в Addington. Сначала проверьте оба рейса и наличие мест на одну дату. Билеты в смету поездки не входят.',
+    approach:'Christchurch Railway Station, Troup Drive, Addington',
+    links:[['Расписание и билеты','https://www.greatjourneysnz.com/scenic-trains/tranzalpine-train/timetable/'],['Станция Arthur’s Pass','https://www.greatjourneysnz.com/destinations/arthurs-pass/arthurs-pass-railway-station/']]
+  }
+];
+
 function buildV3Places(bases, roadData) {
   const places=new Map(), byName=new Map(), byRoad=new Map();
   const normalize=name=>name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -141,6 +250,13 @@ function buildV3Places(bases, roadData) {
   for(const {label} of plannedRoadLegs(bases).legs)for(const stop of roadData?.routes?.[label]||[]){
     const p=places.get(byName.get(normalize(stop.name)))||add('road-'+stop.id,stop.name,[stop.lat,stop.lon]);
     p.legs.add(label);p.names.add(stop.name);p.roads.set(label,stop);byRoad.set(stop.id,p.id);
+  }
+  for(const item of V3_HIGHLIGHTS){
+    const p=item.coords?add(item.id,item.name,item.coords):places.get(item.id);
+    p.highlight=item;
+    for(const base of item.bases||[])p.bases.add(base);
+    if(item.leg)p.legs.add(item.leg);
+    for(const alias of item.aliases||[])p.names.add(alias);
   }
   return {places,byName:name=>places.get(byName.get(normalize(name))),byRoad:id=>places.get(byRoad.get(id))};
 }
