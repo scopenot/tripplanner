@@ -90,11 +90,11 @@ const KAIT_OUTING = [
 // Optional V3 stops, in travel order. Existing IDs enrich their original pins.
 // A pin marks the sight. "approach" can take visitors to a different entrance.
 const ELLERSLIE_SHOW = {
-  id:'ellerslie',name:'Classic Cover Ellerslie Car Show',bases:['auckland'],coords:[-36.88931,174.806],
+  id:'ellerslie',name:'Classic Cover Ellerslie Car Show',bases:['auckland'],coords:[-36.89040,174.80343],
   date:'2027-02-14',when:'14 февраля · 10:00–16:00',where:'Auckland · Ellerslie Racecourse',
   short:'Воскресенье на ипподроме. Тема выставки — World of Motorsport.',
   note:'Клубные стенды и конкурс реставрации классических автомобилей. Вход в день выставки — 20 NZD за человека. На iTicket выбирайте воскресенье, 14 февраля. В субботу проходит отдельный банкет.',
-  access:'Поездом до Greenlane. На выходе поверните направо и идите по указателям к ипподрому. Перед поездкой проверьте воскресное расписание. Для машин въезд на общую парковку со стороны 16 Derby Downs Place.',
+  access:'Метка у трибуны Ellerslie Stand. На поезде выходите на станции Greenlane. На выходе поверните направо и идите по указателям к ипподрому. Перед поездкой проверьте воскресное расписание. Для машин въезд на общую парковку со стороны 16 Derby Downs Place.',
   aliases:['Эллерсли','автовыставка','автошоу','автомобильная выставка','Greenlane','автоспорт'],
   mode:'transit',approach:'Ellerslie Racecourse, Auckland',
   links:[['Билеты · iTicket','https://www.iticket.co.nz/events/2027/feb/ellerslie-car-show'],['Программа','https://www.concours.org.nz/'],['Как добраться','https://www.aucklandracing.co.nz/getting-here/'],['Изменения на линиях','https://at.govt.nz/bus-train-ferry/service-announcements/planned-rail-closures/']]
@@ -143,7 +143,7 @@ const V3_HIGHLIGHTS = [
     links:[['План кампуса','https://www.lincoln.ac.nz/life-at-lincoln/campus-map/map/'],['Gerald Street','https://www.google.com/maps/search/?api=1&query=Gerald+Street+Lincoln+Canterbury+NZ'],['Выбор улиц · 05:25','https://www.youtube.com/watch?v=Vrnu2Gp25js&t=325s']]
   },
   {
-    id:'highlands-museum',name:'Highlands Motorsport Park · Museum',coords:[-45.05669,169.16389],bases:['queenstown'],leg:'Queenstown → Dunedin',
+    id:'highlands-museum',name:'Highlands Motorsport Park · Museum',coords:[-45.05612,169.16471],bases:['queenstown'],leg:'Queenstown → Dunedin',
     when:'15 марта · по пути в Dunedin',where:'Cromwell',aliases:['автодром','музей автоспорта','Хайлендс','автоспорт'],
     short:'Гоночные машины и виртуальный круг по трассе Highlands.',
     note:'По пути из Queenstown через Cromwell заложите 60–90 минут на музей. В билет входит зал Young Guns с виртуальными заездами, в том числе с Mad Mike и Хейденом Пэддоном.',
@@ -189,8 +189,8 @@ const V3_HIGHLIGHTS = [
     id:'tranzalpine',name:'Christchurch Railway Station · TranzAlpine',coords:[-43.53993,172.60789],bases:['christchurch'],
     when:'22 марта · вариант на весь день',where:'Addington',aliases:['поезд','поездка на поезде','вокзал','железная дорога','Arthur’s Pass','Arthurs Pass','Транзальпайн'],
     short:'На поезде в Южные Альпы с возвращением в тот же день.',
-    note:'Утром отправляйтесь из Christchurch до Arthur’s Pass. Между поездами остаётся время погулять в горах. Вечером возвращайтесь в Christchurch. Ночёвка на западном побережье не нужна.',
-    access:'Метка у станции на Troup Drive в Addington. Сначала проверьте оба рейса и наличие мест на одну дату. Билеты в смету поездки не входят.',
+    note:'По текущему расписанию выезд из Christchurch в 08:15, прибытие в Arthur’s Pass в 10:40. Обратный поезд отправляется в 16:35 и прибывает в Christchurch в 19:00. На прогулку и обед в горах останется около пяти с половиной часов.',
+    access:'Метка у станции на Troup Drive в Addington. На обратном пути придите на платформу за 20 минут. До покупки сверьте оба рейса и наличие мест на одну дату. Билеты в смету поездки не входят.',
     approach:'Christchurch Railway Station, Troup Drive, Addington',
     links:[['Расписание и билеты','https://www.greatjourneysnz.com/scenic-trains/tranzalpine-train/timetable/'],['Станция Arthur’s Pass','https://www.greatjourneysnz.com/destinations/arthurs-pass/arthurs-pass-railway-station/']]
   }
