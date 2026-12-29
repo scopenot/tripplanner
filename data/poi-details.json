@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01.3",
+  "version": "2026-12-29.1",
   "description": "Compact object-specific trip-card metadata. Descriptions and activity tags are planning notes, not live conditions or guaranteed activities. Photo queries target the named place; Google Maps links are generated from each object's map query.",
   "local": {
     "auckland|Viaduct Harbour": {
@@ -345,11 +345,10 @@
     "wellington|Karori": {
       "name": "Karori",
       "region": "Wellington",
-      "description": "Зелёный жилой район Wellington для знакомства с повседневной городской средой.",
+      "description": "В Карори можно прогуляться по паркам и заглянуть в расположенный поблизости заповедник Zealandia.",
       "tags": [
-        "Жилой район",
         "Парки",
-        "Повседневная инфраструктура"
+        "Прогулки"
       ],
       "photoQuery": "Karori Wellington New Zealand",
       "mapsQuery": "Karori Wellington New Zealand"
@@ -398,11 +397,11 @@
     "nelson|Motueka": {
       "name": "Motueka",
       "region": "Richmond / Nelson",
-      "description": "Небольшой город с повседневными сервисами и удобной отправной точкой к Abel Tasman.",
+      "description": "По дороге в национальный парк Абель-Тасман в Мотуэке удобно сделать остановку на обед.",
       "tags": [
         "Город",
-        "Сервисы",
-        "База для Abel Tasman"
+        "Кафе",
+        "Абель-Тасман"
       ],
       "photoQuery": "Motueka Richmond / Nelson New Zealand",
       "mapsQuery": "Motueka Richmond / Nelson New Zealand"
@@ -760,7 +759,7 @@
     "christchurch|Christchurch CBD": {
       "name": "Christchurch CBD",
       "region": "Christchurch",
-      "description": "Центр Christchurch с восстановленными кварталами, парками, музеями и городской инфраструктурой.",
+      "description": "В центре Крайстчерча можно прогуляться вдоль реки Эйвон, зайти в музей и пообедать на Riverside Market.",
       "tags": [
         "Город",
         "Парки",
@@ -814,11 +813,11 @@
     "christchurch|Cashmere": {
       "name": "Cashmere",
       "region": "Christchurch",
-      "description": "Зелёный склоновый район Christchurch с парками и видами на город.",
+      "description": "С холмов Cashmere открывается вид на Крайстчерч.",
       "tags": [
-        "Жилой район",
+        "Панорама",
         "Парки",
-        "Виды"
+        "Прогулки"
       ],
       "photoQuery": "Cashmere Christchurch New Zealand",
       "mapsQuery": "Cashmere Christchurch New Zealand"
@@ -826,11 +825,11 @@
     "christchurch|Lincoln": {
       "name": "Lincoln",
       "region": "Christchurch",
-      "description": "Небольшой университетский городок к юго-западу от Christchurch.",
+      "description": "Университетский городок к юго-западу от Крайстчерча. На Gerald Street есть кафе, а в кампусе можно увидеть историческое здание Ivey Hall.",
       "tags": [
-        "Спутник города",
+        "Архитектура",
         "Кафе",
-        "Повседневная жизнь"
+        "Прогулки"
       ],
       "photoQuery": "Lincoln Christchurch New Zealand",
       "mapsQuery": "Lincoln Christchurch New Zealand"
@@ -838,11 +837,11 @@
     "christchurch|Rolleston": {
       "name": "Rolleston",
       "region": "Christchurch",
-      "description": "Растущий пригород Canterbury для оценки повседневной инфраструктуры и жилой среды.",
+      "description": "В центре Роллестона можно посетить библиотеку Te Ara Ātea и прогуляться по сенсорному саду.",
       "tags": [
-        "Пригород",
-        "Жильё",
-        "Инфраструктура"
+        "Библиотека",
+        "Архитектура",
+        "Сад"
       ],
       "photoQuery": "Rolleston Christchurch New Zealand",
       "mapsQuery": "Rolleston Christchurch New Zealand"
@@ -850,11 +849,11 @@
     "christchurch|Rangiora": {
       "name": "Rangiora",
       "region": "Christchurch",
-      "description": "Крупный город к северу от Christchurch с самостоятельным центром и повседневными сервисами.",
+      "description": "Небольшая остановка к северу от Крайстчерча для прогулки по центру и кофе.",
       "tags": [
-        "Город-спутник",
+        "Город",
         "Кафе",
-        "Инфраструктура"
+        "Прогулки"
       ],
       "photoQuery": "Rangiora Christchurch New Zealand",
       "mapsQuery": "Rangiora Christchurch New Zealand"
@@ -900,9 +899,9 @@
     },
     "queenstown|Frankton": {
       "name": "Frankton",
-      "description": "Практичный район возле аэропорта, магазинов и береговых прогулочных маршрутов.",
+      "description": "Во Франктоне можно прогуляться по берегу озера Вакатипу. По субботам здесь проходит сезонный рынок Remarkables Market.",
       "tags": [
-        "Жилой район",
+        "Прогулки",
         "Продукты",
         "АЗС",
         "Набережная"

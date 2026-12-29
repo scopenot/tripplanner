@@ -5,7 +5,7 @@ const V2_GUIDE = {
     desc: "Начните с гаваней Viaduct Harbour и Wynyard Quarter, затем пройдите через квартал Britomart. Для зелёного дня соедините Auckland Domain с подъёмом на Mount Eden. До Devonport удобен городской паром.",
     trips: "На Waiheke Island выделите день с пассажирским паромом. После получения машины сгруппируйте Matakana, Omaha Beach и Tāwharanui Regional Park в один северный выезд. Piha и Muriwai лежат на западном побережье.",
     areas: "CBD и Viaduct Harbour удобны для первых дней пешком. В Parnell и Newmarket выбирайте жильё с парковкой с 17 февраля.",
-    practical: "Магазины и рестораны есть у Britomart и в Newmarket. Сравните стоимость стоянки у жилья с городскими паркингами. Заправляться удобнее по пути из центра.",
+    practical: "Магазины и рестораны есть у Britomart и в Newmarket. Если вы берёте машину, уточните стоимость парковки в отеле. Заправляться удобнее по пути из центра.",
     destination: "Piha Beach"
   },
   rotorua: {

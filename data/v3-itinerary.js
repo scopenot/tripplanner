@@ -72,7 +72,7 @@ function buildV3(bases) {
     },
     stay('christchurch',2,{id:'christchurch-first',placeId:'christchurch',
       desc:'Первый заезд в Christchurch. После переезда из Nelson оставьте вечер для Riverside Market, а следующий день — для Botanic Gardens и прогулки вдоль Avon River.',
-      trips:'10 марта можно заглянуть в Mona Vale и Fendalton, затем съездить в Lincoln. Для сравнения вернитесь в Lincoln во второй заезд, в будний вечер. Ещё два варианта для короткой поездки — Port Hills и Sumner.',
+      trips:'10 марта можно прогуляться по садам Mona Vale в Фендалтоне и съездить в Линкольн. Другие варианты короткой поездки — холмы Port Hills и пляж Sumner.',
       practical:'На две ночи удобно выбрать жильё с парковкой. Перед дорогой в Queenstown заправьтесь и купите продукты для остановок у озёр.',destination:'Sumner Beach Christchurch'
     }),
     stay('queenstown',4,{
@@ -88,8 +88,8 @@ function buildV3(bases) {
       poi:[['The Octagon',-45.874167,170.503611,'Центральная площадь и кафе'],['Dunedin Railway Station',-45.875278,170.508889,'Исторический вокзал'],['Toitū Otago Settlers Museum',-45.877521,170.505795,'Музей истории Отаго']]
     },
     stay('christchurch',7,{
-      desc:'На второй заезд оставьте Dallington Landing и пирс New Brighton. Сравните жилые улицы Lincoln и Rolleston. В субботу 20 марта прогуляйтесь по New Regent Street до The Church Pub.',
-      trips:'Поезд TranzAlpine до Arthur’s Pass и обратно — вариант на весь день 22 марта. Для поездки на машине выберите Akaroa или Port Hills и Lyttelton до возврата автомобиля 24 марта.'
+      desc:'На второй заезд оставьте Dallington Landing и пирс New Brighton. В субботу 20 марта прогуляйтесь по New Regent Street до The Church Pub.',
+      trips:'На полдня можно съездить в Линкольн и посетить библиотеку Te Ara Ātea в Роллестоне. 22 марта можно посвятить поездке на TranzAlpine до Arthur’s Pass и обратно. Для поездки на машине выберите Akaroa или Port Hills и Lyttelton до возврата автомобиля 24 марта.'
     })
   ];
 }

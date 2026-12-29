@@ -128,19 +128,19 @@ const V3_HIGHLIGHTS = [
     id:'mona-vale',name:'Mona Vale Gardens',coords:[-43.52330,172.60852],bases:['christchurch-first','christchurch'],
     when:'10 марта или во второй заезд',where:'Fendalton',aliases:['Фендалтон','Мона Вейл','розарий'],
     short:'Розарий, папоротники и мостики у реки Avon.',
-    note:'По дороге из центра загляните в жилые кварталы Fendalton. В саду пройдите вдоль реки мимо усадьбы и розария. На дорожку длиной около километра закладывайте 20 минут в одну сторону и время на съёмку.',
+    note:'От входа со стороны Fendalton Road тропа идёт вдоль реки мимо усадьбы и розария. Прогулка занимает около 20 минут в одну сторону, без остановок для фото.',
     access:'Пешком заходите с Fendalton Road у домика привратника. На машине подъезжайте к парковке со стороны Mona Vale Avenue.',
     approach:'Mona Vale Gardens car park, Mona Vale Avenue, Christchurch',
-    links:[['Видео · 20:39','https://www.youtube.com/watch?v=cQHQZT4_lgw&t=1239s'],['Розарий · 24:28','https://www.youtube.com/watch?v=cQHQZT4_lgw&t=1468s']]
+    links:[['Прогулка по саду','https://ccc.govt.nz/parks-and-gardens/gardens-and-heritage-parks/mona-vale/mona-vale-walk']]
   },
   {
     id:'lincoln-campus',name:'Lincoln University · Ivey Hall',coords:[-43.6440,172.46812],bases:['christchurch-first','christchurch'],
-    when:'10 марта и повторно 19–23 марта',where:'Lincoln',aliases:['Линкольн','университет','Gerald Street','гараж'],
-    short:'Кампус и жилые улицы Линкольна в будний день.',
-    note:'Для первой прогулки начните с Gerald Street, загляните в жилые кварталы и кампус. После Квинстауна вернитесь к понравившимся улицам вечером. Сравните время в пути из центра, шум и ширину подъездов к гаражам.',
+    when:'10 марта или 19–23 марта',where:'Lincoln',aliases:['Линкольн','университет','Gerald Street','Ivey Hall'],
+    short:'Прогулка по Линкольну и исторический корпус Ivey Hall.',
+    note:'На Gerald Street можно остановиться на кофе, а затем прогуляться по университетскому кампусу. На фасаде Ivey Hall над входом сохранилась дата основания здания — 1878 год.',
     access:'Метка у Ivey Hall. На схеме кампуса ищите Visitor Car Park. В 2026–2027 годах запланирован ремонт здания, ориентируйтесь на указатели на месте.',
     approach:'Lincoln University Visitor Car Park, Lincoln, Canterbury',
-    links:[['План кампуса','https://www.lincoln.ac.nz/life-at-lincoln/campus-map/map/'],['Gerald Street','https://www.google.com/maps/search/?api=1&query=Gerald+Street+Lincoln+Canterbury+NZ'],['Выбор улиц · 05:25','https://www.youtube.com/watch?v=Vrnu2Gp25js&t=325s']]
+    links:[['План кампуса','https://www.lincoln.ac.nz/life-at-lincoln/campus-map/map/'],['Gerald Street','https://www.google.com/maps/search/?api=1&query=Gerald+Street+Lincoln+Canterbury+NZ']]
   },
   {
     id:'highlands-museum',name:'Highlands Motorsport Park · Museum',coords:[-45.05612,169.16471],bases:['queenstown'],leg:'Queenstown → Dunedin',
@@ -155,8 +155,8 @@ const V3_HIGHLIGHTS = [
     id:'te-ara-atea',name:'Rolleston · Te Ara Ātea',coords:[-43.59490,172.38207],bases:['christchurch'],
     when:'19–23 марта · вместе с Lincoln',where:'Rolleston',aliases:['Роллестон','мастерская','3D','Wāhi Auaha'],
     short:'Библиотека с 3D-принтерами, робототехникой и музыкальным оборудованием.',
-    note:'В пространстве Wāhi Auaha на первом этаже можно посмотреть, как устроена местная мастерская. После прогулки по центру сравните жилые улицы Rolleston с Линкольном.',
-    access:'56 Tennyson Street. Для работы на оборудовании уточните доступ у сотрудников.',
+    note:'На первом этаже Te Ara Ātea находится мастерская Wāhi Auaha. После осмотра библиотеки можно прогуляться по сенсорному саду.',
+    access:'Адрес — 56 Tennyson Street. Мастерская находится в северной части первого этажа.',
     approach:'Te Ara Atea, 56 Tennyson Street, Rolleston',
     links:[['Что внутри','https://www.selwynlibraries.co.nz/your-libraries/te-ara-atea/spaces-in-te-ara-tea']]
   },
@@ -176,14 +176,14 @@ const V3_HIGHLIGHTS = [
     note:'После землетрясений дома снесли, а местами сохранились подъездные дорожки и плодовые деревья. Начните у Dallington Landing и пройдите по City to Sea до пешеходного моста. Затем можно поехать к пирсу New Brighton.',
     access:'Ориентир — Gayhurst Road. Метка у места для пикника на берегу. Следуйте указателям пешеходной дорожки.',
     approach:'Dallington Landing, Gayhurst Road, Christchurch',
-    links:[['Маршрут вдоль реки','https://letstalk.ccc.govt.nz/waitai-coastal-burwood-linwood-community-board/make-day-it-along-city-sea-pathway'],['Карта плодовых деревьев','https://smartview.ccc.govt.nz/data/fruit-trees'],['Видео · 18:04','https://www.youtube.com/watch?v=W7LdLS09axk&t=1084s']]
+    links:[['Маршрут вдоль реки','https://letstalk.ccc.govt.nz/waitai-coastal-burwood-linwood-community-board/make-day-it-along-city-sea-pathway'],['Карта плодовых деревьев','https://smartview.ccc.govt.nz/data/fruit-trees']]
   },
   {
     id:'guide-new-brighton-pier',when:'18–23 марта · после Dallington',where:'New Brighton',
     short:'Пирс и библиотека с окнами на океан.',
     note:'У начала пирса зайдите в New Brighton Library, 213 Marine Parade. В дождь или при сильном ветре здесь можно посидеть с видом на океан.',
     aliases:['библиотека','New Brighton Library','Нью Брайтон'],approach:'New Brighton Library, 213 Marine Parade, Christchurch',
-    links:[['Часы библиотеки','https://christchurchcitylibraries.com/newbrighton/'],['Видео · 10:47','https://www.youtube.com/watch?v=Wc5za7BVWCs&t=647s']]
+    links:[['Часы библиотеки','https://christchurchcitylibraries.com/newbrighton/']]
   },
   {
     id:'tranzalpine',name:'Christchurch Railway Station · TranzAlpine',coords:[-43.53993,172.60789],bases:['christchurch'],
