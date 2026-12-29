@@ -25,6 +25,68 @@ const V3_GUIDE_PINS = {
   "Royal Albatross Centre": [-45.77554,170.72721, "Центр наблюдения за альбатросами у Taiaroa Head. Для экскурсии уточните время у оператора."]
 };
 
+// The two beach IDs refer to existing Abel Tasman cards. The other markers
+// show the sights themselves. Driving directions use a separate public approach.
+const KAIT_WALKS='https://www.nelsontasman.nz/activities-day-trips/kaiteriteri-short-walks/';
+const KAIT_START='Kaiteriteri Beach car park, Kaiteriteri';
+const KAIT_OUTING = [
+  {id:'kaiteriteri',short:'Главный пляж у кемпинга и причала',aliases:['Kaiteriteri Beach','Kaiteretere Beach','Главный пляж']},
+  {
+    id:'lagoon-view',name:'Вид на лагуну',coords:[-41.03926,173.01746],
+    short:'Смотровая между двумя пляжами',
+    aliases:['Kaiteriteri Scenic Reserve','Kaiteriteri Lagoon','Kaiteretere Inlet'],
+    note:'С мыса видны лагуна и выход в залив. Здесь удобно сориентироваться между главным пляжем и Little Kaiteriteri.',
+    walk:'От главного пляжа перейдите синий мост через протоку. Тропа поднимается на мыс к смотровой, а с другой стороны деревянные ступени ведут к Little Kaiteriteri.',
+    tip:'От моста до южного пляжа около пяти минут без остановки на смотровой.',
+    approach:KAIT_START,source:'https://www.nelsontasman.nz/scenic-attractions/little-kaiteriteri-beach/'
+  },
+  {id:'little-kaiteriteri',short:'Южный пляж у Rowling Road',aliases:['Little Kaiteriteri Beach','Little Kaiteretere Beach','Rowling Road']},
+  {
+    id:'kaka-pah',name:'Kaka Pah Point',coords:[-41.03480,173.02182],
+    aliases:['Kākā Point','Kākā Pā','Kaka Point Historic Reserve'],
+    short:'Панорама золотого пляжа с мыса',
+    note:'Сверху хорошо виден весь изгиб Kaiteriteri Beach. На мысе сохранились следы укреплённого поселения маори. У скамейки в конце тропы можно почитать о его истории.',
+    walk:'От северного края Kaiteriteri Beach поднимитесь по тропе в Kaka Point Historic Reserve. Метка у площадки в заповеднике.',
+    tip:'По другую сторону стоянки открывается вид на Honeymoon Bay.',
+    approach:KAIT_START,source:KAIT_WALKS
+  },
+  {
+    id:'honeymoon-bay',name:'Honeymoon Bay',coords:[-41.03126,173.02083],
+    short:'Вид на маленькую бухту с высоты',
+    note:'Метка показывает саму бухту. На неё удобно посмотреть сверху во время прогулки на Kaka Pah Point.',
+    walk:'От главного пляжа идите к Kaka Pah Point. Смотровая в сторону Honeymoon Bay находится по другую сторону стоянки на мысе.',
+    tip:'Подъезды к домам у воды частные. Для спуска на песок выбирайте соседнюю Breaker Bay.',
+    approach:KAIT_START,source:KAIT_WALKS
+  },
+  {
+    id:'breaker-bay',name:'Breaker Bay',coords:[-41.03318,173.02137],
+    short:'Уединённый пляж со спуском по лестнице',
+    note:'Небольшая песчаная бухта за мысом. Сюда удобно заглянуть после смотровой, если на основном пляже многолюдно.',
+    walk:'От Kaiteriteri Beach пройдите на север к Kaka Pah Point. За смотровой ищите тропу и ступени вниз к Breaker Bay.',
+    tip:'Машину оставьте у главного пляжа. Обратно придётся подниматься по крутой лестнице.',
+    approach:KAIT_START,source:KAIT_WALKS
+  },
+  {
+    id:'split-apple',name:'Split Apple Rock',coords:[-41.01832,173.02022],
+    aliases:['Toka Ngawhā','Towers Bay','Moonraker Walkway'],
+    short:'Расколотый гранитный валун у берега',
+    note:'С пляжа Towers Bay видно, как из воды торчат две половинки огромного каменного «яблока». Снимать удобно с берега, катер не нужен.',
+    walk:'От Moonraker Way по лесной тропе Moonraker Walkway до песка около 10–15 минут. Обратный путь идёт в гору.',
+    tip:'На машине от Kaiteriteri около 15 минут. Ищите разрешённое место выше по дороге. Разворотную площадку в конце улицы оставьте свободной.',
+    approach:'Moonraker Way, Kaiteriteri',source:'https://www.nelsontasman.nz/scenic-attractions/split-apple-rock/'
+  },
+  {
+    id:'riuwaka',name:'Riuwaka Resurgence',coords:[-41.03138,172.89945],
+    aliases:['Riwaka Resurgence','Te Puna Wai o Riuwaka','Crystal Pool'],
+    short:'Река выходит из мраморной пещеры',
+    note:'Лесная тропа идёт мимо прозрачного бассейна Crystal Pool к месту, где река выходит из-под горы. Для местных маори это священное место.',
+    walk:'От парковки около 5 минут до Crystal Pool и ещё 5 минут до истока. На путь туда и обратно заложите 20 минут без остановок.',
+    tip:'На SH60 перед подъёмом на Tākaka Hill сверните налево по указателю Resurgence. До парковки ещё 7 км по Riwaka Valley Road. После дождей нижние ступени может затопить.',
+    approach:'Riuwaka Resurgence, Riwaka Valley Road, Riwaka',
+    source:'https://www.doc.govt.nz/parks-and-recreation/places-to-go/nelson-tasman/places/kahurangi-national-park/things-to-do/tracks/te-puna-wai-o-riuwaka-resurgence/'
+  }
+];
+
 function buildV3Places(bases, roadData) {
   const places=new Map(), byName=new Map(), byRoad=new Map();
   const normalize=name=>name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -40,6 +102,14 @@ function buildV3Places(bases, roadData) {
     p.trip=trip;p.group=group;
     group.bases.forEach(b=>p.bases.add(b));
     if(tripLegs[group.id])p.legs.add(tripLegs[group.id]);
+  }
+  for(const stop of KAIT_OUTING){
+    const p=places.get(stop.id)||add(stop.id,stop.name,stop.coords);
+    p.kait=stop;
+    p.bases.add('nelson-city');
+    for(const alias of stop.aliases||[]){
+      p.names.add(alias);byName.set(normalize(alias),p.id);
+    }
   }
   // Explicit equivalents from the itinerary. Nearby but distinct destinations
   // such as Glenorchy / Glenorchy Lagoon and Tolaga Bay / its wharf stay separate.

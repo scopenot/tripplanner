@@ -65,3 +65,21 @@ button[data-trip-point] .place-symbol, .place-kind .place-symbol { margin-right:
   .tabs { gap: 2px; }
   .tabs .tab { padding: 7px; }
 }
+
+/* Kaiteriteri outing */
+#catalogueKait[hidden] { display:none; }
+.trip-group.outing-list { display:grid; gap:5px; margin-top:12px; }
+.outing-list button { display:flex; gap:7px; align-items:center; text-align:left; padding:8px 10px; }
+.outing-list small { margin-top:2px; display:block; }
+.leaflet-marker-icon.outing-pin {
+  background:#241e39; border:2px solid white; border-radius:50%; box-shadow:0 1px 4px #1d16346b;
+  box-sizing:border-box;
+}
+.outing-pin i, .outing-tag { position:absolute; left:50%; top:50%; }
+.outing-pin i { height:1.5px; background:#392f52; pointer-events:none; transform-origin:left center; box-shadow:0 0 2px white; }
+.outing-tag {
+  display:inline-flex; align-items:center; gap:6px; white-space:nowrap; padding:4px 9px 4px 4px;
+  border-radius:18px; background:#fff; border:1px solid #aba3bd; color:#231d38;
+  font:650 12px/1.2 system-ui,sans-serif; box-shadow:0 2px 6px #180e3533;
+}
+.outing-pin:is(:hover,:focus-visible) .outing-tag { color:white; background:#33254d; border-color:white; }

@@ -8,17 +8,17 @@ const PLACE_TYPES = {
   coast: {
     label:'Пляжи и побережье', color:'#15648c',
     path:'M2 13q3-4 6 0t6 0t6 0 M2 18q3-4 6 0t6 0t6 0 M5 8a4 4 0 0 1 8 0',
-    ids:'cathedral hahei kaiteriteri little-kaiteriteri anchorage pukatea omaha waiheke piha waihi orokawa wainui makorori kapiti stclair moeraki sumner taylors local-mission-bay local-tolaga-bay guide-muriwai-beach guide-mount-maunganui-main-beach guide-papamoa-beach guide-midway-beach guide-oriental-bay guide-tahunanui-beach'
+    ids:'cathedral hahei split-apple breaker-bay kaiteriteri little-kaiteriteri anchorage pukatea omaha waiheke piha waihi orokawa wainui makorori kapiti stclair moeraki sumner taylors local-mission-bay local-tolaga-bay guide-muriwai-beach guide-mount-maunganui-main-beach guide-papamoa-beach guide-midway-beach guide-oriental-bay guide-tahunanui-beach'
   },
   nature: {
     label:'Природа и прогулки', color:'#276442',
     path:'M12 2l6 8h-3l5 7H4l5-7H6z M12 17v5',
-    ids:'marahau pitt tawharanui rabbit tekapo pukaki glenorchy wanaka otago local-hamilton-gardens local-rere-falls local-rere-rockslide local-zealandia local-queenstown-gardens local-lake-hayes guide-auckland-domain guide-wellington-botanic-garden guide-avon-river-christchurch guide-christchurch-botanic-gardens guide-royal-albatross-centre road-pelorus road-roaring-meg'
+    ids:'riuwaka marahau pitt tawharanui rabbit tekapo pukaki glenorchy wanaka otago local-hamilton-gardens local-rere-falls local-rere-rockslide local-zealandia local-queenstown-gardens local-lake-hayes guide-auckland-domain guide-wellington-botanic-garden guide-avon-river-christchurch guide-christchurch-botanic-gardens guide-royal-albatross-centre road-pelorus road-roaring-meg'
   },
   views: {
     label:'Панорамы и смотровые', color:'#684e94',
     path:'M2 19l7-12 4 6 3-5 6 11z M6 12l3 2 2-3',
-    ids:'temata kean whalers porthills local-east-cape local-cape-kidnappers local-mount-victoria local-skyline-queenstown guide-titirangi-kaiti-hill guide-bluff-hill-lookout road-tutira road-rimutaka road-lindis'
+    ids:'lagoon-view kaka-pah honeymoon-bay temata kean whalers porthills local-east-cape local-cape-kidnappers local-mount-victoria local-skyline-queenstown guide-titirangi-kaiti-hill guide-bluff-hill-lookout road-tutira road-rimutaka road-lindis'
   },
   town: {
     label:'Город и культура', color:'#515b78',

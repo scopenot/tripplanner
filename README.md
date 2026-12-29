@@ -4,6 +4,8 @@ Static single-page travel planner for the February–March 2027 New Zealand road
 
 ## V3 places
 
+Open `#kaiteriteri` for the eight sights near Nelson. The outing reuses the two Abel Tasman beach cards and adds six pins in `data/v3-places.js`. Coastal viewpoints and beaches share a walking start where appropriate. The map pins mark the sights, while driving directions lead to the approach. These optional stops do not affect overnight stays, mileage or costs.
+
 The map uses the same activity symbol for a place across the catalogue, city cards and driving legs. The place-type filter combines with the base or leg filter and name search. The four geothermal excursions from Tauranga include access details and operator links. Open `#tauranga-volcanoes` for the volcanic places associated with that base.
 
 The **Места** switch and sidebar use one catalogue for city POIs, linked guide destinations, excursion stops and roadside stops on the active V3 legs. Each place has one marker and can belong to multiple visits and driving legs. The catalogue can be searched by name or filtered by visit or leg. The two Christchurch stays have separate filters. The Abel Tasman overview links to its six stops. Live infrastructure and dated events have independent controls.
