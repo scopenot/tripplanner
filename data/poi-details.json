@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-29.1",
+  "version": "2026-12-29.2",
   "description": "Compact object-specific trip-card metadata. Descriptions and activity tags are planning notes, not live conditions or guaranteed activities. Photo queries target the named place; Google Maps links are generated from each object's map query.",
   "local": {
     "auckland|Viaduct Harbour": {
@@ -837,11 +837,10 @@
     "christchurch|Rolleston": {
       "name": "Rolleston",
       "region": "Christchurch",
-      "description": "В центре Роллестона можно посетить библиотеку Te Ara Ātea и прогуляться по сенсорному саду.",
+      "description": "В центре Роллестона можно сделать короткую остановку на кофе и прогулку.",
       "tags": [
-        "Библиотека",
-        "Архитектура",
-        "Сад"
+        "Город",
+        "Прогулка"
       ],
       "photoQuery": "Rolleston Christchurch New Zealand",
       "mapsQuery": "Rolleston Christchurch New Zealand"

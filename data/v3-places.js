@@ -144,21 +144,12 @@ const V3_HIGHLIGHTS = [
   },
   {
     id:'highlands-museum',name:'Highlands Motorsport Park · Museum',coords:[-45.05612,169.16471],bases:['queenstown'],leg:'Queenstown → Dunedin',
-    when:'15 марта · по пути в Dunedin',where:'Cromwell',aliases:['автодром','музей автоспорта','Хайлендс','автоспорт'],
+    optional:true,label:'Highlands Motorsport Park',when:'15 марта · 60–90 минут по пути в Dunedin',where:'Cromwell',aliases:['автодром','музей автоспорта','Хайлендс','автоспорт'],
     short:'Гоночные машины и виртуальный круг по трассе Highlands.',
-    note:'По пути из Queenstown через Cromwell заложите 60–90 минут на музей. В билет входит зал Young Guns с виртуальными заездами, в том числе с Mad Mike и Хейденом Пэддоном.',
+    note:'По пути из Queenstown в Dunedin можно заехать в музей на автодроме в Кромвелле. В билет входит зал Young Guns с виртуальными заездами, в том числе с Mad Mike и Хейденом Пэддоном.',
     access:'Сверните с SH6 на Sandflat Road. Обычные часы музея — 10:00–16:00. На дни соревнований проверьте расписание.',
     approach:'Highlands Motorsport Park, Sandflat Road, Cromwell',
     links:[['Музей и билеты','https://www.highlands.co.nz/highlands-museum']]
-  },
-  {
-    id:'te-ara-atea',name:'Rolleston · Te Ara Ātea',coords:[-43.59490,172.38207],bases:['christchurch'],
-    when:'19–23 марта · вместе с Lincoln',where:'Rolleston',aliases:['Роллестон','мастерская','3D','Wāhi Auaha'],
-    short:'Библиотека с 3D-принтерами, робототехникой и музыкальным оборудованием.',
-    note:'На первом этаже Te Ara Ātea находится мастерская Wāhi Auaha. После осмотра библиотеки можно прогуляться по сенсорному саду.',
-    access:'Адрес — 56 Tennyson Street. Мастерская находится в северной части первого этажа.',
-    approach:'Te Ara Atea, 56 Tennyson Street, Rolleston',
-    links:[['Что внутри','https://www.selwynlibraries.co.nz/your-libraries/te-ara-atea/spaces-in-te-ara-tea']]
   },
   {
     id:'church-pub',name:'The Church Pub',coords:[-43.53114,172.63942],bases:['christchurch'],
@@ -170,25 +161,16 @@ const V3_HIGHLIGHTS = [
     links:[['Сайт паба','https://www.churchpub.co.nz/'],['Видео · 12:37','https://www.youtube.com/watch?v=SYBvoG5aTqQ&t=757s']]
   },
   {
-    id:'dallington',name:'Dallington Landing · Red Zone',coords:[-43.52106,172.67358],bases:['christchurch'],
-    when:'18–23 марта · по дороге к океану',where:'Christchurch',aliases:['Даллингтон','Avon River Corridor','красная зона','сады','City to Sea'],
-    short:'Бывшие жилые кварталы и сады у реки Ōtākaro / Avon.',
-    note:'После землетрясений дома снесли, а местами сохранились подъездные дорожки и плодовые деревья. Начните у Dallington Landing и пройдите по City to Sea до пешеходного моста. Затем можно поехать к пирсу New Brighton.',
-    access:'Ориентир — Gayhurst Road. Метка у места для пикника на берегу. Следуйте указателям пешеходной дорожки.',
-    approach:'Dallington Landing, Gayhurst Road, Christchurch',
-    links:[['Маршрут вдоль реки','https://letstalk.ccc.govt.nz/waitai-coastal-burwood-linwood-community-board/make-day-it-along-city-sea-pathway'],['Карта плодовых деревьев','https://smartview.ccc.govt.nz/data/fruit-trees']]
-  },
-  {
-    id:'guide-new-brighton-pier',when:'18–23 марта · после Dallington',where:'New Brighton',
-    short:'Пирс и библиотека с окнами на океан.',
-    note:'У начала пирса зайдите в New Brighton Library, 213 Marine Parade. В дождь или при сильном ветре здесь можно посидеть с видом на океан.',
-    aliases:['библиотека','New Brighton Library','Нью Брайтон'],approach:'New Brighton Library, 213 Marine Parade, Christchurch',
-    links:[['Часы библиотеки','https://christchurchcitylibraries.com/newbrighton/']]
+    id:'guide-new-brighton-pier',when:'18–23 марта',where:'New Brighton',
+    short:'Пирс длиной 300 метров и песчаный пляж.',
+    note:'С Marine Parade пройдите до конца пирса, чтобы увидеть побережье со стороны океана. На обратном пути можно спуститься на пляж и пройтись вдоль воды.',
+    aliases:['Нью Брайтон','пирс'],approach:'New Brighton Pier, Marine Parade, Christchurch',
+    links:[['Пирс и прогулки у океана','https://ccc.govt.nz/parks-and-gardens/explore-parks/coast-and-plains/new-brighton-north-and-south/new-brighton-pier']]
   },
   {
     id:'tranzalpine',name:'Christchurch Railway Station · TranzAlpine',coords:[-43.53993,172.60789],bases:['christchurch'],
-    when:'22 марта · вариант на весь день',where:'Addington',aliases:['поезд','поездка на поезде','вокзал','железная дорога','Arthur’s Pass','Arthurs Pass','Транзальпайн'],
-    short:'На поезде в Южные Альпы с возвращением в тот же день.',
+    optional:true,label:'TranzAlpine',when:'22 марта · 08:15–19:00',where:'Addington',aliases:['поезд','Южные Альпы','горы','поездка на поезде','вокзал','железная дорога','Arthur’s Pass','Arthurs Pass','Транзальпайн'],
+    short:'Из Крайстчерча до Arthur’s Pass — 2 ч 25 мин в одну сторону, 4 ч 50 мин в поезде за день.',
     note:'По текущему расписанию выезд из Christchurch в 08:15, прибытие в Arthur’s Pass в 10:40. Обратный поезд отправляется в 16:35 и прибывает в Christchurch в 19:00. На прогулку и обед в горах останется около пяти с половиной часов.',
     access:'Метка у станции на Troup Drive в Addington. На обратном пути придите на платформу за 20 минут. До покупки сверьте оба рейса и наличие мест на одну дату. Билеты в смету поездки не входят.',
     approach:'Christchurch Railway Station, Troup Drive, Addington',

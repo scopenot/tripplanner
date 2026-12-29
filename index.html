@@ -519,11 +519,11 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 <dialog id="tripDialog" aria-labelledby="tripTitle"><button type="button" id="closeTrip" aria-label="Закрыть карточку">×</button><div id="tripContent"></div></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data/v2-guide.js?v=2026-12-29.1"></script>
-<script src="data/v3-itinerary.js?v=2026-12-29.1"></script>
+<script src="data/v3-itinerary.js?v=2026-12-29.2"></script>
 <script src="data/v3-day-trips.js?v=kaiteriteri-1"></script>
 <script src="data/place-types.js?v=highlights-1"></script>
-<script src="data/v3-places.js?v=2026-12-29.1"></script>
-<script src="day-trips.js?v=highlights-1"></script>
+<script src="data/v3-places.js?v=2026-12-29.2"></script>
+<script src="day-trips.js?v=2026-12-29.2"></script>
 <script>
 const BASES_V1=[
 {id:'auckland',name:'Auckland',lat:-36.8509,lon:174.7645,n:4,budget:[150,200],desc:'Первые дни в Окленде можно посвятить прогулке по набережной, поездке на пароме в Девонпорт и подъёму на Mount Eden.',areas:'Mount Eden, Grey Lynn, Ponsonby, North Shore',poi:[['Viaduct Harbour',-36.8427,174.7633,'Набережная, рестораны и прогулки'],['Wynyard Quarter',-36.8402,174.7547,'Современный waterfront и кафе'],['Devonport',-36.8305,174.7975,'Паромный пригород с видом на город'],['Mount Eden',-36.8770,174.7640,'Вулканический конус и панорама'],['Mission Bay',-36.8487,174.8300,'Пляжная набережная'],['Piha Beach',-36.9530,174.4700,'Дикий пляж западного побережья']]},
@@ -537,7 +537,7 @@ const BASES_V1=[
 {id:'cromwell',name:'Cromwell',lat:-45.0380,lon:169.2000,n:5,budget:[180,250],desc:'Удобная центральная база для Central Otago. Из Cromwell можно исследовать Wanaka, Queenstown, Arrowtown и долину Gibbston.',areas:'Cromwell town, Lowburn, Bannockburn',poi:[['Lake Dunstan',-45.0500,169.1800,'Озеро и веломаршрут Dunstan Trail'],['Bannockburn',-45.0900,169.1600,'Винодельни и исторический ландшафт'],['Clyde',-45.1900,169.3200,'Исторический городок'],['Wanaka',-44.6960,169.1360,'Озеро, город и горные виды'],['Queenstown',-45.0312,168.6626,'Горный курорт и озеро Wakatipu'],['Arrowtown',-44.9380,168.8100,'Исторический золотодобывающий городок'],['Glenorchy',-44.8510,168.3850,'Живописная дорога вдоль озера']]},
 {id:'teanau',name:'Te Anau',lat:-45.4167,lon:167.7167,n:2,budget:[200,300],desc:'Ворота в Fiordland. Milford Sound — длинная поездка на весь день; бронировать круиз заранее и учитывать погоду.',areas:'Te Anau town centre, Lakefront',poi:[['Milford Sound',-44.6710,167.9260,'Фьорд и круиз; длинный день за рулём'],['Fiordland NP',-45.3500,167.7200,'Национальный парк и треккинг'],['Lake Te Anau',-45.4167,167.7167,'Озеро и набережная'],['Mirror Lakes',-44.8950,167.8200,'Короткая остановка по дороге в Milford']]},
 {id:'twizel',name:'Twizel',lat:-44.2570,lon:170.0970,n:2,budget:[250,380],desc:'База для Aoraki / Mount Cook и озёр Mackenzie. Небольшой город, бронирование жилья лучше не откладывать.',areas:'Twizel township',poi:[['Aoraki / Mount Cook',-43.7340,170.0960,'Горный массив и долина Hooker Valley'],['Lake Pukaki',-44.1600,170.1600,'Бирюзовое озеро и вид на Aoraki'],['Lake Tekapo',-44.0040,170.4770,'Озеро, церковь и тёмное небо'],['Tasman Glacier',-43.7000,170.1500,'Смотровые площадки ледниковой долины']]},
-{id:'christchurch',name:'Christchurch',lat:-43.5321,lon:172.6362,n:5,budget:[140,190],desc:'В конце поездки — прогулки по центру Крайстчерча, холмам Port Hills и набережной Sumner. Возврат автомобиля 24 марта в 10:00, последняя ночь без машины.',areas:'Cashmere, Sumner, Halswell, Riccarton, Merivale',poi:[['Christchurch CBD',-43.5300,172.6370,'Городские парки и музеи'],['Port Hills',-43.5900,172.6800,'Холмы, тропы и виды на город'],['Lyttelton',-43.6030,172.7180,'Портовый городок и кафе'],['Sumner',-43.5700,172.7550,'Пляжный пригород'],['Cashmere',-43.5700,172.6200,'Парки на склонах холмов и виды на город'],['Lincoln',-43.6440,172.4850,'Прогулка по Gerald Street и университетскому кампусу'],['Rolleston',-43.5950,172.3800,'Библиотека Te Ara Ātea и сенсорный сад'],['Rangiora',-43.3030,172.5920,'Город к северу от Christchurch']]}
+{id:'christchurch',name:'Christchurch',lat:-43.5321,lon:172.6362,n:5,budget:[140,190],desc:'В конце поездки — прогулки по центру Крайстчерча, холмам Port Hills и набережной Sumner. Возврат автомобиля 24 марта в 10:00, последняя ночь без машины.',areas:'Cashmere, Sumner, Halswell, Riccarton, Merivale',poi:[['Christchurch CBD',-43.5300,172.6370,'Городские парки и музеи'],['Port Hills',-43.5900,172.6800,'Холмы, тропы и виды на город'],['Lyttelton',-43.6030,172.7180,'Портовый городок и кафе'],['Sumner',-43.5700,172.7550,'Пляжный пригород'],['Cashmere',-43.5700,172.6200,'Парки на склонах холмов и виды на город'],['Lincoln',-43.6440,172.4850,'Прогулка по Gerald Street и университетскому кампусу'],['Rolleston',-43.5950,172.3800,'Остановка в центре Роллестона'],['Rangiora',-43.3030,172.5920,'Город к северу от Christchurch']]}
 ];
 const EVENTS=[
 ['Auckland Lantern Festival','18–21 февраля','Auckland','neutral','Проверить даты и возможное влияние на жильё'],
@@ -704,7 +704,7 @@ const CITY_PHOTOS={
     "alternate": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Christchurch_viewed_from_the_Port_Hills%2C_2025.jpg/960px-Christchurch_viewed_from_the_Port_Hills%2C_2025.jpg"
   }
 };
-const CACHE_DAY=86400000, DATA_VERSION='2026-12-01.4', ROAD_DATA_VERSION='2026-12-01.4', POI_DETAILS_VERSION='2026-12-29.1';
+const CACHE_DAY=86400000, DATA_VERSION='2026-12-01.4', ROAD_DATA_VERSION='2026-12-01.4', POI_DETAILS_VERSION='2026-12-29.2';
 function cacheRead(key,maxAge){try{const item=JSON.parse(localStorage.getItem(key)||'null');if(!item||!item.savedAt||Date.now()-item.savedAt>maxAge){localStorage.removeItem(key);return null}return item.value??null}catch(e){return null}}
 function cacheWrite(key,value){try{localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),value}));return true}catch(e){console.warn('Local cache unavailable',e);return false}}
 function hashText(value){let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
@@ -1245,7 +1245,8 @@ return currentPlan==='v3'&&base.id==='nelson-city'?'<button type="button" class=
 function baseTripsHtml(base){
 if(currentPlan!=='v3')return '';
 const places=dayTrips.forBase(base.id);
-const extra=base.id==='auckland'?'<button type="button" class="trip-base-link" data-cloud-control data-trip-point="ellerslie">14 февраля · Ellerslie Car Show ↗</button> ':'';
+const extra=base.id==='auckland'?'<button type="button" class="trip-base-link" data-cloud-control data-trip-point="ellerslie">14 февраля · Ellerslie Car Show ↗</button> ':
+places.filter(p=>p.highlight?.optional).map(p=>'<button type="button" class="trip-base-link" data-cloud-control data-trip-point="'+esc(p.id)+'">По желанию · '+esc(p.highlight.label)+' ↗</button> ').join('');
 return '<div class="city-day-trips">'+extra+'<button type="button" class="trip-base-link" data-cloud-control data-trips-base="'+esc(base.id)+'">Все места · '+places.length+' ↗</button></div>';
 }
 function basePlaceButtons(base){
@@ -2134,8 +2135,9 @@ const dayTrips=setupDayTrips();dayTrips.sync();
 $('plan').value=currentPlan;renderAll();loadCityContours();loadRoadsidePOIs();loadPoiDetails();prefetchCityPhotos();map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35],animate:false});
 function openLinkedPark(){
 const idea=V3_HIGHLIGHTS.find(item=>location.hash==='#'+item.id);
-if(!idea&&!['#highlights','#abel-tasman','#tauranga-volcanoes','#kaiteriteri'].includes(location.hash))return;
+if(!idea&&!['#highlights','#optional','#abel-tasman','#tauranga-volcanoes','#kaiteriteri'].includes(location.hash))return;
 if(currentPlan!=='v3')switchPlan('v3');
+if(location.hash==='#optional'){dayTrips.openHighlights(undefined,'optional');return}
 if(idea||location.hash==='#highlights'){dayTrips.openHighlights(idea?.id);return}
 if(location.hash==='#kaiteriteri'){dayTrips.openKaiteriteri();return}
 if(location.hash==='#tauranga-volcanoes'){dayTrips.openBasePlaces('tauranga','geothermal');return}

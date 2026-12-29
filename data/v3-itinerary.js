@@ -76,7 +76,7 @@ function buildV3(bases) {
       practical:'На две ночи удобно выбрать жильё с парковкой. Перед дорогой в Queenstown заправьтесь и купите продукты для остановок у озёр.',destination:'Sumner Beach Christchurch'
     }),
     stay('queenstown',4,{
-      practical:bases.find(b=>b.id==='queenstown').practical+' 15 марта на пути в Dunedin через Cromwell можно заглянуть в музей Highlands.'
+      practical:bases.find(b=>b.id==='queenstown').practical+' 15 марта по пути в Dunedin можно заехать в Highlands Motorsport Park в Кромвелле. На музей стоит заложить 60–90 минут.'
     }),
     {
       id:'dunedin', name:'Dunedin', lat:-45.874167, lon:170.503611, n:3, budget:[150,220],
@@ -88,8 +88,8 @@ function buildV3(bases) {
       poi:[['The Octagon',-45.874167,170.503611,'Центральная площадь и кафе'],['Dunedin Railway Station',-45.875278,170.508889,'Исторический вокзал'],['Toitū Otago Settlers Museum',-45.877521,170.505795,'Музей истории Отаго']]
     },
     stay('christchurch',7,{
-      desc:'На второй заезд оставьте Dallington Landing и пирс New Brighton. В субботу 20 марта прогуляйтесь по New Regent Street до The Church Pub.',
-      trips:'На полдня можно съездить в Линкольн и посетить библиотеку Te Ara Ātea в Роллестоне. 22 марта можно посвятить поездке на TranzAlpine до Arthur’s Pass и обратно. Для поездки на машине выберите Akaroa или Port Hills и Lyttelton до возврата автомобиля 24 марта.'
+      desc:'Во второй приезд можно прогуляться по пирсу и пляжу New Brighton. В субботу 20 марта прогуляйтесь по New Regent Street до The Church Pub.',
+      trips:'На полдня можно съездить в Линкольн. 22 марта по желанию — поездка на TranzAlpine до Arthur’s Pass и обратно с 08:15 до 19:00. Для поездки на машине выберите Akaroa или Port Hills и Lyttelton до возврата автомобиля 24 марта.'
     })
   ];
 }

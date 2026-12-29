@@ -26,11 +26,16 @@ function setupDayTrips() {
     return '<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
   }
   function pointButton(p,baseId) {
-    return '<button type="button" data-trip-point="'+esc(p.id)+'"'+(baseId?' data-base="'+esc(baseId)+'"':'')+' data-cloud-control title="'+esc(PLACE_TYPES[p.type].label)+'">'+placeSymbol(p.type)+esc(p.name)+'</button>';
+    return '<button type="button" data-trip-point="'+esc(p.id)+'"'+(baseId?' data-base="'+esc(baseId)+'"':'')+' data-cloud-control title="'+esc(PLACE_TYPES[p.type].label)+'">'+placeSymbol(p.type)+esc(optionalPrefix(p.highlight)+p.name)+'</button>';
   }
   const outing='kaiteriteri-area', outingTitle='Kaiteriteri и окрестности';
   const highlights='highlights', highlightsTitle='Выставка и идеи по маршруту';
+  const optional='optional', optionalTitle='По желанию';
+  function optionalPrefix(idea) {
+    return idea?.optional?optionalTitle+' · ':'';
+  }
   function matchesContext(p) {
+    if(filter===optional)return !!p.highlight?.optional;
     if(filter===highlights)return !!p.highlight;
     if(filter===outing)return !!p.kait;
     return !filter||p.bases.has(filter)||p.legs.has(filter);
@@ -42,7 +47,7 @@ function setupDayTrips() {
       (!term||[...p.names,p.highlight?.short,p.highlight?.where,p.group?.title,p.group===park?parkTitle:'',p.kait?outingTitle:'',p.kait?.short].some(t=>t&&fold(t).includes(term))));
   }
   function drawResults(visible) {
-    const active=filter===outing||filter===highlights;
+    const active=filter===outing||filter===highlights||filter===optional;
     $('cataloguePark').hidden=active||!visible.some(p=>p.group===park);
     $('catalogueKait').hidden=active||!visible.some(p=>p.kait);
     const results=$('catalogueResults');
@@ -53,15 +58,15 @@ function setupDayTrips() {
       return;
     }
     const ids=new Set(visible.map(p=>p.id));
-    const list=filter===highlights?V3_HIGHLIGHTS:KAIT_OUTING;
+    const list=filter===outing?KAIT_OUTING:V3_HIGHLIGHTS;
     results.innerHTML=list.filter(stop=>ids.has(stop.id)).map(stop=>{
       const p=catalogue.places.get(stop.id);
-      return '<button type="button" data-trip-point="'+p.id+'">'+placeSymbol(p.type)+'<span><b>'+esc(p.name)+'</b><small>'+esc(stop.when?stop.where+' · '+stop.when:stop.short)+'</small></span></button>';
+      return '<button type="button" data-trip-point="'+p.id+'">'+placeSymbol(p.type)+'<span><b>'+esc(p.name)+'</b><small>'+esc(stop.when?optionalPrefix(stop)+stop.where+' · '+stop.when:stop.short)+'</small></span></button>';
     }).join('');
   }
   function drawList() {
     const opts=(items)=>items.map(([id,name])=>'<option value="'+esc(id)+'"'+(filter===id?' selected':'')+'>'+esc(name)+'</option>').join('');
-    tab.innerHTML='<label class="trip-filter">Город или переезд<select id="tripFilter"><option value="">Весь маршрут</option><optgroup label="Подборки">'+opts([[highlights,highlightsTitle],[outing,outingTitle]])+'</optgroup><optgroup label="Базы и транзит">'+opts(BASES.map(b=>[b.id,baseName(b.id)]))+'</optgroup><optgroup label="Переезды">'+opts(plannedRoadLegs(BASES).legs.map(l=>[l.label,l.label]))+'</optgroup></select></label>'+
+    tab.innerHTML='<label class="trip-filter">Город или переезд<select id="tripFilter"><option value="">Весь маршрут</option><optgroup label="Подборки">'+opts([[highlights,highlightsTitle],[optional,optionalTitle],[outing,outingTitle]])+'</optgroup><optgroup label="Базы и транзит">'+opts(BASES.map(b=>[b.id,baseName(b.id)]))+'</optgroup><optgroup label="Переезды">'+opts(plannedRoadLegs(BASES).legs.map(l=>[l.label,l.label]))+'</optgroup></select></label>'+
       '<label class="trip-filter">Тип места<select id="placeType"><option value="">Все типы</option>'+typeEntries.map(([key,t])=>'<option value="'+key+'"'+(key===type?' selected':'')+'>'+esc(t.label)+'</option>').join('')+'</select></label>'+
       '<label class="trip-filter">Найти место<input type="search" id="placeSearch" placeholder="Название места" value="'+esc(query)+'"></label>'+
       '<button class="trip-base-link" type="button" data-abel-park id="cataloguePark">'+parkTitle+'</button> <button type="button" class="trip-base-link" id="catalogueKait" data-kaiteriteri>'+outingTitle+'</button><div class="trip-group" id="catalogueResults"></div>';
@@ -135,7 +140,7 @@ function setupDayTrips() {
     const preview=sentences[0].length<30&&sentences[1]?sentences.slice(0,2).join(''):sentences[0];
     const content=()=>{
       const expanded=!permanent||marker.getElement()?.matches(':hover, :focus-visible');
-      return '<b>'+esc(p.name)+'</b>'+(expanded?'<span>'+esc(preview.trim())+'</span>':'');
+      return '<b>'+esc(p.name)+'</b>'+(expanded?'<span>'+esc(optionalPrefix(p.highlight)+preview.trim())+'</span>':'');
     };
     marker.unbindTooltip().bindTooltip(content,{permanent,direction:'auto',offset:[0,0],className:'place-preview'});
   }
@@ -163,9 +168,9 @@ function setupDayTrips() {
   }
   map.on('zoomend',()=>markers.forEach(labelPoint));
   map.on('moveend resize',layoutOuting);
-  function openHighlights(id){
+  function openHighlights(id,collection=highlights){
     if(dialog.open)dialog.close();
-    resetMapSelection();filter=highlights;type='';query='';toggle.checked=true;
+    resetMapSelection();filter=collection;type='';query='';toggle.checked=true;
     drawList();drawMarkers();$('tripsButton').click();tab.scrollTop=0;
     if(window.matchMedia('(max-width:850px)').matches)setSheetOpen(!id);
     map.invalidateSize();
@@ -234,7 +239,7 @@ function setupDayTrips() {
       if(road.tags?.includes(tag))actions.push(link(mapSearch+encodeURIComponent(term+' near '+road.name+' New Zealand'),tag+' поблизости'));
     }
     card.innerHTML='<small>'+esc(contexts.join(' · '))+'</small><h2 id="tripTitle">'+esc(p.name)+'</h2><p class="place-kind">'+placeSymbol(p.type)+esc(PLACE_TYPES[p.type].label)+'</p>'+
-      (idea?'<p class="trip-drive">'+esc(idea.when)+'</p><p><strong>'+esc(idea.short)+'</strong></p><p>'+esc(idea.note)+'</p>'+(idea.access?'<dl><dt>Как добраться и что учесть</dt><dd>'+esc(idea.access)+'</dd></dl>':''):'')+
+      (idea?'<p class="trip-drive">'+esc(optionalPrefix(idea)+idea.when)+'</p><p><strong>'+esc(idea.short)+'</strong></p><p>'+esc(idea.note)+'</p>'+(idea.access?'<dl><dt>Как добраться и что учесть</dt><dd>'+esc(idea.access)+'</dd></dl>':''):'')+
       (stop?'<button type="button" class="trip-base-link" data-kaiteriteri>'+outingTitle+' ↗</button> ':'')+
       (p.group===park?'<button type="button" class="trip-base-link" data-abel-park>'+parkTitle+'</button>':'')+
       (p.trip?dayDetails(p):stop?'<p>'+esc(stop.note)+'</p><dl><dt>Как дойти</dt><dd>'+esc(stop.walk)+'</dd><dt>На месте</dt><dd>'+esc(stop.tip)+'</dd></dl>':visit?photoFigure(visit.photo,visit.name):idea?'':'<div class="cloud-image"></div><small class="cloud-photo-credit" hidden><a class="cloud-photo-source" target="_blank" rel="noopener"></a> <a class="cloud-photo-license" target="_blank" rel="noopener" hidden></a></small>')+
