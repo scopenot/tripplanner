@@ -87,7 +87,7 @@ const KAIT_OUTING = [
   }
 ];
 
-// Optional V3 stops, in travel order. Existing IDs enrich their original pins.
+// V3 stops, in travel order. Existing IDs enrich their original pins.
 // A pin marks the sight. "approach" can take visitors to a different entrance.
 const ELLERSLIE_SHOW = {
   id:'ellerslie',name:'Classic Cover Ellerslie Car Show',bases:['auckland'],coords:[-36.89040,174.80343],
@@ -144,7 +144,7 @@ const V3_HIGHLIGHTS = [
   },
   {
     id:'highlands-museum',name:'Highlands Motorsport Park · Museum',coords:[-45.05612,169.16471],bases:['queenstown'],leg:'Queenstown → Dunedin',
-    optional:true,label:'Highlands Motorsport Park',when:'15 марта · 60–90 минут по пути в Dunedin',where:'Cromwell',aliases:['автодром','музей автоспорта','Хайлендс','автоспорт'],
+    cityLink:'15 марта · Highlands Motorsport Park',when:'15 марта · 60–90 минут по пути в Dunedin',where:'Cromwell',aliases:['автодром','музей автоспорта','Хайлендс','автоспорт'],
     short:'Гоночные машины и виртуальный круг по трассе Highlands.',
     note:'По пути из Queenstown в Dunedin можно заехать в музей на автодроме в Кромвелле. В билет входит зал Young Guns с виртуальными заездами, в том числе с Mad Mike и Хейденом Пэддоном.',
     access:'Сверните с SH6 на Sandflat Road. Обычные часы музея — 10:00–16:00. На дни соревнований проверьте расписание.',
@@ -169,7 +169,7 @@ const V3_HIGHLIGHTS = [
   },
   {
     id:'tranzalpine',name:'Christchurch Railway Station · TranzAlpine',coords:[-43.53993,172.60789],bases:['christchurch'],
-    optional:true,label:'TranzAlpine',when:'22 марта · 08:15–19:00',where:'Addington',aliases:['поезд','Южные Альпы','горы','поездка на поезде','вокзал','железная дорога','Arthur’s Pass','Arthurs Pass','Транзальпайн'],
+    cityLink:'22 марта · TranzAlpine',when:'22 марта · 08:15–19:00',where:'Addington',aliases:['поезд','Южные Альпы','горы','поездка на поезде','вокзал','железная дорога','Arthur’s Pass','Arthurs Pass','Транзальпайн'],
     short:'Из Крайстчерча до Arthur’s Pass — 2 ч 25 мин в одну сторону, 4 ч 50 мин в поезде за день.',
     note:'По текущему расписанию выезд из Christchurch в 08:15, прибытие в Arthur’s Pass в 10:40. Обратный поезд отправляется в 16:35 и прибывает в Christchurch в 19:00. На прогулку и обед в горах останется около пяти с половиной часов.',
     access:'Метка у станции на Troup Drive в Addington. На обратном пути придите на платформу за 20 минут. До покупки сверьте оба рейса и наличие мест на одну дату. Билеты в смету поездки не входят.',

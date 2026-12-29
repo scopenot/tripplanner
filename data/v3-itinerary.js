@@ -89,7 +89,7 @@ function buildV3(bases) {
     },
     stay('christchurch',7,{
       desc:'Во второй приезд можно прогуляться по пирсу и пляжу New Brighton. В субботу 20 марта прогуляйтесь по New Regent Street до The Church Pub.',
-      trips:'На полдня можно съездить в Линкольн. 22 марта по желанию — поездка на TranzAlpine до Arthur’s Pass и обратно с 08:15 до 19:00. Для поездки на машине выберите Akaroa или Port Hills и Lyttelton до возврата автомобиля 24 марта.'
+      trips:'На полдня можно съездить в Линкольн. 22 марта — поездка на TranzAlpine до Arthur’s Pass и обратно с 08:15 до 19:00. Для поездки на машине выберите Akaroa или Port Hills и Lyttelton до возврата автомобиля 24 марта.'
     })
   ];
 }

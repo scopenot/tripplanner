@@ -4,7 +4,7 @@ Static single-page travel planner for the February–March 2027 New Zealand road
 
 ## V3 places
 
-Open `#highlights` to see the trip suggestions in itinerary order or `#ellerslie` for the Auckland car show on 14 February. Each entry in `V3_HIGHLIGHTS` in `data/v3-places.js` can be linked by its ID after the hash. Entries without coordinates extend existing points (The Strand, Wainui and New Brighton). The car show also appears in the V3 calendar. Open `#optional` for Highlands Motorsport Park on the drive from Queenstown to Dunedin and the TranzAlpine day trip from Christchurch to Arthur’s Pass. Both are also linked from their respective city cards. Optional outings and admission fees are excluded from route and budget totals.
+Open `#highlights` to see the trip suggestions in itinerary order or `#ellerslie` for the Auckland car show on 14 February. Each entry in `V3_HIGHLIGHTS` in `data/v3-places.js` can be linked by its ID after the hash. Entries without coordinates extend existing points (The Strand, Wainui and New Brighton). The car show also appears in the V3 calendar. The Queenstown and Christchurch cards link to Highlands Motorsport Park (`#highlands-museum`) and the train to Arthur’s Pass (`#tranzalpine`) respectively. These stops do not change the route or budget totals.
 
 Open `#kaiteriteri` for the eight sights near Nelson. The outing reuses the two Abel Tasman beach cards and adds six pins in `data/v3-places.js`. Coastal viewpoints and beaches share a walking start where appropriate. The map pins mark the sights, while driving directions lead to the approach. These optional stops do not affect overnight stays, mileage or costs.
 

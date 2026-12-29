@@ -519,11 +519,11 @@ display:flex;flex-direction:column;max-height:var(--cloud-max-height,65vh);min-h
 <dialog id="tripDialog" aria-labelledby="tripTitle"><button type="button" id="closeTrip" aria-label="Закрыть карточку">×</button><div id="tripContent"></div></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data/v2-guide.js?v=2026-12-29.1"></script>
-<script src="data/v3-itinerary.js?v=2026-12-29.2"></script>
+<script src="data/v3-itinerary.js?v=2026-12-29.3"></script>
 <script src="data/v3-day-trips.js?v=kaiteriteri-1"></script>
 <script src="data/place-types.js?v=highlights-1"></script>
-<script src="data/v3-places.js?v=2026-12-29.2"></script>
-<script src="day-trips.js?v=2026-12-29.2"></script>
+<script src="data/v3-places.js?v=2026-12-29.3"></script>
+<script src="day-trips.js?v=2026-12-29.3"></script>
 <script>
 const BASES_V1=[
 {id:'auckland',name:'Auckland',lat:-36.8509,lon:174.7645,n:4,budget:[150,200],desc:'Первые дни в Окленде можно посвятить прогулке по набережной, поездке на пароме в Девонпорт и подъёму на Mount Eden.',areas:'Mount Eden, Grey Lynn, Ponsonby, North Shore',poi:[['Viaduct Harbour',-36.8427,174.7633,'Набережная, рестораны и прогулки'],['Wynyard Quarter',-36.8402,174.7547,'Современный waterfront и кафе'],['Devonport',-36.8305,174.7975,'Паромный пригород с видом на город'],['Mount Eden',-36.8770,174.7640,'Вулканический конус и панорама'],['Mission Bay',-36.8487,174.8300,'Пляжная набережная'],['Piha Beach',-36.9530,174.4700,'Дикий пляж западного побережья']]},
@@ -1246,7 +1246,7 @@ function baseTripsHtml(base){
 if(currentPlan!=='v3')return '';
 const places=dayTrips.forBase(base.id);
 const extra=base.id==='auckland'?'<button type="button" class="trip-base-link" data-cloud-control data-trip-point="ellerslie">14 февраля · Ellerslie Car Show ↗</button> ':
-places.filter(p=>p.highlight?.optional).map(p=>'<button type="button" class="trip-base-link" data-cloud-control data-trip-point="'+esc(p.id)+'">По желанию · '+esc(p.highlight.label)+' ↗</button> ').join('');
+places.filter(p=>p.highlight?.cityLink).map(p=>'<button type="button" class="trip-base-link" data-cloud-control data-trip-point="'+esc(p.id)+'">'+esc(p.highlight.cityLink)+' ↗</button> ').join('');
 return '<div class="city-day-trips">'+extra+'<button type="button" class="trip-base-link" data-cloud-control data-trips-base="'+esc(base.id)+'">Все места · '+places.length+' ↗</button></div>';
 }
 function basePlaceButtons(base){
@@ -2135,9 +2135,8 @@ const dayTrips=setupDayTrips();dayTrips.sync();
 $('plan').value=currentPlan;renderAll();loadCityContours();loadRoadsidePOIs();loadPoiDetails();prefetchCityPhotos();map.fitBounds(BASES.map(b=>[b.lat,b.lon]),{padding:[35,35],animate:false});
 function openLinkedPark(){
 const idea=V3_HIGHLIGHTS.find(item=>location.hash==='#'+item.id);
-if(!idea&&!['#highlights','#optional','#abel-tasman','#tauranga-volcanoes','#kaiteriteri'].includes(location.hash))return;
+if(!idea&&!['#highlights','#abel-tasman','#tauranga-volcanoes','#kaiteriteri'].includes(location.hash))return;
 if(currentPlan!=='v3')switchPlan('v3');
-if(location.hash==='#optional'){dayTrips.openHighlights(undefined,'optional');return}
 if(idea||location.hash==='#highlights'){dayTrips.openHighlights(idea?.id);return}
 if(location.hash==='#kaiteriteri'){dayTrips.openKaiteriteri();return}
 if(location.hash==='#tauranga-volcanoes'){dayTrips.openBasePlaces('tauranga','geothermal');return}
