@@ -100,6 +100,16 @@ const ELLERSLIE_SHOW = {
   links:[['Билеты · iTicket','https://www.iticket.co.nz/events/2027/feb/ellerslie-car-show'],['Программа','https://www.concours.org.nz/'],['Как добраться','https://www.aucklandracing.co.nz/getting-here/'],['Изменения на линиях','https://at.govt.nz/bus-train-ferry/service-announcements/planned-rail-closures/']]
 };
 const V3_HIGHLIGHTS = [
+  {
+    id:'catalina-bay',name:'Catalina Bay Farmers Market',coords:[-36.7890637,174.6712369],bases:['auckland'],
+    when:'13 или 20 февраля · 08:30–14:00',where:'Hobsonville Point',
+    short:'Клубника семейной фермы Airborne of Te Arai на субботнем рынке у причала.',
+    note:'Для рынка на ферме собирают более спелые ягоды, чем для супермаркетов. К клубнике можно взять кофе и свежую выпечку и позавтракать на набережной. Перед поездкой проверьте в Instagram фермы, будет ли клубника в эту субботу.',
+    access:'Метка у крытого рынка на Hudson Bay Road Extension. Из центра Окленда до Hobsonville Point около 35 минут на пароме. 13 февраля сюда можно успеть при раннем прилёте. 20 февраля перед выездом в Гамильтон придётся сделать крюк на северо-запад.',
+    aliases:['Airborne of Te Arai','клубника','клубничная ферма','ягоды','фермерский рынок','Хобсонвилл','Каталина','Taupaki'],
+    approach:'Catalina Bay Farmers Market, Hudson Bay Road Extension, Hobsonville, Auckland',
+    links:[['Анонсы фермы','https://www.instagram.com/airborne_of_te_arai/'],['Рынок','https://www.catalinabay.co.nz/farmers-market'],['Паром до Hobsonville Point','https://at.govt.nz/bus-train-ferry/timetables/?route=HOBS'],['Видео о ферме · 09:05','https://www.youtube.com/watch?v=-U_l8J5C138&t=545s']]
+  },
   ELLERSLIE_SHOW,
   {
     id:'guide-the-strand-tauranga',when:'20–26 февраля',where:'Tauranga',

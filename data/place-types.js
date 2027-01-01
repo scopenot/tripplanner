@@ -28,7 +28,7 @@ const PLACE_TYPES = {
   food: {
     label:'Еда, рынки и винодельни', color:'#814c23',
     path:'M5 3v6q0 3 3 3t3-3V3 M8 3v18 M18 3q-4 4-4 10h4 M18 3v18',
-    ids:'matakana mapua local-gisborne-wineries local-hawke-s-bay-wineries local-remarkables-market guide-mission-estate-winery-napier guide-riverside-market-christchurch'
+    ids:'catalina-bay matakana mapua local-gisborne-wineries local-hawke-s-bay-wineries local-remarkables-market guide-mission-estate-winery-napier guide-riverside-market-christchurch'
   },
   motorsport: {
     label:'Автомобили и автоспорт', color:'#af3f51',
